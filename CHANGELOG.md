@@ -97,6 +97,12 @@ with the section names of Conventional Changelog. The project follows
   Every full test payload meets its schema, and the decoder rejects each
   payload that the schema rejects: a missing required field, an undefined
   field and a value of the wrong JSON type, at every path. ([#14])
+- The fuzz, race and benchmark suites cover the payload codec:
+  `FuzzPayloads` checks that each of the 181 decoders returns a
+  `*PayloadError` or a message that encodes to stable JSON text,
+  `TestRace_Payloads` runs the codec from many goroutines at once, and
+  `BenchmarkPayloads` and `BenchmarkParse` measure the codec and `Parse`.
+  ([#15])
 
 ### Build System
 
@@ -120,3 +126,4 @@ with the section names of Conventional Changelog. The project follows
 [#12]: https://github.com/evcorehq/ocpp21j/pull/12
 [#13]: https://github.com/evcorehq/ocpp21j/pull/13
 [#14]: https://github.com/evcorehq/ocpp21j/pull/14
+[#15]: https://github.com/evcorehq/ocpp21j/pull/15

@@ -58,6 +58,11 @@ Run them locally with:
 - Race: `make test-race` (`./tests_race`, build tag `race`)
 - Bench: `make test-bench` (`./tests_benchmark`, build tag `bench`)
 
+`FuzzPayloads` feeds random JSON text to the codec of each of the 181
+payloads. The race suite decodes and encodes every full test payload from
+many goroutines at once. The benchmarks measure `Parse` and the codec of
+five frequent or large payloads.
+
 ## API changes
 
 The "API diff" job of CI compares the exported API of every pull request with

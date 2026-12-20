@@ -166,7 +166,7 @@ each fault to an ErrorCode of Table 9:
 
 `customData` takes any field next to `vendorId` (section 9).
 
-> The codec covers 54 of the 91 messages so far. CHANGELOG.md lists them.
+> The codec covers 68 of the 91 messages so far. CHANGELOG.md lists them.
 > The next pull requests add the other groups.
 
 ### Check the Charging Station identity

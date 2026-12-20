@@ -59,6 +59,12 @@ with the section names of Conventional Changelog. The project follows
   ChangeTransactionTariff, ClearTariffs, CostUpdated, GetTariffs,
   NotifySettlement, NotifyWebPaymentStarted, SetDefaultTariff and
   VatNumberValidation. ([#9])
+- The payload codec for the smart charging messages: ClearChargingProfile,
+  ClearedChargingLimit, GetChargingProfiles, GetCompositeSchedule,
+  NotifyAllowedEnergyTransfer, NotifyChargingLimit, NotifyEVChargingNeeds,
+  NotifyEVChargingSchedule, NotifyPriorityCharging,
+  PullDynamicScheduleUpdate, ReportChargingProfiles, SetChargingProfile,
+  UpdateDynamicSchedule and UsePriorityCharging. ([#10])
 
 ### Documentation
 
@@ -83,3 +89,4 @@ with the section names of Conventional Changelog. The project follows
 [#7]: https://github.com/evcorehq/ocpp21j/pull/7
 [#8]: https://github.com/evcorehq/ocpp21j/pull/8
 [#9]: https://github.com/evcorehq/ocpp21j/pull/9
+[#10]: https://github.com/evcorehq/ocpp21j/pull/10

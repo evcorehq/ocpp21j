@@ -88,8 +88,9 @@ The `Makefile` is the same in every OCPP library of the project.
   OCPP 2.1 Edition 2, Part 4. When the code and the spec differ, the spec
   wins. The spec source is the repository `aasanchez/ocpp.md`: Part 4 in
   `OCPP21.md` (with Errata 2026-09 as notes), the PDFs in `spec.d/2.1/` and
-  the JSON schemas in `spec.d/2.1/OCPP-2.1_part3_JSON_schemas`. Copy the
-  schemas again when they change in `ocpp.md`.
+  the JSON schemas in `spec.d/2.1/OCPP-2.1_part3_JSON_schemas`. The tests
+  keep a copy of the schemas in `tests/testdata/schemas`. Copy them again
+  when they change in `ocpp.md`.
 - **Tie-breaker.** When the spec is not conclusive, follow EVerest
   (libocpp) and cite it.
 - **First-class types.** A spec concept with a rule is its own Go type with

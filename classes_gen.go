@@ -149,6 +149,41 @@ func writeAdditionalSelectedServicesType(out *jsonWriter, path string, value typ
 	obj.end()
 }
 
+// readAddressType reads a field of type AddressType (Part 2, Datatypes 2.5).
+func readAddressType(parent *object, path string, raw json.RawMessage) (types.AddressType, bool) {
+	obj, isObject := parent.child(path, raw, "AddressType", "Datatypes 2.5")
+	if !isObject {
+		return types.AddressType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.AddressTypeFields{
+		Name:       required(obj, "name", fromText("string[0..50]", types.NewString50)),
+		Address1:   required(obj, "address1", fromText("string[0..100]", types.NewString100)),
+		Address2:   optional(obj, "address2", fromText("string[0..100]", types.NewString100)),
+		City:       required(obj, "city", fromText("string[0..100]", types.NewString100)),
+		PostalCode: optional(obj, "postalCode", fromText("string[0..20]", types.NewString20)),
+		Country:    required(obj, "country", fromText("string[0..50]", types.NewString50)),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewAddressType))
+}
+
+// writeAddressType writes value, a AddressType (Part 2, Datatypes 2.5).
+func writeAddressType(out *jsonWriter, path string, value types.AddressType) {
+	obj := out.object(path)
+	writeField(obj, "name", value.Name(), writeString[types.String50])
+	writeField(obj, "address1", value.Address1(), writeString[types.String100])
+	writeOptional(obj, "address2", value.Address2(), writeString[types.String100])
+	writeField(obj, "city", value.City(), writeString[types.String100])
+	writeOptional(obj, "postalCode", value.PostalCode(), writeString[types.String20])
+	writeField(obj, "country", value.Country(), writeString[types.String50])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readAuthorizationData reads a field of type AuthorizationData (Part 2, Datatypes 2.7).
 func readAuthorizationData(parent *object, path string, raw json.RawMessage) (types.AuthorizationData, bool) {
 	obj, isObject := parent.child(path, raw, "AuthorizationData", "Datatypes 2.7")
@@ -551,6 +586,35 @@ func writeClearMonitoringResultType(out *jsonWriter, path string, value types.Cl
 	obj := out.object(path)
 	writeField(obj, "status", value.Status(), writeEnum[types.ClearMonitoringStatusEnumType])
 	writeField(obj, "id", value.Id(), writeInteger)
+	writeOptional(obj, "statusInfo", value.StatusInfo(), writeStatusInfoType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readClearTariffsResultType reads a field of type ClearTariffsResultType (Part 2, Datatypes 2.24).
+func readClearTariffsResultType(parent *object, path string, raw json.RawMessage) (types.ClearTariffsResultType, bool) {
+	obj, isObject := parent.child(path, raw, "ClearTariffsResultType", "Datatypes 2.24")
+	if !isObject {
+		return types.ClearTariffsResultType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ClearTariffsResultTypeFields{
+		TariffId:   optional(obj, "tariffId", fromText("string[0..60]", types.NewString60)),
+		Status:     required(obj, "status", fromText("TariffClearStatusEnumType", types.ParseTariffClearStatusEnumType)),
+		StatusInfo: optional(obj, "statusInfo", readStatusInfoType),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewClearTariffsResultType)
+}
+
+// writeClearTariffsResultType writes value, a ClearTariffsResultType (Part 2, Datatypes 2.24).
+func writeClearTariffsResultType(out *jsonWriter, path string, value types.ClearTariffsResultType) {
+	obj := out.object(path)
+	writeOptional(obj, "tariffId", value.TariffId(), writeString[types.String60])
+	writeField(obj, "status", value.Status(), writeEnum[types.TariffClearStatusEnumType])
 	writeOptional(obj, "statusInfo", value.StatusInfo(), writeStatusInfoType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
@@ -1796,6 +1860,39 @@ func writeStatusInfoType(out *jsonWriter, path string, value types.StatusInfoTyp
 	obj := out.object(path)
 	writeField(obj, "reasonCode", value.ReasonCode(), writeString[types.String20])
 	writeOptional(obj, "additionalInfo", value.AdditionalInfo(), writeString[types.String1024])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readTariffAssignmentType reads a field of type TariffAssignmentType (Part 2, Datatypes 2.95).
+func readTariffAssignmentType(parent *object, path string, raw json.RawMessage) (types.TariffAssignmentType, bool) {
+	obj, isObject := parent.child(path, raw, "TariffAssignmentType", "Datatypes 2.95")
+	if !isObject {
+		return types.TariffAssignmentType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.TariffAssignmentTypeFields{
+		TariffId:   required(obj, "tariffId", fromText("string[0..60]", types.NewString60)),
+		TariffKind: required(obj, "tariffKind", fromText("TariffKindEnumType", types.ParseTariffKindEnumType)),
+		ValidFrom:  optional(obj, "validFrom", dateTime()),
+		EvseIds:    optionalList(obj, "evseIds", list("integer", "0..*", 1, 0, integer)),
+		IdTokens:   optionalList(obj, "idTokens", list("identifierString[0..255]", "0..*", 1, 0, fromText("identifierString[0..255]", types.NewIdentifierString255))),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewTariffAssignmentType)
+}
+
+// writeTariffAssignmentType writes value, a TariffAssignmentType (Part 2, Datatypes 2.95).
+func writeTariffAssignmentType(out *jsonWriter, path string, value types.TariffAssignmentType) {
+	obj := out.object(path)
+	writeField(obj, "tariffId", value.TariffId(), writeString[types.String60])
+	writeField(obj, "tariffKind", value.TariffKind(), writeEnum[types.TariffKindEnumType])
+	writeOptional(obj, "validFrom", value.ValidFrom(), writeString[types.DateTime])
+	writeOptionalList(obj, "evseIds", value.EvseIds(), writeInteger)
+	writeOptionalList(obj, "idTokens", value.IdTokens(), writeString[types.IdentifierString255])
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }

@@ -1,0 +1,166 @@
+package ocpp21j
+
+import (
+	"errors"
+	"strconv"
+	"strings"
+)
+
+var (
+	// ErrInvalidMessage is the sentinel error for a message, or a part of a
+	// message, that breaks a rule of OCPP-J 2.1 section 4: a message that is
+	// not a JSON array, a wrong number of elements, a MessageId that is not
+	// a string or is too long, an ErrorCode that is not in Table 9, and so
+	// on. Every function in this package that checks a rule returns it
+	// wrapped in a [*ValidationError]. Use [errors.Is] to check for it.
+	ErrInvalidMessage = errors.New("invalid OCPP-J message")
+
+	// ErrUnsupportedMessageType is the sentinel error for a message whose
+	// first element is not one of the Message Type Numbers 2 to 6 of
+	// Table 3. Section 4.1.3, as errata 2026-09 item 4.1 corrects it: "When
+	// a system receives a message with a Message Type Number not in this
+	// list, it SHALL ignore the message." [Parse] returns it wrapped in a
+	// [*ValidationError]; the application ignores the whole message and
+	// does not answer it. Use [errors.Is] to check for it.
+	ErrUnsupportedMessageType = errors.New(
+		"unsupported OCPP-J message type",
+	)
+)
+
+// specName is the name of the specification that [ValidationError] cites.
+const specName = "OCPP-J 2.1 section "
+
+// ValidationError describes one part of a message that breaks a rule of the
+// OCPP-J 2.1 specification (OCPP 2.1 Edition 2, Part 4). Every function in
+// this package returns its validation failures as *ValidationError values.
+//
+// A *ValidationError wraps [ErrInvalidMessage] or
+// [ErrUnsupportedMessageType], so [errors.Is] still works. Use
+// [errors.AsType] (or [errors.As]) to read the element, the rejected value,
+// the rule and the spec section:
+//
+//	if validationErr, ok := errors.AsType[*ValidationError](err); ok {
+//		fmt.Println(validationErr.Field, validationErr.Section)
+//	}
+//
+// [Parse] and the constructors can return one error that joins several
+// *ValidationError values, one for each element that breaks a rule.
+// errors.AsType returns the first one.
+//
+// ValidationError is not an OCPP-J type: the spec defines no error type.
+type ValidationError struct {
+	// Field is the element of the message, with the name that section 4.2
+	// gives it: "MessageTypeId", "MessageId", "Action", "Payload",
+	// "ErrorCode", "ErrorDescription" or "ErrorDetails". It is "message"
+	// for a rule about the whole message, such as the number of elements.
+	Field string
+	// Value is the rejected value as text, exactly as received and with no
+	// length limit: the JSON text of the element for [Parse], the Go value
+	// for a constructor. It is empty when the value is missing.
+	//
+	// Error does not include Value. A message can carry an idToken or a
+	// very long input, and many apps log err.Error(). Read Value only where
+	// your app has decided that it is safe to show or log it.
+	Value string
+	// Rule is the exact spec text of the rule that the value breaks, with
+	// its capital letters and final period. Error prints a shorter form
+	// (see [ValidationError.Error]).
+	Rule string
+	// Section is the section of OCPP-J 2.1 that states the rule, for example
+	// "4.1.4".
+	Section string
+	// Err is [ErrInvalidMessage] or [ErrUnsupportedMessageType].
+	Err error
+}
+
+// Error returns the error in the form
+// "field: invalid OCPP-J message (N bytes): rule (OCPP-J 2.1 section N)". It
+// leaves out the parts that are empty.
+//
+// The rule follows the Go convention for error strings: Error drops a final
+// period from Rule and writes its first letter in lower case, unless the
+// first word is a name, such as "CALL". Rule keeps the exact spec text.
+//
+// Error never includes the rejected value, only its length in bytes. The app
+// decides whether to show the value: it can read the Value field.
+func (e *ValidationError) Error() string {
+	var text strings.Builder
+
+	if e.Field != "" {
+		text.WriteString(e.Field)
+		text.WriteString(": ")
+	}
+
+	if e.Err != nil {
+		text.WriteString(e.Err.Error())
+	}
+
+	text.WriteString(" (")
+	text.WriteString(byteCount(len(e.Value)))
+	text.WriteString(")")
+
+	if rule := errorRule(e.Rule); rule != "" {
+		text.WriteString(": ")
+		text.WriteString(rule)
+	}
+
+	if e.Section != "" {
+		text.WriteString(" (" + specName + e.Section + ")")
+	}
+
+	return text.String()
+}
+
+// Unwrap returns Err, so that [errors.Is] finds the sentinel error.
+func (e *ValidationError) Unwrap() error {
+	return e.Err
+}
+
+// errorRule returns rule in the form of a Go error string, for Error: it
+// drops a final period and writes the first letter in lower case, unless the
+// first word is a name with a capital letter after its first letter, such
+// as "CALL" or "MessageId".
+func errorRule(rule string) string {
+	rule = strings.TrimSuffix(rule, ".")
+
+	word, _, _ := strings.Cut(rule, " ")
+	if word == "" || isName(word) {
+		return rule
+	}
+
+	const firstLength = 1
+
+	return strings.ToLower(rule[:firstLength]) + rule[firstLength:]
+}
+
+// isName reports whether word has an upper case ASCII letter after its
+// first byte, as in "CALL", "MUST" or "MessageId".
+func isName(word string) bool {
+	const firstLength = 1
+
+	return strings.ContainsFunc(word[firstLength:], func(letter rune) bool {
+		return letter >= 'A' && letter <= 'Z'
+	})
+}
+
+// byteCount returns "1 byte" or "N bytes".
+func byteCount(count int) string {
+	const one = 1
+
+	if count == one {
+		return "1 byte"
+	}
+
+	return strconv.Itoa(count) + " bytes"
+}
+
+// invalid returns a *ValidationError that wraps [ErrInvalidMessage].
+func invalid(field, value, rule, section string) *ValidationError {
+	return &ValidationError{
+		Field:   field,
+		Value:   value,
+		Rule:    rule,
+		Section: section,
+		Err:     ErrInvalidMessage,
+	}
+}

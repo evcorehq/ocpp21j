@@ -55,13 +55,14 @@ linters:
             - fmt.Println
             - strings.Builder.WriteString
         # Go names use the OCPP 2.1 spec spelling: MessageId (OCPP-J 2.1,
-        # Table 4), IdToken (2.61), EvseId, OcppCsmsUrl (2.71). The first
-        # argument is the list of initialisms that var-naming does not check,
-        # so "Id" and "Url" stay allowed. All other initialisms are still
-        # checked. See CONTRIBUTING.md, "Naming".
+        # Table 4), RpcFrameworkError (Table 9), IdToken (2.61), EvseId,
+        # OcppCsmsUrl (2.71). The first argument is the list of initialisms
+        # that var-naming does not check, so "Id", "Url" and "Rpc" stay
+        # allowed. All other initialisms are still checked. See
+        # CONTRIBUTING.md, "Naming".
         - name: var-naming
           arguments:
-            - [ID, URL] # allowlist - empty means use defaults
+            - [ID, URL, RPC] # allowlist - empty means use defaults
             - [] # denylist - empty means use defaults
             - - skipPackageNameChecks: true
     wrapcheck:

@@ -15,6 +15,15 @@
 //	                  {<errorDetails>}]
 //	SEND:            [6, "<MessageId>", "<Action>", {<Payload>}]
 //
+// [Parse] reads a message and returns a [Message]; a type switch gives the
+// [Call], [CallResult], [CallError], [CallResultError] or [Send]. The
+// constructors [NewCall], [NewCallResult], [NewCallError],
+// [NewCallResultError] and [NewSend] build a message, and json.Marshal
+// writes it. A Message Type Number outside Table 3 makes Parse return
+// [ErrUnsupportedMessageType]: the application ignores the whole message
+// (errata 2026-09, item 4.1). Every other broken rule is a
+// [*ValidationError] that wraps [ErrInvalidMessage].
+//
 // # Scope
 //
 // The package holds the rules of Part 4 only. The datatypes and their rules

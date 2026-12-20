@@ -8,6 +8,20 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Features
+
+- The RPC framework of OCPP-J 2.1 (Part 4, section 4): `Parse` and the
+  immutable message types `Call`, `CallResult`, `CallError`,
+  `CallResultError` and `Send`, with `NewCall`, `NewCallResult`,
+  `NewCallError`, `NewCallResultError` and `NewSend`; `MessageType` (Table
+  3), `MessageId` (Table 4, at most 36 characters), `Action` with the 91
+  actions of Part 2, and `ErrorCode` with the 12 codes of Table 9.
+  `ErrorCodeMessageTypeNotSupported` is deprecated (errata 2026-09, item
+  4.3). `Parse` returns `ErrUnsupportedMessageType` for a Message Type
+  Number outside Table 3, so the application ignores the whole message
+  (errata 2026-09, item 4.1). Every other broken rule is a
+  `*ValidationError` that wraps `ErrInvalidMessage`. ([#3])
+
 ### Documentation
 
 - `README.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CHANGELOG.md`, `CLA.md`,
@@ -24,3 +38,4 @@ with the section names of Conventional Changelog. The project follows
 [Unreleased]: https://github.com/evcorehq/ocpp21j/commits/main
 [#1]: https://github.com/evcorehq/ocpp21j/pull/1
 [#2]: https://github.com/evcorehq/ocpp21j/pull/2
+[#3]: https://github.com/evcorehq/ocpp21j/pull/3

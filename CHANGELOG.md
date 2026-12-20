@@ -69,6 +69,12 @@ with the section names of Conventional Changelog. The project follows
   ClearDisplayMessage, FirmwareStatusNotification, GetDisplayMessages,
   NotifyDisplayMessages, PublishFirmware, PublishFirmwareStatusNotification,
   SetDisplayMessage, UnpublishFirmware and UpdateFirmware. ([#11])
+- The payload codec for the DER control, battery swap and periodic event
+  stream messages: AdjustPeriodicEventStream, AFRRSignal, BatterySwap,
+  ClearDERControl, ClosePeriodicEventStream, GetDERControl,
+  GetPeriodicEventStream, NotifyDERAlarm, NotifyDERStartStop,
+  NotifyPeriodicEventStream, OpenPeriodicEventStream, ReportDERControl,
+  RequestBatterySwap and SetDERControl. ([#12])
 
 ### Documentation
 
@@ -95,3 +101,4 @@ with the section names of Conventional Changelog. The project follows
 [#9]: https://github.com/evcorehq/ocpp21j/pull/9
 [#10]: https://github.com/evcorehq/ocpp21j/pull/10
 [#11]: https://github.com/evcorehq/ocpp21j/pull/11
+[#12]: https://github.com/evcorehq/ocpp21j/pull/12

@@ -8,6 +8,15 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.0.0] - 2026-12-20
+
+The first stable release. It holds OCPP-J 2.1 (OCPP 2.1 Edition 2, Part 4)
+with the errata sheet 2026-09: the five message structures, the Charging
+Station identity, the signed messages and the configuration variable names,
+and a codec for the 181 payloads of `ocpp21messages` v1.0.0. Tests check
+every payload against the official JSON schemas of Part 3, and fuzz, race
+and benchmark suites cover the codec.
+
 ### Features
 
 - The RPC framework of OCPP-J 2.1 (Part 4, section 4): `Parse` and the
@@ -111,7 +120,8 @@ with the section names of Conventional Changelog. The project follows
   Security workflows, the release script and the Release workflow, and empty
   fuzz, race and benchmark suites. ([#1])
 
-[Unreleased]: https://github.com/evcorehq/ocpp21j/commits/main
+[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.0.0...HEAD
+[1.0.0]: https://github.com/evcorehq/ocpp21j/releases/tag/v1.0.0
 [#1]: https://github.com/evcorehq/ocpp21j/pull/1
 [#2]: https://github.com/evcorehq/ocpp21j/pull/2
 [#3]: https://github.com/evcorehq/ocpp21j/pull/3

@@ -12,8 +12,9 @@ guide of the Open Charge Point Protocol 2.1 (Edition 2, Part 4), with the
 errata sheet 2026-09. It parses, builds and validates the messages that a
 Charging Station and a CSMS exchange.
 
-> **Status:** In development, not released yet. Each pull request adds one
-> part of the plan below; [CHANGELOG.md](CHANGELOG.md) lists each change.
+> **Status:** Stable - v1.0.0. The module holds all of Part 4 and a codec
+> for the 181 payloads of Part 3, checked against the official JSON schemas.
+> [CHANGELOG.md](CHANGELOG.md) lists each change.
 
 ## Overview
 
@@ -69,8 +70,9 @@ go get github.com/evcorehq/ocpp21j
 
 ## Versioning
 
-The exported API follows [Semantic Versioning](https://semver.org/). The
-module path has no major-version suffix. [CHANGELOG.md](CHANGELOG.md) lists
+The exported API follows [Semantic Versioning](https://semver.org/).
+v1.0.0 is the first stable release. The module path has no major-version
+suffix: it stays `github.com/evcorehq/ocpp21j`. [CHANGELOG.md](CHANGELOG.md) lists
 each change and how to upgrade.
 
 ## Usage

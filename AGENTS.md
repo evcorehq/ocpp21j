@@ -70,13 +70,17 @@ The `Makefile` is the same in every OCPP library of the project.
 
 | Command | What it does |
 | --- | --- |
-| `make test` | Unit tests with coverage (target: 100%) |
+| `make test` | Coverage run of every level, then the fuzzers |
+| `make check` | Lint, unit and functional tests, and build: what CI checks |
+| `make test-unit` | Unit tests only (`*_test.go`, `-tags=unit`) |
+| `make test-functional` | Functional tests only (`*_functional_test.go`, `-tags=functional`) |
+| `make test-race` | Every level with the race detector |
+| `make test-coverage` | Every level under `-race`, each package held to its floor (90%) |
 | `make test-example` | The `Example` functions |
-| `make test-race` | All tests with the race detector (build tag `race`) |
-| `make test-fuzz` | Fuzzers in `./tests_fuzz` (build tag `fuzz`) |
-| `make test-bench` | Benchmarks in `./tests_benchmark` (build tag `bench`), saved to `reports/bench.txt` |
-| `make test-all` | Lint and every test suite, as before a release |
-| `make lint` | golangci-lint and go vet, with the race, fuzz and bench build tags; go vet also with `GOARCH=386`. It fails on any finding |
+| `make test-fuzz` | Each fuzz target for `FUZZ_TIME` (default 5s) |
+| `make test-bench` | Benchmarks, saved to `reports/bench.txt` |
+| `make lint` | golangci-lint, go vet (also with `GOARCH=386`) and the test-levels check. It fails on any finding |
+| `make lint-levels` | The test-levels check alone (docs/testing.md section 4) |
 | `make lint-md` | markdownlint on every Markdown file, with `.markdownlint.json`. It fails on any finding |
 | `make format` | Format the code |
 | `make api-diff` | Exported API changes compared with `origin/main` |
@@ -89,7 +93,7 @@ The `Makefile` is the same in every OCPP library of the project.
   wins. The spec source is the repository `aasanchez/ocpp.md`: Part 4 in
   `OCPP21.md` (with Errata 2026-09 as notes), the PDFs in `spec.d/2.1/` and
   the JSON schemas in `spec.d/2.1/OCPP-2.1_part3_JSON_schemas`. The tests
-  keep a copy of the schemas in `tests/testdata/schemas`. Copy them again
+  keep a copy of the schemas in `testdata/schemas`. Copy them again
   when they change in `ocpp.md`.
 - **Tie-breaker.** When the spec is not conclusive, follow EVerest
   (libocpp) and cite it.
@@ -102,9 +106,9 @@ The `Makefile` is the same in every OCPP library of the project.
 - **Definition of done.** A change updates the tests, examples, godoc,
   doc.go, README and, for an API or rule change, a line under `Unreleased` in
   CHANGELOG.md, in the same pull request.
-- **Generated code.** The files that end in `_gen.go` or `_gen_test.go`,
-  and the JSON texts in `tests/testdata/full`, come from the codec
-  generator, which reads the JSON schemas and the `Fields` types of
+- **Generated code.** The files that end in `_gen.go` or
+  `_gen_functional_test.go`, and the JSON texts in `testdata/full`, come
+  from the codec generator, which reads the JSON schemas and the `Fields` types of
   `ocpp21types` and `ocpp21messages`. Do not edit them by hand: change the
   generator and generate them again. golangci-lint skips them.
 - **Branches** follow [Conventional Branch](https://conventionalbranch.org/):

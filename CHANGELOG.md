@@ -91,6 +91,13 @@ with the section names of Conventional Changelog. The project follows
   `CODE_OF_CONDUCT.md`, `LICENSE` (MIT) and the package overview in
   `doc.go`. ([#2])
 
+### Tests
+
+- The 181 JSON schemas of Part 3 are copied to `tests/testdata/schemas`.
+  Every full test payload meets its schema, and the decoder rejects each
+  payload that the schema rejects: a missing required field, an undefined
+  field and a value of the wrong JSON type, at every path. ([#14])
+
 ### Build System
 
 - The Go module `github.com/evcorehq/ocpp21j`, with the shared tooling of
@@ -112,3 +119,4 @@ with the section names of Conventional Changelog. The project follows
 [#11]: https://github.com/evcorehq/ocpp21j/pull/11
 [#12]: https://github.com/evcorehq/ocpp21j/pull/12
 [#13]: https://github.com/evcorehq/ocpp21j/pull/13
+[#14]: https://github.com/evcorehq/ocpp21j/pull/14

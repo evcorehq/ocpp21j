@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getdercontrol"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getdercontrol"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetDERControlRequest reads the fields of GetDERControlRequest (Part 2, Messages 1.29.1).

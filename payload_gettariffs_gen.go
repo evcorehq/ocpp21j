@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/gettariffs"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/gettariffs"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetTariffsRequest reads the fields of GetTariffsRequest (Part 2, Messages 1.37.1).

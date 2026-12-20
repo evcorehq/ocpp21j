@@ -31,8 +31,8 @@ library of the part that states it:
 
 | Library | Part of OCPP 2.1 |
 |---|---|
-| [`ocpp21types`](https://github.com/aasanchez/ocpp21types) | Part 2, datatypes and enumerations, and their rules |
-| [`ocpp21messages`](https://github.com/aasanchez/ocpp21messages) | Part 2, section 1 Messages, and the rules of their fields |
+| [`ocpp21types`](https://github.com/evcorehq/ocpp21types) | Part 2, datatypes and enumerations, and their rules |
+| [`ocpp21messages`](https://github.com/evcorehq/ocpp21messages) | Part 2, section 1 Messages, and the rules of their fields |
 | [`ocpp21j`](https://github.com/evcorehq/ocpp21j) | Part 4, OCPP-J: JSON encoding, message structures, schemas, `CALLERROR` and `CALLRESULTERROR` |
 
 Every library follows its spec with the published errata. Where the

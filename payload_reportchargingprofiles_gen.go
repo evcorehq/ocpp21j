@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/reportchargingprofiles"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/reportchargingprofiles"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readReportChargingProfilesRequest reads the fields of ReportChargingProfilesRequest (Part 2, Messages 1.63.1).

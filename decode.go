@@ -10,7 +10,7 @@ import (
 	"strings"
 	"unicode/utf8"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // References and rules that [PayloadError] cites for the faults that this

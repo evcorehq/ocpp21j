@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifydisplaymessages"
+	"github.com/evcorehq/ocpp21messages/notifydisplaymessages"
 )
 
 // readNotifyDisplayMessagesRequest reads the fields of NotifyDisplayMessagesRequest (Part 2, Messages 1.49.1).

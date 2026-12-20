@@ -36,7 +36,7 @@ linters:
       # is a test input on purpose: the constructors must reject it. Its
       # fields are unexported, so it cannot list them.
       allow-empty-patterns:
-        - '^github\.com/aasanchez/ocpp21types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|AbsolutePriceScheduleType|AdditionalInfoType|AddressType|APNType|CertificateHashDataType|ChargingScheduleType|ComponentType|ConsumptionCostType|CostDimensionType|CostType|CustomDataType|DERCurveType|EVAbsolutePriceScheduleEntryType|EVAbsolutePriceScheduleType|EVEnergyOfferType|EVPowerScheduleType|EVSEType|FixedVarType|IdTokenInfoType|IdTokenType|MessageContentType|ModemType|OverstayRuleListType|PeriodicEventStreamParamsType|PriceLevelScheduleType|PriceRuleStackType|PriceType|SalesTariffType|SampledValueType|StatusInfoType|TariffEnergyType|TariffFixedType|TariffTimeType|TotalCostType|TotalPriceType|TransactionLimitType|ValidationError|VariableAttributeType|VariableCharacteristicsType|VariableMonitoringType|VariableType|VPNType)$'
+        - '^github\.com/evcorehq/ocpp21types\.(Integer|Decimal|DateTime|String[0-9]+|IdentifierString[0-9]+|AbsolutePriceScheduleType|AdditionalInfoType|AddressType|APNType|CertificateHashDataType|ChargingScheduleType|ComponentType|ConsumptionCostType|CostDimensionType|CostType|CustomDataType|DERCurveType|EVAbsolutePriceScheduleEntryType|EVAbsolutePriceScheduleType|EVEnergyOfferType|EVPowerScheduleType|EVSEType|FixedVarType|IdTokenInfoType|IdTokenType|MessageContentType|ModemType|OverstayRuleListType|PeriodicEventStreamParamsType|PriceLevelScheduleType|PriceRuleStackType|PriceType|SalesTariffType|SampledValueType|StatusInfoType|TariffEnergyType|TariffFixedType|TariffTimeType|TotalCostType|TotalPriceType|TransactionLimitType|ValidationError|VariableAttributeType|VariableCharacteristicsType|VariableMonitoringType|VariableType|VPNType)$'
     wsl_v5:
       allow-first-in-block: true
       allow-whole-block: false
@@ -70,16 +70,16 @@ linters:
       # values that carry their own field path. Wrapping them again would
       # print the path twice.
       ignore-package-globs:
-        - github.com/aasanchez/ocpp21types
-        - github.com/aasanchez/ocpp21messages/*
+        - github.com/evcorehq/ocpp21types
+        - github.com/evcorehq/ocpp21messages/*
     depguard:
       rules:
         main:
           allow:
             - $gostd
             - github.com/evcorehq/ocpp21j
-            - github.com/aasanchez/ocpp21messages
-            - github.com/aasanchez/ocpp21types
+            - github.com/evcorehq/ocpp21messages
+            - github.com/evcorehq/ocpp21types
   exclusions:
     rules:
       # An enumeration constant takes its name and its value from the

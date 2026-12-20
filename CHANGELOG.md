@@ -13,7 +13,7 @@ with the section names of Conventional Changelog. The project follows
 The first stable release. It holds OCPP-J 2.1 (OCPP 2.1 Edition 2, Part 4)
 with the errata sheet 2026-09: the five message structures, the Charging
 Station identity, the signed messages and the configuration variable names,
-and a codec for the 181 payloads of `ocpp21messages` v1.0.0. Tests check
+and a codec for the 181 payloads of `ocpp21messages` v1.1.0. Tests check
 every payload against the official JSON schemas of Part 3, and fuzz, race
 and benchmark suites cover the codec.
 
@@ -119,6 +119,9 @@ and benchmark suites cover the codec.
   the OCPP libraries: `golangci.yml`, `Makefile`, CI, Weekly and Weekly
   Security workflows, the release script and the Release workflow, and empty
   fuzz, race and benchmark suites. ([#1])
+- The module requires `github.com/evcorehq/ocpp21messages` v1.1.0 and
+  `github.com/evcorehq/ocpp21types` v1.1.0, the module paths of the two
+  libraries in the evcorehq organization. ([#17])
 
 [Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.0.0...HEAD
 [1.0.0]: https://github.com/evcorehq/ocpp21j/releases/tag/v1.0.0
@@ -137,3 +140,4 @@ and benchmark suites cover the codec.
 [#13]: https://github.com/evcorehq/ocpp21j/pull/13
 [#14]: https://github.com/evcorehq/ocpp21j/pull/14
 [#15]: https://github.com/evcorehq/ocpp21j/pull/15
+[#17]: https://github.com/evcorehq/ocpp21j/pull/17

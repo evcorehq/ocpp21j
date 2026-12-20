@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/deletecertificate"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/deletecertificate"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readDeleteCertificateRequest reads the fields of DeleteCertificateRequest (Part 2, Messages 1.21.1).

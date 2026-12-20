@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getreport"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getreport"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetReportRequest reads the fields of GetReportRequest (Part 2, Messages 1.36.1).

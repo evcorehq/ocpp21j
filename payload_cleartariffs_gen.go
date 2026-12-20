@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/cleartariffs"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/cleartariffs"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readClearTariffsRequest reads the fields of ClearTariffsRequest (Part 2, Messages 1.15.1).

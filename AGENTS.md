@@ -18,9 +18,9 @@ the configuration variable names of section 8 and the rules of Errata
 
 - The datatypes and enumerations of Part 2, such as `IdTokenType` and
   `ChargingProfileType`, and their rules belong to
-  [`ocpp21types`](https://github.com/aasanchez/ocpp21types).
+  [`ocpp21types`](https://github.com/evcorehq/ocpp21types).
 - The messages of Part 2 and the rules of their fields belong to
-  [`ocpp21messages`](https://github.com/aasanchez/ocpp21messages).
+  [`ocpp21messages`](https://github.com/evcorehq/ocpp21messages).
 - WebSocket connections, timeouts, matching a `CALLRESULT` to its `CALL`,
   the functional requirements of the use cases and every other piece of
   workflow belong to the application.

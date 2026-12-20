@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifycharginglimit"
+	"github.com/evcorehq/ocpp21messages/notifycharginglimit"
 )
 
 // readNotifyChargingLimitRequest reads the fields of NotifyChargingLimitRequest (Part 2, Messages 1.45.1).

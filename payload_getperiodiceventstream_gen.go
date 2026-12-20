@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/getperiodiceventstream"
 )
 
 // readGetPeriodicEventStreamRequest reads the fields of GetPeriodicEventStreamRequest (Part 2, Messages 1.35.1).

@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/setvariablemonitoring"
+	"github.com/evcorehq/ocpp21messages/setvariablemonitoring"
 )
 
 // readSetVariableMonitoringRequest reads the fields of SetVariableMonitoringRequest (Part 2, Messages 1.80.1).

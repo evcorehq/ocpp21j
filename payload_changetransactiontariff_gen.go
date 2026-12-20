@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/changetransactiontariff"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/changetransactiontariff"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readChangeTransactionTariffRequest reads the fields of ChangeTransactionTariffRequest (Part 2, Messages 1.9.1).

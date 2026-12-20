@@ -5,9 +5,9 @@ import (
 	"errors"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/bootnotification"
-	types "github.com/aasanchez/ocpp21types"
 	"github.com/evcorehq/ocpp21j"
+	"github.com/evcorehq/ocpp21messages/bootnotification"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 func TestPayloadError_Error(t *testing.T) {

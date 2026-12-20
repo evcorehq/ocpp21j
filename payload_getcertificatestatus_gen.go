@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getcertificatestatus"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getcertificatestatus"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetCertificateStatusRequest reads the fields of GetCertificateStatusRequest (Part 2, Messages 1.26.1).

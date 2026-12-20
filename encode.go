@@ -9,7 +9,7 @@ import (
 	"strconv"
 	"unicode/utf8"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // The compact JSON text of an empty object and of an empty array.

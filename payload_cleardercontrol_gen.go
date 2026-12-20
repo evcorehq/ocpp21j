@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/cleardercontrol"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/cleardercontrol"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readClearDERControlRequest reads the fields of ClearDERControlRequest (Part 2, Messages 1.12.1).

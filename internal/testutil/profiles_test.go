@@ -3,8 +3,8 @@ package testutil_test
 import (
 	"testing"
 
-	types "github.com/aasanchez/ocpp21types"
 	"github.com/evcorehq/ocpp21j/internal/testutil"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 func TestTxProfile(t *testing.T) {

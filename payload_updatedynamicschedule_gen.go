@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/updatedynamicschedule"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/updatedynamicschedule"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readUpdateDynamicScheduleRequest reads the fields of UpdateDynamicScheduleRequest (Part 2, Messages 1.88.1).

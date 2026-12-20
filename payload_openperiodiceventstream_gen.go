@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/openperiodiceventstream"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/openperiodiceventstream"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readOpenPeriodicEventStreamRequest reads the fields of OpenPeriodicEventStreamRequest (Part 2, Messages 1.59.1).

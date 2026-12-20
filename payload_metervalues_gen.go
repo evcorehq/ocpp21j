@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/metervalues"
+	"github.com/evcorehq/ocpp21messages/metervalues"
 )
 
 // readMeterValuesRequest reads the fields of MeterValuesRequest (Part 2, Messages 1.43.1).

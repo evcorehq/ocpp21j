@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/batteryswap"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/batteryswap"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readBatterySwapRequest reads the fields of BatterySwapRequest (Part 2, Messages 1.4.1).

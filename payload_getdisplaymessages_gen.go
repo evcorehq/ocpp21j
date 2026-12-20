@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getdisplaymessages"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getdisplaymessages"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetDisplayMessagesRequest reads the fields of GetDisplayMessagesRequest (Part 2, Messages 1.30.1).

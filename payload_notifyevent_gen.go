@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifyevent"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifyevent"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyEventRequest reads the fields of NotifyEventRequest (Part 2, Messages 1.52.1).

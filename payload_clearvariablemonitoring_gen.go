@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
+	"github.com/evcorehq/ocpp21messages/clearvariablemonitoring"
 )
 
 // readClearVariableMonitoringRequest reads the fields of ClearVariableMonitoringRequest (Part 2, Messages 1.16.1).

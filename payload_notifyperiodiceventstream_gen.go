@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifyperiodiceventstream"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifyperiodiceventstream"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyPeriodicEventStream reads the fields of NotifyPeriodicEventStream (Part 2, Messages 1.54).

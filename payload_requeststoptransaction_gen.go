@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/requeststoptransaction"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/requeststoptransaction"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readRequestStopTransactionRequest reads the fields of RequestStopTransactionRequest (Part 2, Messages 1.67.1).

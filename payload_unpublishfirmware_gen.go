@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/unpublishfirmware"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/unpublishfirmware"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readUnpublishFirmwareRequest reads the fields of UnpublishFirmwareRequest (Part 2, Messages 1.87.1).

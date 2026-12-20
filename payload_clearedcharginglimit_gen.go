@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/clearedcharginglimit"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/clearedcharginglimit"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readClearedChargingLimitRequest reads the fields of ClearedChargingLimitRequest (Part 2, Messages 1.14.1).

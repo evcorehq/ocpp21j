@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/reportdercontrol"
+	"github.com/evcorehq/ocpp21messages/reportdercontrol"
 )
 
 // readReportDERControlRequest reads the fields of ReportDERControlRequest (Part 2, Messages 1.64.1).

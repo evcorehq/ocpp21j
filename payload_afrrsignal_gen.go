@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/afrrsignal"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/afrrsignal"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readAFRRSignalRequest reads the fields of AFRRSignalRequest (Part 2, Messages 1.2.1).

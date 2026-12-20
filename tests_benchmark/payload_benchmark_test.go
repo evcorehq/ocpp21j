@@ -8,12 +8,12 @@ import (
 	"path/filepath"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/authorize"
-	"github.com/aasanchez/ocpp21messages/bootnotification"
-	"github.com/aasanchez/ocpp21messages/notifyreport"
-	"github.com/aasanchez/ocpp21messages/setchargingprofile"
-	"github.com/aasanchez/ocpp21messages/transactionevent"
 	"github.com/evcorehq/ocpp21j"
+	"github.com/evcorehq/ocpp21messages/authorize"
+	"github.com/evcorehq/ocpp21messages/bootnotification"
+	"github.com/evcorehq/ocpp21messages/notifyreport"
+	"github.com/evcorehq/ocpp21messages/setchargingprofile"
+	"github.com/evcorehq/ocpp21messages/transactionevent"
 )
 
 // fullDir holds a JSON text with every field set for each message.

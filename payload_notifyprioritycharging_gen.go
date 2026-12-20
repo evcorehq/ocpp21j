@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifyprioritycharging"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifyprioritycharging"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyPriorityChargingRequest reads the fields of NotifyPriorityChargingRequest (Part 2, Messages 1.55.1).

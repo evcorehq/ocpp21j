@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getcertificatechainstatus"
+	"github.com/evcorehq/ocpp21messages/getcertificatechainstatus"
 )
 
 // readGetCertificateChainStatusRequest reads the fields of GetCertificateChainStatusRequest (Part 2, Messages 1.25.1).

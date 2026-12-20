@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/statusnotification"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/statusnotification"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readStatusNotificationRequest reads the fields of StatusNotificationRequest (Part 2, Messages 1.83.1).

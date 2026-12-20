@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/authorize"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/authorize"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readAuthorizeRequest reads the fields of AuthorizeRequest (Part 2, Messages 1.3.1).

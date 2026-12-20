@@ -19,7 +19,7 @@ with the section names of Conventional Changelog. The project follows
   checks the level of each test file. New `make` targets: `check`,
   `test-unit`, `test-functional`, `test-integration`, `test-coverage-html`,
   `lint-levels`. `make test-all` is gone; `make test` replaces it. No API
-  change.
+  change. ([#19])
 
 ## [1.0.0] - 2026-12-20
 
@@ -154,3 +154,4 @@ and benchmark suites cover the codec.
 [#14]: https://github.com/evcorehq/ocpp21j/pull/14
 [#15]: https://github.com/evcorehq/ocpp21j/pull/15
 [#17]: https://github.com/evcorehq/ocpp21j/pull/17
+[#19]: https://github.com/evcorehq/ocpp21j/pull/19

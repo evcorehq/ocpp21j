@@ -242,6 +242,41 @@ func writeAuthorizationData(out *jsonWriter, path string, value types.Authorizat
 	obj.end()
 }
 
+// readBatteryDataType reads a field of type BatteryDataType (Part 2, Datatypes 2.8).
+func readBatteryDataType(parent *object, path string, raw json.RawMessage) (types.BatteryDataType, bool) {
+	obj, isObject := parent.child(path, raw, "BatteryDataType", "Datatypes 2.8")
+	if !isObject {
+		return types.BatteryDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.BatteryDataTypeFields{
+		EvseId:         required(obj, "evseId", integer),
+		SerialNumber:   required(obj, "serialNumber", fromText("string[0..50]", types.NewString50)),
+		SoC:            required(obj, "soC", decimal),
+		SoH:            required(obj, "soH", decimal),
+		ProductionDate: optional(obj, "productionDate", dateTime()),
+		VendorInfo:     optional(obj, "vendorInfo", fromText("string[0..500]", types.NewString500)),
+		CustomData:     optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewBatteryDataType)
+}
+
+// writeBatteryDataType writes value, a BatteryDataType (Part 2, Datatypes 2.8).
+func writeBatteryDataType(out *jsonWriter, path string, value types.BatteryDataType) {
+	obj := out.object(path)
+	writeField(obj, "evseId", value.EvseId(), writeInteger)
+	writeField(obj, "serialNumber", value.SerialNumber(), writeString[types.String50])
+	writeField(obj, "soC", value.SoC(), writeDecimal)
+	writeField(obj, "soH", value.SoH(), writeDecimal)
+	writeOptional(obj, "productionDate", value.ProductionDate(), writeString[types.DateTime])
+	writeOptional(obj, "vendorInfo", value.VendorInfo(), writeString[types.String500])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readCertificateHashDataChainType reads a field of type CertificateHashDataChainType (Part 2, Datatypes 2.9).
 func readCertificateHashDataChainType(parent *object, path string, raw json.RawMessage) (types.CertificateHashDataChainType, bool) {
 	obj, isObject := parent.child(path, raw, "CertificateHashDataChainType", "Datatypes 2.9")
@@ -919,6 +954,35 @@ func writeCompositeScheduleType(out *jsonWriter, path string, value types.Compos
 	obj.end()
 }
 
+// readConstantStreamDataType reads a field of type ConstantStreamDataType (Part 2, Datatypes 2.28).
+func readConstantStreamDataType(parent *object, path string, raw json.RawMessage) (types.ConstantStreamDataType, bool) {
+	obj, isObject := parent.child(path, raw, "ConstantStreamDataType", "Datatypes 2.28")
+	if !isObject {
+		return types.ConstantStreamDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ConstantStreamDataTypeFields{
+		Id:                   required(obj, "id", integer),
+		VariableMonitoringId: required(obj, "variableMonitoringId", integer),
+		Params:               required(obj, "params", readPeriodicEventStreamParamsType),
+		CustomData:           optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewConstantStreamDataType)
+}
+
+// writeConstantStreamDataType writes value, a ConstantStreamDataType (Part 2, Datatypes 2.28).
+func writeConstantStreamDataType(out *jsonWriter, path string, value types.ConstantStreamDataType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeField(obj, "variableMonitoringId", value.VariableMonitoringId(), writeInteger)
+	writeField(obj, "params", value.Params(), writePeriodicEventStreamParamsType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readConsumptionCostType reads a field of type ConsumptionCostType (Part 2, Datatypes 2.29).
 func readConsumptionCostType(parent *object, path string, raw json.RawMessage) (types.ConsumptionCostType, bool) {
 	obj, isObject := parent.child(path, raw, "ConsumptionCostType", "Datatypes 2.29")
@@ -1179,6 +1243,107 @@ func writeDERChargingParametersType(out *jsonWriter, path string, value types.DE
 	obj.end()
 }
 
+// readDERCurveGetType reads a field of type DERCurveGetType (Part 2, Datatypes 2.35).
+func readDERCurveGetType(parent *object, path string, raw json.RawMessage) (types.DERCurveGetType, bool) {
+	obj, isObject := parent.child(path, raw, "DERCurveGetType", "Datatypes 2.35")
+	if !isObject {
+		return types.DERCurveGetType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.DERCurveGetTypeFields{
+		Id:           required(obj, "id", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		CurveType:    required(obj, "curveType", fromText("DERControlEnumType", types.ParseDERControlEnumType)),
+		IsDefault:    required(obj, "isDefault", boolean),
+		IsSuperseded: required(obj, "isSuperseded", boolean),
+		Curve:        required(obj, "curve", readDERCurveType),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewDERCurveGetType)
+}
+
+// writeDERCurveGetType writes value, a DERCurveGetType (Part 2, Datatypes 2.35).
+func writeDERCurveGetType(out *jsonWriter, path string, value types.DERCurveGetType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeString[types.IdentifierString36])
+	writeField(obj, "curveType", value.CurveType(), writeEnum[types.DERControlEnumType])
+	writeField(obj, "isDefault", value.IsDefault(), writeBoolean)
+	writeField(obj, "isSuperseded", value.IsSuperseded(), writeBoolean)
+	writeField(obj, "curve", value.Curve(), writeDERCurveType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readDERCurvePointsType reads a field of type DERCurvePointsType (Part 2, Datatypes 2.36).
+func readDERCurvePointsType(parent *object, path string, raw json.RawMessage) (types.DERCurvePointsType, bool) {
+	obj, isObject := parent.child(path, raw, "DERCurvePointsType", "Datatypes 2.36")
+	if !isObject {
+		return types.DERCurvePointsType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.DERCurvePointsTypeFields{
+		X:          required(obj, "x", decimal),
+		Y:          required(obj, "y", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewDERCurvePointsType))
+}
+
+// writeDERCurvePointsType writes value, a DERCurvePointsType (Part 2, Datatypes 2.36).
+func writeDERCurvePointsType(out *jsonWriter, path string, value types.DERCurvePointsType) {
+	obj := out.object(path)
+	writeField(obj, "x", value.X(), writeDecimal)
+	writeField(obj, "y", value.Y(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readDERCurveType reads a field of type DERCurveType (Part 2, Datatypes 2.37).
+func readDERCurveType(parent *object, path string, raw json.RawMessage) (types.DERCurveType, bool) {
+	obj, isObject := parent.child(path, raw, "DERCurveType", "Datatypes 2.37")
+	if !isObject {
+		return types.DERCurveType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.DERCurveTypeFields{
+		Priority:            required(obj, "priority", integer),
+		YUnit:               required(obj, "yUnit", fromText("DERUnitEnumType", types.ParseDERUnitEnumType)),
+		ResponseTime:        optional(obj, "responseTime", decimal),
+		StartTime:           optional(obj, "startTime", dateTime()),
+		Duration:            optional(obj, "duration", decimal),
+		Hysteresis:          optional(obj, "hysteresis", readHysteresisType),
+		VoltageParams:       optional(obj, "voltageParams", readVoltageParamsType),
+		ReactivePowerParams: optional(obj, "reactivePowerParams", readReactivePowerParamsType),
+		CurveData:           required(obj, "curveData", list("DERCurvePointsType", "1..10", 1, 10, readDERCurvePointsType)),
+		CustomData:          optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewDERCurveType)
+}
+
+// writeDERCurveType writes value, a DERCurveType (Part 2, Datatypes 2.37).
+func writeDERCurveType(out *jsonWriter, path string, value types.DERCurveType) {
+	obj := out.object(path)
+	writeField(obj, "priority", value.Priority(), writeInteger)
+	writeField(obj, "yUnit", value.YUnit(), writeEnum[types.DERUnitEnumType])
+	writeOptional(obj, "responseTime", value.ResponseTime(), writeDecimal)
+	writeOptional(obj, "startTime", value.StartTime(), writeString[types.DateTime])
+	writeOptional(obj, "duration", value.Duration(), writeDecimal)
+	writeOptional(obj, "hysteresis", value.Hysteresis(), writeHysteresisType)
+	writeOptional(obj, "voltageParams", value.VoltageParams(), writeVoltageParamsType)
+	writeOptional(obj, "reactivePowerParams", value.ReactivePowerParams(), writeReactivePowerParamsType)
+	writeList(obj, "curveData", value.CurveData(), writeDERCurvePointsType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readEVAbsolutePriceScheduleEntryType reads a field of type EVAbsolutePriceScheduleEntryType (Part 2, Datatypes 2.40).
 func readEVAbsolutePriceScheduleEntryType(parent *object, path string, raw json.RawMessage) (types.EVAbsolutePriceScheduleEntryType, bool) {
 	obj, isObject := parent.child(path, raw, "EVAbsolutePriceScheduleEntryType", "Datatypes 2.40")
@@ -1372,6 +1537,72 @@ func writeEVSEType(out *jsonWriter, path string, value types.EVSEType) {
 	obj.end()
 }
 
+// readEnterServiceGetType reads a field of type EnterServiceGetType (Part 2, Datatypes 2.38).
+func readEnterServiceGetType(parent *object, path string, raw json.RawMessage) (types.EnterServiceGetType, bool) {
+	obj, isObject := parent.child(path, raw, "EnterServiceGetType", "Datatypes 2.38")
+	if !isObject {
+		return types.EnterServiceGetType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EnterServiceGetTypeFields{
+		Id:           required(obj, "id", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		EnterService: required(obj, "enterService", readEnterServiceType),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEnterServiceGetType)
+}
+
+// writeEnterServiceGetType writes value, a EnterServiceGetType (Part 2, Datatypes 2.38).
+func writeEnterServiceGetType(out *jsonWriter, path string, value types.EnterServiceGetType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeString[types.IdentifierString36])
+	writeField(obj, "enterService", value.EnterService(), writeEnterServiceType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEnterServiceType reads a field of type EnterServiceType (Part 2, Datatypes 2.39).
+func readEnterServiceType(parent *object, path string, raw json.RawMessage) (types.EnterServiceType, bool) {
+	obj, isObject := parent.child(path, raw, "EnterServiceType", "Datatypes 2.39")
+	if !isObject {
+		return types.EnterServiceType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EnterServiceTypeFields{
+		Priority:    required(obj, "priority", integer),
+		HighVoltage: required(obj, "highVoltage", decimal),
+		LowVoltage:  required(obj, "lowVoltage", decimal),
+		HighFreq:    required(obj, "highFreq", decimal),
+		LowFreq:     required(obj, "lowFreq", decimal),
+		Delay:       optional(obj, "delay", decimal),
+		RandomDelay: optional(obj, "randomDelay", decimal),
+		RampRate:    optional(obj, "rampRate", decimal),
+		CustomData:  optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEnterServiceType)
+}
+
+// writeEnterServiceType writes value, a EnterServiceType (Part 2, Datatypes 2.39).
+func writeEnterServiceType(out *jsonWriter, path string, value types.EnterServiceType) {
+	obj := out.object(path)
+	writeField(obj, "priority", value.Priority(), writeInteger)
+	writeField(obj, "highVoltage", value.HighVoltage(), writeDecimal)
+	writeField(obj, "lowVoltage", value.LowVoltage(), writeDecimal)
+	writeField(obj, "highFreq", value.HighFreq(), writeDecimal)
+	writeField(obj, "lowFreq", value.LowFreq(), writeDecimal)
+	writeOptional(obj, "delay", value.Delay(), writeDecimal)
+	writeOptional(obj, "randomDelay", value.RandomDelay(), writeDecimal)
+	writeOptional(obj, "rampRate", value.RampRate(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readEventDataType reads a field of type EventDataType (Part 2, Datatypes 2.43).
 func readEventDataType(parent *object, path string, raw json.RawMessage) (types.EventDataType, bool) {
 	obj, isObject := parent.child(path, raw, "EventDataType", "Datatypes 2.43")
@@ -1456,6 +1687,204 @@ func writeFirmwareType(out *jsonWriter, path string, value types.FirmwareType) {
 	obj.end()
 }
 
+// readFixedPFGetType reads a field of type FixedPFGetType (Part 2, Datatypes 2.49).
+func readFixedPFGetType(parent *object, path string, raw json.RawMessage) (types.FixedPFGetType, bool) {
+	obj, isObject := parent.child(path, raw, "FixedPFGetType", "Datatypes 2.49")
+	if !isObject {
+		return types.FixedPFGetType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.FixedPFGetTypeFields{
+		Id:           required(obj, "id", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		IsDefault:    required(obj, "isDefault", boolean),
+		IsSuperseded: required(obj, "isSuperseded", boolean),
+		FixedPF:      required(obj, "fixedPF", readFixedPFType),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewFixedPFGetType)
+}
+
+// writeFixedPFGetType writes value, a FixedPFGetType (Part 2, Datatypes 2.49).
+func writeFixedPFGetType(out *jsonWriter, path string, value types.FixedPFGetType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeString[types.IdentifierString36])
+	writeField(obj, "isDefault", value.IsDefault(), writeBoolean)
+	writeField(obj, "isSuperseded", value.IsSuperseded(), writeBoolean)
+	writeField(obj, "fixedPF", value.FixedPF(), writeFixedPFType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readFixedPFType reads a field of type FixedPFType (Part 2, Datatypes 2.50).
+func readFixedPFType(parent *object, path string, raw json.RawMessage) (types.FixedPFType, bool) {
+	obj, isObject := parent.child(path, raw, "FixedPFType", "Datatypes 2.50")
+	if !isObject {
+		return types.FixedPFType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.FixedPFTypeFields{
+		Priority:     required(obj, "priority", integer),
+		Displacement: required(obj, "displacement", decimal),
+		Excitation:   required(obj, "excitation", boolean),
+		StartTime:    optional(obj, "startTime", dateTime()),
+		Duration:     optional(obj, "duration", decimal),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewFixedPFType)
+}
+
+// writeFixedPFType writes value, a FixedPFType (Part 2, Datatypes 2.50).
+func writeFixedPFType(out *jsonWriter, path string, value types.FixedPFType) {
+	obj := out.object(path)
+	writeField(obj, "priority", value.Priority(), writeInteger)
+	writeField(obj, "displacement", value.Displacement(), writeDecimal)
+	writeField(obj, "excitation", value.Excitation(), writeBoolean)
+	writeOptional(obj, "startTime", value.StartTime(), writeString[types.DateTime])
+	writeOptional(obj, "duration", value.Duration(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readFixedVarGetType reads a field of type FixedVarGetType (Part 2, Datatypes 2.51).
+func readFixedVarGetType(parent *object, path string, raw json.RawMessage) (types.FixedVarGetType, bool) {
+	obj, isObject := parent.child(path, raw, "FixedVarGetType", "Datatypes 2.51")
+	if !isObject {
+		return types.FixedVarGetType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.FixedVarGetTypeFields{
+		Id:           required(obj, "id", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		IsDefault:    required(obj, "isDefault", boolean),
+		IsSuperseded: required(obj, "isSuperseded", boolean),
+		FixedVar:     required(obj, "fixedVar", readFixedVarType),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewFixedVarGetType)
+}
+
+// writeFixedVarGetType writes value, a FixedVarGetType (Part 2, Datatypes 2.51).
+func writeFixedVarGetType(out *jsonWriter, path string, value types.FixedVarGetType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeString[types.IdentifierString36])
+	writeField(obj, "isDefault", value.IsDefault(), writeBoolean)
+	writeField(obj, "isSuperseded", value.IsSuperseded(), writeBoolean)
+	writeField(obj, "fixedVar", value.FixedVar(), writeFixedVarType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readFixedVarType reads a field of type FixedVarType (Part 2, Datatypes 2.52).
+func readFixedVarType(parent *object, path string, raw json.RawMessage) (types.FixedVarType, bool) {
+	obj, isObject := parent.child(path, raw, "FixedVarType", "Datatypes 2.52")
+	if !isObject {
+		return types.FixedVarType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.FixedVarTypeFields{
+		Priority:   required(obj, "priority", integer),
+		Setpoint:   required(obj, "setpoint", decimal),
+		Unit:       required(obj, "unit", fromText("DERUnitEnumType", types.ParseDERUnitEnumType)),
+		StartTime:  optional(obj, "startTime", dateTime()),
+		Duration:   optional(obj, "duration", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewFixedVarType)
+}
+
+// writeFixedVarType writes value, a FixedVarType (Part 2, Datatypes 2.52).
+func writeFixedVarType(out *jsonWriter, path string, value types.FixedVarType) {
+	obj := out.object(path)
+	writeField(obj, "priority", value.Priority(), writeInteger)
+	writeField(obj, "setpoint", value.Setpoint(), writeDecimal)
+	writeField(obj, "unit", value.Unit(), writeEnum[types.DERUnitEnumType])
+	writeOptional(obj, "startTime", value.StartTime(), writeString[types.DateTime])
+	writeOptional(obj, "duration", value.Duration(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readFreqDroopGetType reads a field of type FreqDroopGetType (Part 2, Datatypes 2.53).
+func readFreqDroopGetType(parent *object, path string, raw json.RawMessage) (types.FreqDroopGetType, bool) {
+	obj, isObject := parent.child(path, raw, "FreqDroopGetType", "Datatypes 2.53")
+	if !isObject {
+		return types.FreqDroopGetType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.FreqDroopGetTypeFields{
+		Id:           required(obj, "id", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		IsDefault:    required(obj, "isDefault", boolean),
+		IsSuperseded: required(obj, "isSuperseded", boolean),
+		FreqDroop:    required(obj, "freqDroop", readFreqDroopType),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewFreqDroopGetType)
+}
+
+// writeFreqDroopGetType writes value, a FreqDroopGetType (Part 2, Datatypes 2.53).
+func writeFreqDroopGetType(out *jsonWriter, path string, value types.FreqDroopGetType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeString[types.IdentifierString36])
+	writeField(obj, "isDefault", value.IsDefault(), writeBoolean)
+	writeField(obj, "isSuperseded", value.IsSuperseded(), writeBoolean)
+	writeField(obj, "freqDroop", value.FreqDroop(), writeFreqDroopType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readFreqDroopType reads a field of type FreqDroopType (Part 2, Datatypes 2.54).
+func readFreqDroopType(parent *object, path string, raw json.RawMessage) (types.FreqDroopType, bool) {
+	obj, isObject := parent.child(path, raw, "FreqDroopType", "Datatypes 2.54")
+	if !isObject {
+		return types.FreqDroopType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.FreqDroopTypeFields{
+		Priority:     required(obj, "priority", integer),
+		OverFreq:     required(obj, "overFreq", decimal),
+		UnderFreq:    required(obj, "underFreq", decimal),
+		OverDroop:    required(obj, "overDroop", decimal),
+		UnderDroop:   required(obj, "underDroop", decimal),
+		ResponseTime: required(obj, "responseTime", decimal),
+		StartTime:    optional(obj, "startTime", dateTime()),
+		Duration:     optional(obj, "duration", decimal),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewFreqDroopType)
+}
+
+// writeFreqDroopType writes value, a FreqDroopType (Part 2, Datatypes 2.54).
+func writeFreqDroopType(out *jsonWriter, path string, value types.FreqDroopType) {
+	obj := out.object(path)
+	writeField(obj, "priority", value.Priority(), writeInteger)
+	writeField(obj, "overFreq", value.OverFreq(), writeDecimal)
+	writeField(obj, "underFreq", value.UnderFreq(), writeDecimal)
+	writeField(obj, "overDroop", value.OverDroop(), writeDecimal)
+	writeField(obj, "underDroop", value.UnderDroop(), writeDecimal)
+	writeField(obj, "responseTime", value.ResponseTime(), writeDecimal)
+	writeOptional(obj, "startTime", value.StartTime(), writeString[types.DateTime])
+	writeOptional(obj, "duration", value.Duration(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readGetVariableDataType reads a field of type GetVariableDataType (Part 2, Datatypes 2.55).
 func readGetVariableDataType(parent *object, path string, raw json.RawMessage) (types.GetVariableDataType, bool) {
 	obj, isObject := parent.child(path, raw, "GetVariableDataType", "Datatypes 2.55")
@@ -1516,6 +1945,93 @@ func writeGetVariableResultType(out *jsonWriter, path string, value types.GetVar
 	writeField(obj, "component", value.Component(), writeComponentType)
 	writeField(obj, "variable", value.Variable(), writeVariableType)
 	writeOptional(obj, "attributeStatusInfo", value.AttributeStatusInfo(), writeStatusInfoType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readGradientGetType reads a field of type GradientGetType (Part 2, Datatypes 2.57).
+func readGradientGetType(parent *object, path string, raw json.RawMessage) (types.GradientGetType, bool) {
+	obj, isObject := parent.child(path, raw, "GradientGetType", "Datatypes 2.57")
+	if !isObject {
+		return types.GradientGetType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.GradientGetTypeFields{
+		Id:         required(obj, "id", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		Gradient:   required(obj, "gradient", readGradientType),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewGradientGetType)
+}
+
+// writeGradientGetType writes value, a GradientGetType (Part 2, Datatypes 2.57).
+func writeGradientGetType(out *jsonWriter, path string, value types.GradientGetType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeString[types.IdentifierString36])
+	writeField(obj, "gradient", value.Gradient(), writeGradientType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readGradientType reads a field of type GradientType (Part 2, Datatypes 2.58).
+func readGradientType(parent *object, path string, raw json.RawMessage) (types.GradientType, bool) {
+	obj, isObject := parent.child(path, raw, "GradientType", "Datatypes 2.58")
+	if !isObject {
+		return types.GradientType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.GradientTypeFields{
+		Priority:     required(obj, "priority", integer),
+		Gradient:     required(obj, "gradient", decimal),
+		SoftGradient: required(obj, "softGradient", decimal),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewGradientType)
+}
+
+// writeGradientType writes value, a GradientType (Part 2, Datatypes 2.58).
+func writeGradientType(out *jsonWriter, path string, value types.GradientType) {
+	obj := out.object(path)
+	writeField(obj, "priority", value.Priority(), writeInteger)
+	writeField(obj, "gradient", value.Gradient(), writeDecimal)
+	writeField(obj, "softGradient", value.SoftGradient(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readHysteresisType reads a field of type HysteresisType (Part 2, Datatypes 2.59).
+func readHysteresisType(parent *object, path string, raw json.RawMessage) (types.HysteresisType, bool) {
+	obj, isObject := parent.child(path, raw, "HysteresisType", "Datatypes 2.59")
+	if !isObject {
+		return types.HysteresisType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.HysteresisTypeFields{
+		HysteresisHigh:     optional(obj, "hysteresisHigh", decimal),
+		HysteresisLow:      optional(obj, "hysteresisLow", decimal),
+		HysteresisDelay:    optional(obj, "hysteresisDelay", decimal),
+		HysteresisGradient: optional(obj, "hysteresisGradient", decimal),
+		CustomData:         optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewHysteresisType))
+}
+
+// writeHysteresisType writes value, a HysteresisType (Part 2, Datatypes 2.59).
+func writeHysteresisType(out *jsonWriter, path string, value types.HysteresisType) {
+	obj := out.object(path)
+	writeOptional(obj, "hysteresisHigh", value.HysteresisHigh(), writeDecimal)
+	writeOptional(obj, "hysteresisLow", value.HysteresisLow(), writeDecimal)
+	writeOptional(obj, "hysteresisDelay", value.HysteresisDelay(), writeDecimal)
+	writeOptional(obj, "hysteresisGradient", value.HysteresisGradient(), writeDecimal)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -1611,6 +2127,70 @@ func writeLimitAtSoCType(out *jsonWriter, path string, value types.LimitAtSoCTyp
 	obj := out.object(path)
 	writeField(obj, "soc", value.Soc(), writeInteger)
 	writeField(obj, "limit", value.Limit(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readLimitMaxDischargeGetType reads a field of type LimitMaxDischargeGetType (Part 2, Datatypes 2.63).
+func readLimitMaxDischargeGetType(parent *object, path string, raw json.RawMessage) (types.LimitMaxDischargeGetType, bool) {
+	obj, isObject := parent.child(path, raw, "LimitMaxDischargeGetType", "Datatypes 2.63")
+	if !isObject {
+		return types.LimitMaxDischargeGetType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.LimitMaxDischargeGetTypeFields{
+		Id:                required(obj, "id", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		IsDefault:         required(obj, "isDefault", boolean),
+		IsSuperseded:      required(obj, "isSuperseded", boolean),
+		LimitMaxDischarge: required(obj, "limitMaxDischarge", readLimitMaxDischargeType),
+		CustomData:        optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewLimitMaxDischargeGetType)
+}
+
+// writeLimitMaxDischargeGetType writes value, a LimitMaxDischargeGetType (Part 2, Datatypes 2.63).
+func writeLimitMaxDischargeGetType(out *jsonWriter, path string, value types.LimitMaxDischargeGetType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeString[types.IdentifierString36])
+	writeField(obj, "isDefault", value.IsDefault(), writeBoolean)
+	writeField(obj, "isSuperseded", value.IsSuperseded(), writeBoolean)
+	writeField(obj, "limitMaxDischarge", value.LimitMaxDischarge(), writeLimitMaxDischargeType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readLimitMaxDischargeType reads a field of type LimitMaxDischargeType (Part 2, Datatypes 2.64).
+func readLimitMaxDischargeType(parent *object, path string, raw json.RawMessage) (types.LimitMaxDischargeType, bool) {
+	obj, isObject := parent.child(path, raw, "LimitMaxDischargeType", "Datatypes 2.64")
+	if !isObject {
+		return types.LimitMaxDischargeType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.LimitMaxDischargeTypeFields{
+		Priority:                required(obj, "priority", integer),
+		PctMaxDischargePower:    optional(obj, "pctMaxDischargePower", decimal),
+		StartTime:               optional(obj, "startTime", dateTime()),
+		Duration:                optional(obj, "duration", decimal),
+		PowerMonitoringMustTrip: optional(obj, "powerMonitoringMustTrip", readDERCurveType),
+		CustomData:              optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewLimitMaxDischargeType)
+}
+
+// writeLimitMaxDischargeType writes value, a LimitMaxDischargeType (Part 2, Datatypes 2.64).
+func writeLimitMaxDischargeType(out *jsonWriter, path string, value types.LimitMaxDischargeType) {
+	obj := out.object(path)
+	writeField(obj, "priority", value.Priority(), writeInteger)
+	writeOptional(obj, "pctMaxDischargePower", value.PctMaxDischargePower(), writeDecimal)
+	writeOptional(obj, "startTime", value.StartTime(), writeString[types.DateTime])
+	writeOptional(obj, "duration", value.Duration(), writeDecimal)
+	writeOptional(obj, "powerMonitoringMustTrip", value.PowerMonitoringMustTrip(), writeDERCurveType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -2138,6 +2718,35 @@ func writeRationalNumberType(out *jsonWriter, path string, value types.RationalN
 	obj.end()
 }
 
+// readReactivePowerParamsType reads a field of type ReactivePowerParamsType (Part 2, Datatypes 2.82).
+func readReactivePowerParamsType(parent *object, path string, raw json.RawMessage) (types.ReactivePowerParamsType, bool) {
+	obj, isObject := parent.child(path, raw, "ReactivePowerParamsType", "Datatypes 2.82")
+	if !isObject {
+		return types.ReactivePowerParamsType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ReactivePowerParamsTypeFields{
+		VRef:                       optional(obj, "vRef", decimal),
+		AutonomousVRefEnable:       optional(obj, "autonomousVRefEnable", boolean),
+		AutonomousVRefTimeConstant: optional(obj, "autonomousVRefTimeConstant", decimal),
+		CustomData:                 optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewReactivePowerParamsType))
+}
+
+// writeReactivePowerParamsType writes value, a ReactivePowerParamsType (Part 2, Datatypes 2.82).
+func writeReactivePowerParamsType(out *jsonWriter, path string, value types.ReactivePowerParamsType) {
+	obj := out.object(path)
+	writeOptional(obj, "vRef", value.VRef(), writeDecimal)
+	writeOptional(obj, "autonomousVRefEnable", value.AutonomousVRefEnable(), writeBoolean)
+	writeOptional(obj, "autonomousVRefTimeConstant", value.AutonomousVRefTimeConstant(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readRelativeTimeIntervalType reads a field of type RelativeTimeIntervalType (Part 2, Datatypes 2.83).
 func readRelativeTimeIntervalType(parent *object, path string, raw json.RawMessage) (types.RelativeTimeIntervalType, bool) {
 	obj, isObject := parent.child(path, raw, "RelativeTimeIntervalType", "Datatypes 2.83")
@@ -2487,6 +3096,33 @@ func writeStatusInfoType(out *jsonWriter, path string, value types.StatusInfoTyp
 	obj := out.object(path)
 	writeField(obj, "reasonCode", value.ReasonCode(), writeString[types.String20])
 	writeOptional(obj, "additionalInfo", value.AdditionalInfo(), writeString[types.String1024])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readStreamDataElementType reads a field of type StreamDataElementType (Part 2, Datatypes 2.94).
+func readStreamDataElementType(parent *object, path string, raw json.RawMessage) (types.StreamDataElementType, bool) {
+	obj, isObject := parent.child(path, raw, "StreamDataElementType", "Datatypes 2.94")
+	if !isObject {
+		return types.StreamDataElementType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.StreamDataElementTypeFields{
+		T:          required(obj, "t", decimal),
+		V:          required(obj, "v", fromText("string[0..2500]", types.NewString2500)),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewStreamDataElementType))
+}
+
+// writeStreamDataElementType writes value, a StreamDataElementType (Part 2, Datatypes 2.94).
+func writeStreamDataElementType(out *jsonWriter, path string, value types.StreamDataElementType) {
+	obj := out.object(path)
+	writeField(obj, "t", value.T(), writeDecimal)
+	writeField(obj, "v", value.V(), writeString[types.String2500])
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -3383,6 +4019,35 @@ func writeVariableType(out *jsonWriter, path string, value types.VariableType) {
 	obj := out.object(path)
 	writeField(obj, "name", value.Name(), writeString[types.IdentifierString50])
 	writeOptional(obj, "instance", value.Instance(), writeString[types.IdentifierString50])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readVoltageParamsType reads a field of type VoltageParamsType (Part 2, Datatypes 2.120).
+func readVoltageParamsType(parent *object, path string, raw json.RawMessage) (types.VoltageParamsType, bool) {
+	obj, isObject := parent.child(path, raw, "VoltageParamsType", "Datatypes 2.120")
+	if !isObject {
+		return types.VoltageParamsType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.VoltageParamsTypeFields{
+		Hv10MinMeanValue:     optional(obj, "hv10MinMeanValue", decimal),
+		Hv10MinMeanTripDelay: optional(obj, "hv10MinMeanTripDelay", decimal),
+		PowerDuringCessation: optional(obj, "powerDuringCessation", fromText("PowerDuringCessationEnumType", types.ParsePowerDuringCessationEnumType)),
+		CustomData:           optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewVoltageParamsType)
+}
+
+// writeVoltageParamsType writes value, a VoltageParamsType (Part 2, Datatypes 2.120).
+func writeVoltageParamsType(out *jsonWriter, path string, value types.VoltageParamsType) {
+	obj := out.object(path)
+	writeOptional(obj, "hv10MinMeanValue", value.Hv10MinMeanValue(), writeDecimal)
+	writeOptional(obj, "hv10MinMeanTripDelay", value.Hv10MinMeanTripDelay(), writeDecimal)
+	writeOptional(obj, "powerDuringCessation", value.PowerDuringCessation(), writeEnum[types.PowerDuringCessationEnumType])
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }

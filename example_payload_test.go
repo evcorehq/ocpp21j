@@ -6,6 +6,7 @@ import (
 	"fmt"
 
 	"github.com/aasanchez/ocpp21messages/bootnotification"
+	"github.com/aasanchez/ocpp21messages/notifyperiodiceventstream"
 	types "github.com/aasanchez/ocpp21types"
 	"github.com/evcorehq/ocpp21j"
 )
@@ -40,6 +41,42 @@ func ExampleDecodeRequest() {
 
 	// Output:
 	// PowerUp SingleSocketCharger
+}
+
+// DecodeRequest also reads the Payload of a SEND: here the corrected
+// example of section 4.2.4 (errata 2026-09, item 4.2).
+func ExampleDecodeRequest_send() {
+	message, err := ocpp21j.Parse([]byte(`[6,"19223201",` +
+		`"NotifyPeriodicEventStream",{"id":123,"pending":0,` +
+		`"basetime":"2024-08-27T12:30:40Z",` +
+		`"data":[{"t":0,"v":"230.4"},{"t":5,"v":"230.2"}]}]`))
+	if err != nil {
+		fmt.Println(err)
+
+		return
+	}
+
+	send, isSend := message.(ocpp21j.Send)
+	if !isSend {
+		return
+	}
+
+	request, err := ocpp21j.DecodeRequest[notifyperiodiceventstream.Request](
+		send.Payload(),
+	)
+	if err != nil {
+		fmt.Println(err)
+
+		return
+	}
+
+	for _, element := range request.Data() {
+		fmt.Println(element.T(), element.V())
+	}
+
+	// Output:
+	// 0 230.4
+	// 5 230.2
 }
 
 // A Payload that breaks a rule gives a *PayloadError for each field, with

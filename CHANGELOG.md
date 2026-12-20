@@ -21,6 +21,15 @@ with the section names of Conventional Changelog. The project follows
   Number outside Table 3, so the application ignores the whole message
   (errata 2026-09, item 4.1). Every other broken rule is a
   `*ValidationError` that wraps `ErrInvalidMessage`. ([#3])
+- The spec constants of OCPP-J 2.1: `WebSocketSubprotocol` ("ocpp2.1",
+  section 3.1.2, Table 1), `ComponentOCPPCommCtrlr` and the variable names
+  `KeyRetryBackOffRepeatTimes`, `KeyRetryBackOffRandomRange`,
+  `KeyRetryBackOffWaitMinimum` and `KeyWebSocketPingInterval` (section 8).
+  ([#4])
+- `ChargingStationIdentity` and `NewChargingStationIdentity` check the
+  identity of the connection URL (section 3.1.1): identifierString
+  characters, no colon, at most 48 characters. `Equal` ignores case. Errors
+  wrap `ErrInvalidChargingStationIdentity`. ([#4])
 
 ### Documentation
 
@@ -39,3 +48,4 @@ with the section names of Conventional Changelog. The project follows
 [#1]: https://github.com/evcorehq/ocpp21j/pull/1
 [#2]: https://github.com/evcorehq/ocpp21j/pull/2
 [#3]: https://github.com/evcorehq/ocpp21j/pull/3
+[#4]: https://github.com/evcorehq/ocpp21j/pull/4

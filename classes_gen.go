@@ -1423,6 +1423,39 @@ func writeEventDataType(out *jsonWriter, path string, value types.EventDataType)
 	obj.end()
 }
 
+// readFirmwareType reads a field of type FirmwareType (Part 2, Datatypes 2.48).
+func readFirmwareType(parent *object, path string, raw json.RawMessage) (types.FirmwareType, bool) {
+	obj, isObject := parent.child(path, raw, "FirmwareType", "Datatypes 2.48")
+	if !isObject {
+		return types.FirmwareType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.FirmwareTypeFields{
+		Location:           required(obj, "location", fromText("string[0..2000]", types.NewString2000)),
+		RetrieveDateTime:   required(obj, "retrieveDateTime", dateTime()),
+		InstallDateTime:    optional(obj, "installDateTime", dateTime()),
+		SigningCertificate: optional(obj, "signingCertificate", fromText("string[0..5500]", types.NewString5500)),
+		Signature:          optional(obj, "signature", fromText("string[0..800]", types.NewString800)),
+		CustomData:         optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewFirmwareType))
+}
+
+// writeFirmwareType writes value, a FirmwareType (Part 2, Datatypes 2.48).
+func writeFirmwareType(out *jsonWriter, path string, value types.FirmwareType) {
+	obj := out.object(path)
+	writeField(obj, "location", value.Location(), writeString[types.String2000])
+	writeField(obj, "retrieveDateTime", value.RetrieveDateTime(), writeString[types.DateTime])
+	writeOptional(obj, "installDateTime", value.InstallDateTime(), writeString[types.DateTime])
+	writeOptional(obj, "signingCertificate", value.SigningCertificate(), writeString[types.String5500])
+	writeOptional(obj, "signature", value.Signature(), writeString[types.String800])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readGetVariableDataType reads a field of type GetVariableDataType (Part 2, Datatypes 2.55).
 func readGetVariableDataType(parent *object, path string, raw json.RawMessage) (types.GetVariableDataType, bool) {
 	obj, isObject := parent.child(path, raw, "GetVariableDataType", "Datatypes 2.55")
@@ -1636,6 +1669,47 @@ func writeMessageContentType(out *jsonWriter, path string, value types.MessageCo
 	writeField(obj, "format", value.Format(), writeEnum[types.MessageFormatEnumType])
 	writeOptional(obj, "language", value.Language(), writeString[types.String8])
 	writeField(obj, "content", value.Content(), writeString[types.String1024])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readMessageInfoType reads a field of type MessageInfoType (Part 2, Datatypes 2.67).
+func readMessageInfoType(parent *object, path string, raw json.RawMessage) (types.MessageInfoType, bool) {
+	obj, isObject := parent.child(path, raw, "MessageInfoType", "Datatypes 2.67")
+	if !isObject {
+		return types.MessageInfoType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.MessageInfoTypeFields{
+		Id:            required(obj, "id", integer),
+		Priority:      required(obj, "priority", fromText("MessagePriorityEnumType", types.ParseMessagePriorityEnumType)),
+		State:         optional(obj, "state", fromText("MessageStateEnumType", types.ParseMessageStateEnumType)),
+		StartDateTime: optional(obj, "startDateTime", dateTime()),
+		EndDateTime:   optional(obj, "endDateTime", dateTime()),
+		TransactionId: optional(obj, "transactionId", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		Message:       required(obj, "message", readMessageContentType),
+		Display:       optional(obj, "display", readComponentType),
+		MessageExtra:  optionalList(obj, "messageExtra", list("MessageContentType", "0..4", 1, 4, readMessageContentType)),
+		CustomData:    optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewMessageInfoType)
+}
+
+// writeMessageInfoType writes value, a MessageInfoType (Part 2, Datatypes 2.67).
+func writeMessageInfoType(out *jsonWriter, path string, value types.MessageInfoType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeField(obj, "priority", value.Priority(), writeEnum[types.MessagePriorityEnumType])
+	writeOptional(obj, "state", value.State(), writeEnum[types.MessageStateEnumType])
+	writeOptional(obj, "startDateTime", value.StartDateTime(), writeString[types.DateTime])
+	writeOptional(obj, "endDateTime", value.EndDateTime(), writeString[types.DateTime])
+	writeOptional(obj, "transactionId", value.TransactionId(), writeString[types.IdentifierString36])
+	writeField(obj, "message", value.Message(), writeMessageContentType)
+	writeOptional(obj, "display", value.Display(), writeComponentType)
+	writeOptionalList(obj, "messageExtra", value.MessageExtra(), writeMessageContentType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }

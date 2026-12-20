@@ -65,6 +65,10 @@ with the section names of Conventional Changelog. The project follows
   NotifyEVChargingSchedule, NotifyPriorityCharging,
   PullDynamicScheduleUpdate, ReportChargingProfiles, SetChargingProfile,
   UpdateDynamicSchedule and UsePriorityCharging. ([#10])
+- The payload codec for the firmware and display messages:
+  ClearDisplayMessage, FirmwareStatusNotification, GetDisplayMessages,
+  NotifyDisplayMessages, PublishFirmware, PublishFirmwareStatusNotification,
+  SetDisplayMessage, UnpublishFirmware and UpdateFirmware. ([#11])
 
 ### Documentation
 
@@ -90,3 +94,4 @@ with the section names of Conventional Changelog. The project follows
 [#8]: https://github.com/evcorehq/ocpp21j/pull/8
 [#9]: https://github.com/evcorehq/ocpp21j/pull/9
 [#10]: https://github.com/evcorehq/ocpp21j/pull/10
+[#11]: https://github.com/evcorehq/ocpp21j/pull/11

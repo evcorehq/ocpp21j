@@ -166,8 +166,9 @@ each fault to an ErrorCode of Table 9:
 
 `customData` takes any field next to `vendorId` (section 9).
 
-> The codec covers 35 of the 91 messages so far: the core, provisioning and
-> security messages. The next pull requests add the other groups.
+> The codec covers 46 of the 91 messages so far: the core, provisioning,
+> security and transaction messages. The next pull requests add the other
+> groups.
 
 ### Check the Charging Station identity
 

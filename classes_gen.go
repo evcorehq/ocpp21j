@@ -48,6 +48,53 @@ func writeAPNType(out *jsonWriter, path string, value types.APNType) {
 	obj.end()
 }
 
+// readAbsolutePriceScheduleType reads a field of type AbsolutePriceScheduleType (Part 2, Datatypes 2.1).
+func readAbsolutePriceScheduleType(parent *object, path string, raw json.RawMessage) (types.AbsolutePriceScheduleType, bool) {
+	obj, isObject := parent.child(path, raw, "AbsolutePriceScheduleType", "Datatypes 2.1")
+	if !isObject {
+		return types.AbsolutePriceScheduleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.AbsolutePriceScheduleTypeFields{
+		TimeAnchor:                 required(obj, "timeAnchor", dateTime()),
+		PriceScheduleID:            required(obj, "priceScheduleID", integer),
+		PriceScheduleDescription:   optional(obj, "priceScheduleDescription", fromText("string[0..160]", types.NewString160)),
+		Currency:                   required(obj, "currency", fromText("string[0..3]", types.NewString3)),
+		Language:                   required(obj, "language", fromText("string[0..8]", types.NewString8)),
+		PriceAlgorithm:             required(obj, "priceAlgorithm", fromText("string[0..2000]", types.NewString2000)),
+		PriceRuleStacks:            required(obj, "priceRuleStacks", list("PriceRuleStackType", "1..1024", 1, 1024, readPriceRuleStackType)),
+		TaxRules:                   optionalList(obj, "taxRules", list("TaxRuleType", "0..10", 1, 10, readTaxRuleType)),
+		AdditionalSelectedServices: optionalList(obj, "additionalSelectedServices", list("AdditionalSelectedServicesType", "0..5", 1, 5, readAdditionalSelectedServicesType)),
+		OverstayRuleList:           optional(obj, "overstayRuleList", readOverstayRuleListType),
+		MinimumCost:                optional(obj, "minimumCost", readRationalNumberType),
+		MaximumCost:                optional(obj, "maximumCost", readRationalNumberType),
+		CustomData:                 optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewAbsolutePriceScheduleType)
+}
+
+// writeAbsolutePriceScheduleType writes value, a AbsolutePriceScheduleType (Part 2, Datatypes 2.1).
+func writeAbsolutePriceScheduleType(out *jsonWriter, path string, value types.AbsolutePriceScheduleType) {
+	obj := out.object(path)
+	writeField(obj, "timeAnchor", value.TimeAnchor(), writeString[types.DateTime])
+	writeField(obj, "priceScheduleID", value.PriceScheduleID(), writeInteger)
+	writeOptional(obj, "priceScheduleDescription", value.PriceScheduleDescription(), writeString[types.String160])
+	writeField(obj, "currency", value.Currency(), writeString[types.String3])
+	writeField(obj, "language", value.Language(), writeString[types.String8])
+	writeField(obj, "priceAlgorithm", value.PriceAlgorithm(), writeString[types.String2000])
+	writeList(obj, "priceRuleStacks", value.PriceRuleStacks(), writePriceRuleStackType)
+	writeOptionalList(obj, "taxRules", value.TaxRules(), writeTaxRuleType)
+	writeOptionalList(obj, "additionalSelectedServices", value.AdditionalSelectedServices(), writeAdditionalSelectedServicesType)
+	writeOptional(obj, "overstayRuleList", value.OverstayRuleList(), writeOverstayRuleListType)
+	writeOptional(obj, "minimumCost", value.MinimumCost(), writeRationalNumberType)
+	writeOptional(obj, "maximumCost", value.MaximumCost(), writeRationalNumberType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readAdditionalInfoType reads a field of type AdditionalInfoType (Part 2, Datatypes 2.3).
 func readAdditionalInfoType(parent *object, path string, raw json.RawMessage) (types.AdditionalInfoType, bool) {
 	obj, isObject := parent.child(path, raw, "AdditionalInfoType", "Datatypes 2.3")
@@ -71,6 +118,33 @@ func writeAdditionalInfoType(out *jsonWriter, path string, value types.Additiona
 	obj := out.object(path)
 	writeField(obj, "additionalIdToken", value.AdditionalIdToken(), writeString[types.IdentifierString255])
 	writeField(obj, "type", value.Type(), writeString[types.String50])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readAdditionalSelectedServicesType reads a field of type AdditionalSelectedServicesType (Part 2, Datatypes 2.4).
+func readAdditionalSelectedServicesType(parent *object, path string, raw json.RawMessage) (types.AdditionalSelectedServicesType, bool) {
+	obj, isObject := parent.child(path, raw, "AdditionalSelectedServicesType", "Datatypes 2.4")
+	if !isObject {
+		return types.AdditionalSelectedServicesType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.AdditionalSelectedServicesTypeFields{
+		ServiceName: required(obj, "serviceName", fromText("string[0..80]", types.NewString80)),
+		ServiceFee:  required(obj, "serviceFee", readRationalNumberType),
+		CustomData:  optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewAdditionalSelectedServicesType))
+}
+
+// writeAdditionalSelectedServicesType writes value, a AdditionalSelectedServicesType (Part 2, Datatypes 2.4).
+func writeAdditionalSelectedServicesType(out *jsonWriter, path string, value types.AdditionalSelectedServicesType) {
+	obj := out.object(path)
+	writeField(obj, "serviceName", value.ServiceName(), writeString[types.String80])
+	writeField(obj, "serviceFee", value.ServiceFee(), writeRationalNumberType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -222,6 +296,204 @@ func writeCertificateStatusType(out *jsonWriter, path string, value types.Certif
 	obj.end()
 }
 
+// readChargingPeriodType reads a field of type ChargingPeriodType (Part 2, Datatypes 2.15).
+func readChargingPeriodType(parent *object, path string, raw json.RawMessage) (types.ChargingPeriodType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingPeriodType", "Datatypes 2.15")
+	if !isObject {
+		return types.ChargingPeriodType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingPeriodTypeFields{
+		TariffId:    optional(obj, "tariffId", fromText("string[0..60]", types.NewString60)),
+		StartPeriod: required(obj, "startPeriod", dateTime()),
+		Dimensions:  optionalList(obj, "dimensions", list("CostDimensionType", "0..*", 1, 0, readCostDimensionType)),
+		CustomData:  optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewChargingPeriodType)
+}
+
+// writeChargingPeriodType writes value, a ChargingPeriodType (Part 2, Datatypes 2.15).
+func writeChargingPeriodType(out *jsonWriter, path string, value types.ChargingPeriodType) {
+	obj := out.object(path)
+	writeOptional(obj, "tariffId", value.TariffId(), writeString[types.String60])
+	writeField(obj, "startPeriod", value.StartPeriod(), writeString[types.DateTime])
+	writeOptionalList(obj, "dimensions", value.Dimensions(), writeCostDimensionType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readChargingProfileType reads a field of type ChargingProfileType (Part 2, Datatypes 2.17).
+func readChargingProfileType(parent *object, path string, raw json.RawMessage) (types.ChargingProfileType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingProfileType", "Datatypes 2.17")
+	if !isObject {
+		return types.ChargingProfileType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingProfileTypeFields{
+		Id:                          required(obj, "id", integer),
+		StackLevel:                  required(obj, "stackLevel", integer),
+		ChargingProfilePurpose:      required(obj, "chargingProfilePurpose", fromText("ChargingProfilePurposeEnumType", types.ParseChargingProfilePurposeEnumType)),
+		ChargingProfileKind:         required(obj, "chargingProfileKind", fromText("ChargingProfileKindEnumType", types.ParseChargingProfileKindEnumType)),
+		RecurrencyKind:              optional(obj, "recurrencyKind", fromText("RecurrencyKindEnumType", types.ParseRecurrencyKindEnumType)),
+		ValidFrom:                   optional(obj, "validFrom", dateTime()),
+		ValidTo:                     optional(obj, "validTo", dateTime()),
+		TransactionId:               optional(obj, "transactionId", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		MaxOfflineDuration:          optional(obj, "maxOfflineDuration", integer),
+		InvalidAfterOfflineDuration: optional(obj, "invalidAfterOfflineDuration", boolean),
+		DynUpdateInterval:           optional(obj, "dynUpdateInterval", integer),
+		DynUpdateTime:               optional(obj, "dynUpdateTime", dateTime()),
+		PriceScheduleSignature:      optional(obj, "priceScheduleSignature", fromText("string[0..256]", types.NewString256)),
+		ChargingSchedule:            required(obj, "chargingSchedule", list("ChargingScheduleType", "1..3", 1, 3, readChargingScheduleType)),
+		CustomData:                  optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewChargingProfileType)
+}
+
+// writeChargingProfileType writes value, a ChargingProfileType (Part 2, Datatypes 2.17).
+func writeChargingProfileType(out *jsonWriter, path string, value types.ChargingProfileType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeField(obj, "stackLevel", value.StackLevel(), writeInteger)
+	writeField(obj, "chargingProfilePurpose", value.ChargingProfilePurpose(), writeEnum[types.ChargingProfilePurposeEnumType])
+	writeField(obj, "chargingProfileKind", value.ChargingProfileKind(), writeEnum[types.ChargingProfileKindEnumType])
+	writeOptional(obj, "recurrencyKind", value.RecurrencyKind(), writeEnum[types.RecurrencyKindEnumType])
+	writeOptional(obj, "validFrom", value.ValidFrom(), writeString[types.DateTime])
+	writeOptional(obj, "validTo", value.ValidTo(), writeString[types.DateTime])
+	writeOptional(obj, "transactionId", value.TransactionId(), writeString[types.IdentifierString36])
+	writeOptional(obj, "maxOfflineDuration", value.MaxOfflineDuration(), writeInteger)
+	writeOptional(obj, "invalidAfterOfflineDuration", value.InvalidAfterOfflineDuration(), writeBoolean)
+	writeOptional(obj, "dynUpdateInterval", value.DynUpdateInterval(), writeInteger)
+	writeOptional(obj, "dynUpdateTime", value.DynUpdateTime(), writeString[types.DateTime])
+	writeOptional(obj, "priceScheduleSignature", value.PriceScheduleSignature(), writeString[types.String256])
+	writeList(obj, "chargingSchedule", value.ChargingSchedule(), writeChargingScheduleType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readChargingSchedulePeriodType reads a field of type ChargingSchedulePeriodType (Part 2, Datatypes 2.18).
+func readChargingSchedulePeriodType(parent *object, path string, raw json.RawMessage) (types.ChargingSchedulePeriodType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingSchedulePeriodType", "Datatypes 2.18")
+	if !isObject {
+		return types.ChargingSchedulePeriodType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingSchedulePeriodTypeFields{
+		StartPeriod:            required(obj, "startPeriod", integer),
+		Limit:                  optional(obj, "limit", decimal),
+		LimitL2:                optional(obj, "limit_L2", decimal),
+		LimitL3:                optional(obj, "limit_L3", decimal),
+		NumberPhases:           optional(obj, "numberPhases", integer),
+		PhaseToUse:             optional(obj, "phaseToUse", integer),
+		DischargeLimit:         optional(obj, "dischargeLimit", decimal),
+		DischargeLimitL2:       optional(obj, "dischargeLimit_L2", decimal),
+		DischargeLimitL3:       optional(obj, "dischargeLimit_L3", decimal),
+		Setpoint:               optional(obj, "setpoint", decimal),
+		SetpointL2:             optional(obj, "setpoint_L2", decimal),
+		SetpointL3:             optional(obj, "setpoint_L3", decimal),
+		SetpointReactive:       optional(obj, "setpointReactive", decimal),
+		SetpointReactiveL2:     optional(obj, "setpointReactive_L2", decimal),
+		SetpointReactiveL3:     optional(obj, "setpointReactive_L3", decimal),
+		PreconditioningRequest: optional(obj, "preconditioningRequest", boolean),
+		EvseSleep:              optional(obj, "evseSleep", boolean),
+		V2xBaseline:            optional(obj, "v2xBaseline", decimal),
+		OperationMode:          optional(obj, "operationMode", fromText("OperationModeEnumType", types.ParseOperationModeEnumType)),
+		V2xFreqWattCurve:       optionalList(obj, "v2xFreqWattCurve", list("V2XFreqWattPointType", "0..20", 1, 20, readV2XFreqWattPointType)),
+		V2xSignalWattCurve:     optionalList(obj, "v2xSignalWattCurve", list("V2XSignalWattPointType", "0..20", 1, 20, readV2XSignalWattPointType)),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewChargingSchedulePeriodType)
+}
+
+// writeChargingSchedulePeriodType writes value, a ChargingSchedulePeriodType (Part 2, Datatypes 2.18).
+func writeChargingSchedulePeriodType(out *jsonWriter, path string, value types.ChargingSchedulePeriodType) {
+	obj := out.object(path)
+	writeField(obj, "startPeriod", value.StartPeriod(), writeInteger)
+	writeOptional(obj, "limit", value.Limit(), writeDecimal)
+	writeOptional(obj, "limit_L2", value.LimitL2(), writeDecimal)
+	writeOptional(obj, "limit_L3", value.LimitL3(), writeDecimal)
+	writeOptional(obj, "numberPhases", value.NumberPhases(), writeInteger)
+	writeOptional(obj, "phaseToUse", value.PhaseToUse(), writeInteger)
+	writeOptional(obj, "dischargeLimit", value.DischargeLimit(), writeDecimal)
+	writeOptional(obj, "dischargeLimit_L2", value.DischargeLimitL2(), writeDecimal)
+	writeOptional(obj, "dischargeLimit_L3", value.DischargeLimitL3(), writeDecimal)
+	writeOptional(obj, "setpoint", value.Setpoint(), writeDecimal)
+	writeOptional(obj, "setpoint_L2", value.SetpointL2(), writeDecimal)
+	writeOptional(obj, "setpoint_L3", value.SetpointL3(), writeDecimal)
+	writeOptional(obj, "setpointReactive", value.SetpointReactive(), writeDecimal)
+	writeOptional(obj, "setpointReactive_L2", value.SetpointReactiveL2(), writeDecimal)
+	writeOptional(obj, "setpointReactive_L3", value.SetpointReactiveL3(), writeDecimal)
+	writeOptional(obj, "preconditioningRequest", value.PreconditioningRequest(), writeBoolean)
+	writeOptional(obj, "evseSleep", value.EvseSleep(), writeBoolean)
+	writeOptional(obj, "v2xBaseline", value.V2xBaseline(), writeDecimal)
+	writeOptional(obj, "operationMode", value.OperationMode(), writeEnum[types.OperationModeEnumType])
+	writeOptionalList(obj, "v2xFreqWattCurve", value.V2xFreqWattCurve(), writeV2XFreqWattPointType)
+	writeOptionalList(obj, "v2xSignalWattCurve", value.V2xSignalWattCurve(), writeV2XSignalWattPointType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readChargingScheduleType reads a field of type ChargingScheduleType (Part 2, Datatypes 2.19).
+func readChargingScheduleType(parent *object, path string, raw json.RawMessage) (types.ChargingScheduleType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingScheduleType", "Datatypes 2.19")
+	if !isObject {
+		return types.ChargingScheduleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingScheduleTypeFields{
+		Id:                     required(obj, "id", integer),
+		StartSchedule:          optional(obj, "startSchedule", dateTime()),
+		Duration:               optional(obj, "duration", integer),
+		ChargingRateUnit:       required(obj, "chargingRateUnit", fromText("ChargingRateUnitEnumType", types.ParseChargingRateUnitEnumType)),
+		MinChargingRate:        optional(obj, "minChargingRate", decimal),
+		PowerTolerance:         optional(obj, "powerTolerance", decimal),
+		SignatureId:            optional(obj, "signatureId", integer),
+		DigestValue:            optional(obj, "digestValue", fromText("string[0..88]", types.NewString88)),
+		UseLocalTime:           optional(obj, "useLocalTime", boolean),
+		RandomizedDelay:        optional(obj, "randomizedDelay", integer),
+		SalesTariff:            optional(obj, "salesTariff", readSalesTariffType),
+		ChargingSchedulePeriod: required(obj, "chargingSchedulePeriod", list("ChargingSchedulePeriodType", "1..1024", 1, 1024, readChargingSchedulePeriodType)),
+		AbsolutePriceSchedule:  optional(obj, "absolutePriceSchedule", readAbsolutePriceScheduleType),
+		PriceLevelSchedule:     optional(obj, "priceLevelSchedule", readPriceLevelScheduleType),
+		LimitAtSoC:             optional(obj, "limitAtSoC", readLimitAtSoCType),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewChargingScheduleType)
+}
+
+// writeChargingScheduleType writes value, a ChargingScheduleType (Part 2, Datatypes 2.19).
+func writeChargingScheduleType(out *jsonWriter, path string, value types.ChargingScheduleType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeOptional(obj, "startSchedule", value.StartSchedule(), writeString[types.DateTime])
+	writeOptional(obj, "duration", value.Duration(), writeInteger)
+	writeField(obj, "chargingRateUnit", value.ChargingRateUnit(), writeEnum[types.ChargingRateUnitEnumType])
+	writeOptional(obj, "minChargingRate", value.MinChargingRate(), writeDecimal)
+	writeOptional(obj, "powerTolerance", value.PowerTolerance(), writeDecimal)
+	writeOptional(obj, "signatureId", value.SignatureId(), writeInteger)
+	writeOptional(obj, "digestValue", value.DigestValue(), writeString[types.String88])
+	writeOptional(obj, "useLocalTime", value.UseLocalTime(), writeBoolean)
+	writeOptional(obj, "randomizedDelay", value.RandomizedDelay(), writeInteger)
+	writeOptional(obj, "salesTariff", value.SalesTariff(), writeSalesTariffType)
+	writeList(obj, "chargingSchedulePeriod", value.ChargingSchedulePeriod(), writeChargingSchedulePeriodType)
+	writeOptional(obj, "absolutePriceSchedule", value.AbsolutePriceSchedule(), writeAbsolutePriceScheduleType)
+	writeOptional(obj, "priceLevelSchedule", value.PriceLevelSchedule(), writePriceLevelScheduleType)
+	writeOptional(obj, "limitAtSoC", value.LimitAtSoC(), writeLimitAtSoCType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readChargingStationType reads a field of type ChargingStationType (Part 2, Datatypes 2.21).
 func readChargingStationType(parent *object, path string, raw json.RawMessage) (types.ChargingStationType, bool) {
 	obj, isObject := parent.child(path, raw, "ChargingStationType", "Datatypes 2.21")
@@ -336,6 +608,122 @@ func writeComponentVariableType(out *jsonWriter, path string, value types.Compon
 	obj := out.object(path)
 	writeField(obj, "component", value.Component(), writeComponentType)
 	writeOptional(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readConsumptionCostType reads a field of type ConsumptionCostType (Part 2, Datatypes 2.29).
+func readConsumptionCostType(parent *object, path string, raw json.RawMessage) (types.ConsumptionCostType, bool) {
+	obj, isObject := parent.child(path, raw, "ConsumptionCostType", "Datatypes 2.29")
+	if !isObject {
+		return types.ConsumptionCostType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ConsumptionCostTypeFields{
+		StartValue: required(obj, "startValue", decimal),
+		Cost:       required(obj, "cost", list("CostType", "1..3", 1, 3, readCostType)),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewConsumptionCostType)
+}
+
+// writeConsumptionCostType writes value, a ConsumptionCostType (Part 2, Datatypes 2.29).
+func writeConsumptionCostType(out *jsonWriter, path string, value types.ConsumptionCostType) {
+	obj := out.object(path)
+	writeField(obj, "startValue", value.StartValue(), writeDecimal)
+	writeList(obj, "cost", value.Cost(), writeCostType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readCostDetailsType reads a field of type CostDetailsType (Part 2, Datatypes 2.30).
+func readCostDetailsType(parent *object, path string, raw json.RawMessage) (types.CostDetailsType, bool) {
+	obj, isObject := parent.child(path, raw, "CostDetailsType", "Datatypes 2.30")
+	if !isObject {
+		return types.CostDetailsType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CostDetailsTypeFields{
+		FailureToCalculate: optional(obj, "failureToCalculate", boolean),
+		FailureReason:      optional(obj, "failureReason", fromText("string[0..500]", types.NewString500)),
+		ChargingPeriods:    optionalList(obj, "chargingPeriods", list("ChargingPeriodType", "0..*", 1, 0, readChargingPeriodType)),
+		TotalCost:          required(obj, "totalCost", readTotalCostType),
+		TotalUsage:         required(obj, "totalUsage", readTotalUsageType),
+		CustomData:         optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCostDetailsType)
+}
+
+// writeCostDetailsType writes value, a CostDetailsType (Part 2, Datatypes 2.30).
+func writeCostDetailsType(out *jsonWriter, path string, value types.CostDetailsType) {
+	obj := out.object(path)
+	writeOptional(obj, "failureToCalculate", value.FailureToCalculate(), writeBoolean)
+	writeOptional(obj, "failureReason", value.FailureReason(), writeString[types.String500])
+	writeOptionalList(obj, "chargingPeriods", value.ChargingPeriods(), writeChargingPeriodType)
+	writeField(obj, "totalCost", value.TotalCost(), writeTotalCostType)
+	writeField(obj, "totalUsage", value.TotalUsage(), writeTotalUsageType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readCostDimensionType reads a field of type CostDimensionType (Part 2, Datatypes 2.31).
+func readCostDimensionType(parent *object, path string, raw json.RawMessage) (types.CostDimensionType, bool) {
+	obj, isObject := parent.child(path, raw, "CostDimensionType", "Datatypes 2.31")
+	if !isObject {
+		return types.CostDimensionType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CostDimensionTypeFields{
+		Type:       required(obj, "type", fromText("CostDimensionEnumType", types.ParseCostDimensionEnumType)),
+		Volume:     required(obj, "volume", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCostDimensionType)
+}
+
+// writeCostDimensionType writes value, a CostDimensionType (Part 2, Datatypes 2.31).
+func writeCostDimensionType(out *jsonWriter, path string, value types.CostDimensionType) {
+	obj := out.object(path)
+	writeField(obj, "type", value.Type(), writeEnum[types.CostDimensionEnumType])
+	writeField(obj, "volume", value.Volume(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readCostType reads a field of type CostType (Part 2, Datatypes 2.32).
+func readCostType(parent *object, path string, raw json.RawMessage) (types.CostType, bool) {
+	obj, isObject := parent.child(path, raw, "CostType", "Datatypes 2.32")
+	if !isObject {
+		return types.CostType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CostTypeFields{
+		CostKind:         required(obj, "costKind", fromText("CostKindEnumType", types.ParseCostKindEnumType)),
+		Amount:           required(obj, "amount", integer),
+		AmountMultiplier: optional(obj, "amountMultiplier", integer),
+		CustomData:       optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCostType)
+}
+
+// writeCostType writes value, a CostType (Part 2, Datatypes 2.32).
+func writeCostType(out *jsonWriter, path string, value types.CostType) {
+	obj := out.object(path)
+	writeField(obj, "costKind", value.CostKind(), writeEnum[types.CostKindEnumType])
+	writeField(obj, "amount", value.Amount(), writeInteger)
+	writeOptional(obj, "amountMultiplier", value.AmountMultiplier(), writeInteger)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -550,6 +938,33 @@ func writeIdTokenType(out *jsonWriter, path string, value types.IdTokenType) {
 	obj.end()
 }
 
+// readLimitAtSoCType reads a field of type LimitAtSoCType (Part 2, Datatypes 2.62).
+func readLimitAtSoCType(parent *object, path string, raw json.RawMessage) (types.LimitAtSoCType, bool) {
+	obj, isObject := parent.child(path, raw, "LimitAtSoCType", "Datatypes 2.62")
+	if !isObject {
+		return types.LimitAtSoCType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.LimitAtSoCTypeFields{
+		Soc:        required(obj, "soc", integer),
+		Limit:      required(obj, "limit", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewLimitAtSoCType)
+}
+
+// writeLimitAtSoCType writes value, a LimitAtSoCType (Part 2, Datatypes 2.62).
+func writeLimitAtSoCType(out *jsonWriter, path string, value types.LimitAtSoCType) {
+	obj := out.object(path)
+	writeField(obj, "soc", value.Soc(), writeInteger)
+	writeField(obj, "limit", value.Limit(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readLogParametersType reads a field of type LogParametersType (Part 2, Datatypes 2.65).
 func readLogParametersType(parent *object, path string, raw json.RawMessage) (types.LogParametersType, bool) {
 	obj, isObject := parent.child(path, raw, "LogParametersType", "Datatypes 2.65")
@@ -604,6 +1019,33 @@ func writeMessageContentType(out *jsonWriter, path string, value types.MessageCo
 	writeField(obj, "format", value.Format(), writeEnum[types.MessageFormatEnumType])
 	writeOptional(obj, "language", value.Language(), writeString[types.String8])
 	writeField(obj, "content", value.Content(), writeString[types.String1024])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readMeterValueType reads a field of type MeterValueType (Part 2, Datatypes 2.68).
+func readMeterValueType(parent *object, path string, raw json.RawMessage) (types.MeterValueType, bool) {
+	obj, isObject := parent.child(path, raw, "MeterValueType", "Datatypes 2.68")
+	if !isObject {
+		return types.MeterValueType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.MeterValueTypeFields{
+		Timestamp:    required(obj, "timestamp", dateTime()),
+		SampledValue: required(obj, "sampledValue", list("SampledValueType", "1..*", 1, 0, readSampledValueType)),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewMeterValueType)
+}
+
+// writeMeterValueType writes value, a MeterValueType (Part 2, Datatypes 2.68).
+func writeMeterValueType(out *jsonWriter, path string, value types.MeterValueType) {
+	obj := out.object(path)
+	writeField(obj, "timestamp", value.Timestamp(), writeString[types.DateTime])
+	writeList(obj, "sampledValue", value.SampledValue(), writeSampledValueType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -740,6 +1182,66 @@ func writeOCSPRequestDataType(out *jsonWriter, path string, value types.OCSPRequ
 	obj.end()
 }
 
+// readOverstayRuleListType reads a field of type OverstayRuleListType (Part 2, Datatypes 2.73).
+func readOverstayRuleListType(parent *object, path string, raw json.RawMessage) (types.OverstayRuleListType, bool) {
+	obj, isObject := parent.child(path, raw, "OverstayRuleListType", "Datatypes 2.73")
+	if !isObject {
+		return types.OverstayRuleListType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.OverstayRuleListTypeFields{
+		OverstayTimeThreshold:  optional(obj, "overstayTimeThreshold", integer),
+		OverstayPowerThreshold: optional(obj, "overstayPowerThreshold", readRationalNumberType),
+		OverstayRule:           required(obj, "overstayRule", list("OverstayRuleType", "1..5", 1, 5, readOverstayRuleType)),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewOverstayRuleListType)
+}
+
+// writeOverstayRuleListType writes value, a OverstayRuleListType (Part 2, Datatypes 2.73).
+func writeOverstayRuleListType(out *jsonWriter, path string, value types.OverstayRuleListType) {
+	obj := out.object(path)
+	writeOptional(obj, "overstayTimeThreshold", value.OverstayTimeThreshold(), writeInteger)
+	writeOptional(obj, "overstayPowerThreshold", value.OverstayPowerThreshold(), writeRationalNumberType)
+	writeList(obj, "overstayRule", value.OverstayRule(), writeOverstayRuleType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readOverstayRuleType reads a field of type OverstayRuleType (Part 2, Datatypes 2.74).
+func readOverstayRuleType(parent *object, path string, raw json.RawMessage) (types.OverstayRuleType, bool) {
+	obj, isObject := parent.child(path, raw, "OverstayRuleType", "Datatypes 2.74")
+	if !isObject {
+		return types.OverstayRuleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.OverstayRuleTypeFields{
+		OverstayRuleDescription: optional(obj, "overstayRuleDescription", fromText("string[0..32]", types.NewString32)),
+		StartTime:               required(obj, "startTime", integer),
+		OverstayFeePeriod:       required(obj, "overstayFeePeriod", integer),
+		OverstayFee:             required(obj, "overstayFee", readRationalNumberType),
+		CustomData:              optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewOverstayRuleType))
+}
+
+// writeOverstayRuleType writes value, a OverstayRuleType (Part 2, Datatypes 2.74).
+func writeOverstayRuleType(out *jsonWriter, path string, value types.OverstayRuleType) {
+	obj := out.object(path)
+	writeOptional(obj, "overstayRuleDescription", value.OverstayRuleDescription(), writeString[types.String32])
+	writeField(obj, "startTime", value.StartTime(), writeInteger)
+	writeField(obj, "overstayFeePeriod", value.OverstayFeePeriod(), writeInteger)
+	writeField(obj, "overstayFee", value.OverstayFee(), writeRationalNumberType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readPeriodicEventStreamParamsType reads a field of type PeriodicEventStreamParamsType (Part 2, Datatypes 2.75).
 func readPeriodicEventStreamParamsType(parent *object, path string, raw json.RawMessage) (types.PeriodicEventStreamParamsType, bool) {
 	obj, isObject := parent.child(path, raw, "PeriodicEventStreamParamsType", "Datatypes 2.75")
@@ -763,6 +1265,128 @@ func writePeriodicEventStreamParamsType(out *jsonWriter, path string, value type
 	obj := out.object(path)
 	writeOptional(obj, "interval", value.Interval(), writeInteger)
 	writeOptional(obj, "values", value.Values(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readPriceLevelScheduleEntryType reads a field of type PriceLevelScheduleEntryType (Part 2, Datatypes 2.76).
+func readPriceLevelScheduleEntryType(parent *object, path string, raw json.RawMessage) (types.PriceLevelScheduleEntryType, bool) {
+	obj, isObject := parent.child(path, raw, "PriceLevelScheduleEntryType", "Datatypes 2.76")
+	if !isObject {
+		return types.PriceLevelScheduleEntryType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.PriceLevelScheduleEntryTypeFields{
+		Duration:   required(obj, "duration", integer),
+		PriceLevel: required(obj, "priceLevel", integer),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewPriceLevelScheduleEntryType)
+}
+
+// writePriceLevelScheduleEntryType writes value, a PriceLevelScheduleEntryType (Part 2, Datatypes 2.76).
+func writePriceLevelScheduleEntryType(out *jsonWriter, path string, value types.PriceLevelScheduleEntryType) {
+	obj := out.object(path)
+	writeField(obj, "duration", value.Duration(), writeInteger)
+	writeField(obj, "priceLevel", value.PriceLevel(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readPriceLevelScheduleType reads a field of type PriceLevelScheduleType (Part 2, Datatypes 2.77).
+func readPriceLevelScheduleType(parent *object, path string, raw json.RawMessage) (types.PriceLevelScheduleType, bool) {
+	obj, isObject := parent.child(path, raw, "PriceLevelScheduleType", "Datatypes 2.77")
+	if !isObject {
+		return types.PriceLevelScheduleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.PriceLevelScheduleTypeFields{
+		TimeAnchor:                required(obj, "timeAnchor", dateTime()),
+		PriceScheduleId:           required(obj, "priceScheduleId", integer),
+		PriceScheduleDescription:  optional(obj, "priceScheduleDescription", fromText("string[0..32]", types.NewString32)),
+		NumberOfPriceLevels:       required(obj, "numberOfPriceLevels", integer),
+		PriceLevelScheduleEntries: required(obj, "priceLevelScheduleEntries", list("PriceLevelScheduleEntryType", "1..100", 1, 100, readPriceLevelScheduleEntryType)),
+		CustomData:                optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewPriceLevelScheduleType)
+}
+
+// writePriceLevelScheduleType writes value, a PriceLevelScheduleType (Part 2, Datatypes 2.77).
+func writePriceLevelScheduleType(out *jsonWriter, path string, value types.PriceLevelScheduleType) {
+	obj := out.object(path)
+	writeField(obj, "timeAnchor", value.TimeAnchor(), writeString[types.DateTime])
+	writeField(obj, "priceScheduleId", value.PriceScheduleId(), writeInteger)
+	writeOptional(obj, "priceScheduleDescription", value.PriceScheduleDescription(), writeString[types.String32])
+	writeField(obj, "numberOfPriceLevels", value.NumberOfPriceLevels(), writeInteger)
+	writeList(obj, "priceLevelScheduleEntries", value.PriceLevelScheduleEntries(), writePriceLevelScheduleEntryType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readPriceRuleStackType reads a field of type PriceRuleStackType (Part 2, Datatypes 2.78).
+func readPriceRuleStackType(parent *object, path string, raw json.RawMessage) (types.PriceRuleStackType, bool) {
+	obj, isObject := parent.child(path, raw, "PriceRuleStackType", "Datatypes 2.78")
+	if !isObject {
+		return types.PriceRuleStackType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.PriceRuleStackTypeFields{
+		Duration:   required(obj, "duration", integer),
+		PriceRule:  required(obj, "priceRule", list("PriceRuleType", "1..8", 1, 8, readPriceRuleType)),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewPriceRuleStackType)
+}
+
+// writePriceRuleStackType writes value, a PriceRuleStackType (Part 2, Datatypes 2.78).
+func writePriceRuleStackType(out *jsonWriter, path string, value types.PriceRuleStackType) {
+	obj := out.object(path)
+	writeField(obj, "duration", value.Duration(), writeInteger)
+	writeList(obj, "priceRule", value.PriceRule(), writePriceRuleType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readPriceRuleType reads a field of type PriceRuleType (Part 2, Datatypes 2.79).
+func readPriceRuleType(parent *object, path string, raw json.RawMessage) (types.PriceRuleType, bool) {
+	obj, isObject := parent.child(path, raw, "PriceRuleType", "Datatypes 2.79")
+	if !isObject {
+		return types.PriceRuleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.PriceRuleTypeFields{
+		ParkingFeePeriod:              optional(obj, "parkingFeePeriod", integer),
+		CarbonDioxideEmission:         optional(obj, "carbonDioxideEmission", integer),
+		RenewableGenerationPercentage: optional(obj, "renewableGenerationPercentage", integer),
+		EnergyFee:                     required(obj, "energyFee", readRationalNumberType),
+		ParkingFee:                    optional(obj, "parkingFee", readRationalNumberType),
+		PowerRangeStart:               required(obj, "powerRangeStart", readRationalNumberType),
+		CustomData:                    optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewPriceRuleType)
+}
+
+// writePriceRuleType writes value, a PriceRuleType (Part 2, Datatypes 2.79).
+func writePriceRuleType(out *jsonWriter, path string, value types.PriceRuleType) {
+	obj := out.object(path)
+	writeOptional(obj, "parkingFeePeriod", value.ParkingFeePeriod(), writeInteger)
+	writeOptional(obj, "carbonDioxideEmission", value.CarbonDioxideEmission(), writeInteger)
+	writeOptional(obj, "renewableGenerationPercentage", value.RenewableGenerationPercentage(), writeInteger)
+	writeField(obj, "energyFee", value.EnergyFee(), writeRationalNumberType)
+	writeOptional(obj, "parkingFee", value.ParkingFee(), writeRationalNumberType)
+	writeField(obj, "powerRangeStart", value.PowerRangeStart(), writeRationalNumberType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -796,6 +1420,60 @@ func writePriceType(out *jsonWriter, path string, value types.PriceType) {
 	obj.end()
 }
 
+// readRationalNumberType reads a field of type RationalNumberType (Part 2, Datatypes 2.81).
+func readRationalNumberType(parent *object, path string, raw json.RawMessage) (types.RationalNumberType, bool) {
+	obj, isObject := parent.child(path, raw, "RationalNumberType", "Datatypes 2.81")
+	if !isObject {
+		return types.RationalNumberType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.RationalNumberTypeFields{
+		Exponent:   required(obj, "exponent", integer),
+		Value:      required(obj, "value", integer),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewRationalNumberType))
+}
+
+// writeRationalNumberType writes value, a RationalNumberType (Part 2, Datatypes 2.81).
+func writeRationalNumberType(out *jsonWriter, path string, value types.RationalNumberType) {
+	obj := out.object(path)
+	writeField(obj, "exponent", value.Exponent(), writeInteger)
+	writeField(obj, "value", value.Value(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readRelativeTimeIntervalType reads a field of type RelativeTimeIntervalType (Part 2, Datatypes 2.83).
+func readRelativeTimeIntervalType(parent *object, path string, raw json.RawMessage) (types.RelativeTimeIntervalType, bool) {
+	obj, isObject := parent.child(path, raw, "RelativeTimeIntervalType", "Datatypes 2.83")
+	if !isObject {
+		return types.RelativeTimeIntervalType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.RelativeTimeIntervalTypeFields{
+		Start:      required(obj, "start", integer),
+		Duration:   optional(obj, "duration", integer),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewRelativeTimeIntervalType))
+}
+
+// writeRelativeTimeIntervalType writes value, a RelativeTimeIntervalType (Part 2, Datatypes 2.83).
+func writeRelativeTimeIntervalType(out *jsonWriter, path string, value types.RelativeTimeIntervalType) {
+	obj := out.object(path)
+	writeField(obj, "start", value.Start(), writeInteger)
+	writeOptional(obj, "duration", value.Duration(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readReportDataType reads a field of type ReportDataType (Part 2, Datatypes 2.84).
 func readReportDataType(parent *object, path string, raw json.RawMessage) (types.ReportDataType, bool) {
 	obj, isObject := parent.child(path, raw, "ReportDataType", "Datatypes 2.84")
@@ -823,6 +1501,103 @@ func writeReportDataType(out *jsonWriter, path string, value types.ReportDataTyp
 	writeField(obj, "variable", value.Variable(), writeVariableType)
 	writeList(obj, "variableAttribute", value.VariableAttribute(), writeVariableAttributeType)
 	writeOptional(obj, "variableCharacteristics", value.VariableCharacteristics(), writeVariableCharacteristicsType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSalesTariffEntryType reads a field of type SalesTariffEntryType (Part 2, Datatypes 2.85).
+func readSalesTariffEntryType(parent *object, path string, raw json.RawMessage) (types.SalesTariffEntryType, bool) {
+	obj, isObject := parent.child(path, raw, "SalesTariffEntryType", "Datatypes 2.85")
+	if !isObject {
+		return types.SalesTariffEntryType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SalesTariffEntryTypeFields{
+		EPriceLevel:          optional(obj, "ePriceLevel", integer),
+		RelativeTimeInterval: required(obj, "relativeTimeInterval", readRelativeTimeIntervalType),
+		ConsumptionCost:      optionalList(obj, "consumptionCost", list("ConsumptionCostType", "0..3", 1, 3, readConsumptionCostType)),
+		CustomData:           optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewSalesTariffEntryType)
+}
+
+// writeSalesTariffEntryType writes value, a SalesTariffEntryType (Part 2, Datatypes 2.85).
+func writeSalesTariffEntryType(out *jsonWriter, path string, value types.SalesTariffEntryType) {
+	obj := out.object(path)
+	writeOptional(obj, "ePriceLevel", value.EPriceLevel(), writeInteger)
+	writeField(obj, "relativeTimeInterval", value.RelativeTimeInterval(), writeRelativeTimeIntervalType)
+	writeOptionalList(obj, "consumptionCost", value.ConsumptionCost(), writeConsumptionCostType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSalesTariffType reads a field of type SalesTariffType (Part 2, Datatypes 2.86).
+func readSalesTariffType(parent *object, path string, raw json.RawMessage) (types.SalesTariffType, bool) {
+	obj, isObject := parent.child(path, raw, "SalesTariffType", "Datatypes 2.86")
+	if !isObject {
+		return types.SalesTariffType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SalesTariffTypeFields{
+		Id:                     required(obj, "id", integer),
+		SalesTariffDescription: optional(obj, "salesTariffDescription", fromText("string[0..32]", types.NewString32)),
+		NumEPriceLevels:        optional(obj, "numEPriceLevels", integer),
+		SalesTariffEntry:       required(obj, "salesTariffEntry", list("SalesTariffEntryType", "1..1024", 1, 1024, readSalesTariffEntryType)),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewSalesTariffType)
+}
+
+// writeSalesTariffType writes value, a SalesTariffType (Part 2, Datatypes 2.86).
+func writeSalesTariffType(out *jsonWriter, path string, value types.SalesTariffType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeOptional(obj, "salesTariffDescription", value.SalesTariffDescription(), writeString[types.String32])
+	writeOptional(obj, "numEPriceLevels", value.NumEPriceLevels(), writeInteger)
+	writeList(obj, "salesTariffEntry", value.SalesTariffEntry(), writeSalesTariffEntryType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSampledValueType reads a field of type SampledValueType (Part 2, Datatypes 2.87).
+func readSampledValueType(parent *object, path string, raw json.RawMessage) (types.SampledValueType, bool) {
+	obj, isObject := parent.child(path, raw, "SampledValueType", "Datatypes 2.87")
+	if !isObject {
+		return types.SampledValueType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SampledValueTypeFields{
+		Value:            required(obj, "value", decimal),
+		Measurand:        optional(obj, "measurand", fromText("MeasurandEnumType", types.ParseMeasurandEnumType)),
+		Context:          optional(obj, "context", fromText("ReadingContextEnumType", types.ParseReadingContextEnumType)),
+		Phase:            optional(obj, "phase", fromText("PhaseEnumType", types.ParsePhaseEnumType)),
+		Location:         optional(obj, "location", fromText("LocationEnumType", types.ParseLocationEnumType)),
+		SignedMeterValue: optional(obj, "signedMeterValue", readSignedMeterValueType),
+		UnitOfMeasure:    optional(obj, "unitOfMeasure", readUnitOfMeasureType),
+		CustomData:       optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewSampledValueType)
+}
+
+// writeSampledValueType writes value, a SampledValueType (Part 2, Datatypes 2.87).
+func writeSampledValueType(out *jsonWriter, path string, value types.SampledValueType) {
+	obj := out.object(path)
+	writeField(obj, "value", value.Value(), writeDecimal)
+	writeOptional(obj, "measurand", value.Measurand(), writeEnum[types.MeasurandEnumType])
+	writeOptional(obj, "context", value.Context(), writeEnum[types.ReadingContextEnumType])
+	writeOptional(obj, "phase", value.Phase(), writeEnum[types.PhaseEnumType])
+	writeOptional(obj, "location", value.Location(), writeEnum[types.LocationEnumType])
+	writeOptional(obj, "signedMeterValue", value.SignedMeterValue(), writeSignedMeterValueType)
+	writeOptional(obj, "unitOfMeasure", value.UnitOfMeasure(), writeUnitOfMeasureType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -963,6 +1738,37 @@ func writeSetVariableResultType(out *jsonWriter, path string, value types.SetVar
 	writeField(obj, "component", value.Component(), writeComponentType)
 	writeField(obj, "variable", value.Variable(), writeVariableType)
 	writeOptional(obj, "attributeStatusInfo", value.AttributeStatusInfo(), writeStatusInfoType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSignedMeterValueType reads a field of type SignedMeterValueType (Part 2, Datatypes 2.92).
+func readSignedMeterValueType(parent *object, path string, raw json.RawMessage) (types.SignedMeterValueType, bool) {
+	obj, isObject := parent.child(path, raw, "SignedMeterValueType", "Datatypes 2.92")
+	if !isObject {
+		return types.SignedMeterValueType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SignedMeterValueTypeFields{
+		SignedMeterData: required(obj, "signedMeterData", fromText("string[0..32768]", types.NewString32768)),
+		SigningMethod:   optional(obj, "signingMethod", fromText("string[0..50]", types.NewString50)),
+		EncodingMethod:  required(obj, "encodingMethod", fromText("string[0..50]", types.NewString50)),
+		PublicKey:       optional(obj, "publicKey", fromText("string[0..2500]", types.NewString2500)),
+		CustomData:      optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewSignedMeterValueType))
+}
+
+// writeSignedMeterValueType writes value, a SignedMeterValueType (Part 2, Datatypes 2.92).
+func writeSignedMeterValueType(out *jsonWriter, path string, value types.SignedMeterValueType) {
+	obj := out.object(path)
+	writeField(obj, "signedMeterData", value.SignedMeterData(), writeString[types.String32768])
+	writeOptional(obj, "signingMethod", value.SigningMethod(), writeString[types.String50])
+	writeField(obj, "encodingMethod", value.EncodingMethod(), writeString[types.String50])
+	writeOptional(obj, "publicKey", value.PublicKey(), writeString[types.String2500])
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -1326,6 +2132,295 @@ func writeTaxRateType(out *jsonWriter, path string, value types.TaxRateType) {
 	writeField(obj, "type", value.Type(), writeString[types.String20])
 	writeField(obj, "tax", value.Tax(), writeDecimal)
 	writeOptional(obj, "stack", value.Stack(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readTaxRuleType reads a field of type TaxRuleType (Part 2, Datatypes 2.106).
+func readTaxRuleType(parent *object, path string, raw json.RawMessage) (types.TaxRuleType, bool) {
+	obj, isObject := parent.child(path, raw, "TaxRuleType", "Datatypes 2.106")
+	if !isObject {
+		return types.TaxRuleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.TaxRuleTypeFields{
+		TaxRuleID:                   required(obj, "taxRuleID", integer),
+		TaxRuleName:                 optional(obj, "taxRuleName", fromText("string[0..100]", types.NewString100)),
+		TaxIncludedInPrice:          optional(obj, "taxIncludedInPrice", boolean),
+		AppliesToEnergyFee:          required(obj, "appliesToEnergyFee", boolean),
+		AppliesToParkingFee:         required(obj, "appliesToParkingFee", boolean),
+		AppliesToOverstayFee:        required(obj, "appliesToOverstayFee", boolean),
+		AppliesToMinimumMaximumCost: required(obj, "appliesToMinimumMaximumCost", boolean),
+		TaxRate:                     required(obj, "taxRate", readRationalNumberType),
+		CustomData:                  optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewTaxRuleType)
+}
+
+// writeTaxRuleType writes value, a TaxRuleType (Part 2, Datatypes 2.106).
+func writeTaxRuleType(out *jsonWriter, path string, value types.TaxRuleType) {
+	obj := out.object(path)
+	writeField(obj, "taxRuleID", value.TaxRuleID(), writeInteger)
+	writeOptional(obj, "taxRuleName", value.TaxRuleName(), writeString[types.String100])
+	writeOptional(obj, "taxIncludedInPrice", value.TaxIncludedInPrice(), writeBoolean)
+	writeField(obj, "appliesToEnergyFee", value.AppliesToEnergyFee(), writeBoolean)
+	writeField(obj, "appliesToParkingFee", value.AppliesToParkingFee(), writeBoolean)
+	writeField(obj, "appliesToOverstayFee", value.AppliesToOverstayFee(), writeBoolean)
+	writeField(obj, "appliesToMinimumMaximumCost", value.AppliesToMinimumMaximumCost(), writeBoolean)
+	writeField(obj, "taxRate", value.TaxRate(), writeRationalNumberType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readTotalCostType reads a field of type TotalCostType (Part 2, Datatypes 2.107).
+func readTotalCostType(parent *object, path string, raw json.RawMessage) (types.TotalCostType, bool) {
+	obj, isObject := parent.child(path, raw, "TotalCostType", "Datatypes 2.107")
+	if !isObject {
+		return types.TotalCostType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.TotalCostTypeFields{
+		Currency:         required(obj, "currency", fromText("string[0..3]", types.NewString3)),
+		TypeOfCost:       required(obj, "typeOfCost", fromText("TariffCostEnumType", types.ParseTariffCostEnumType)),
+		Fixed:            optional(obj, "fixed", readPriceType),
+		Energy:           optional(obj, "energy", readPriceType),
+		ChargingTime:     optional(obj, "chargingTime", readPriceType),
+		IdleTime:         optional(obj, "idleTime", readPriceType),
+		ReservationTime:  optional(obj, "reservationTime", readPriceType),
+		Total:            required(obj, "total", readTotalPriceType),
+		ReservationFixed: optional(obj, "reservationFixed", readPriceType),
+		CustomData:       optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewTotalCostType)
+}
+
+// writeTotalCostType writes value, a TotalCostType (Part 2, Datatypes 2.107).
+func writeTotalCostType(out *jsonWriter, path string, value types.TotalCostType) {
+	obj := out.object(path)
+	writeField(obj, "currency", value.Currency(), writeString[types.String3])
+	writeField(obj, "typeOfCost", value.TypeOfCost(), writeEnum[types.TariffCostEnumType])
+	writeOptional(obj, "fixed", value.Fixed(), writePriceType)
+	writeOptional(obj, "energy", value.Energy(), writePriceType)
+	writeOptional(obj, "chargingTime", value.ChargingTime(), writePriceType)
+	writeOptional(obj, "idleTime", value.IdleTime(), writePriceType)
+	writeOptional(obj, "reservationTime", value.ReservationTime(), writePriceType)
+	writeField(obj, "total", value.Total(), writeTotalPriceType)
+	writeOptional(obj, "reservationFixed", value.ReservationFixed(), writePriceType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readTotalPriceType reads a field of type TotalPriceType (Part 2, Datatypes 2.108).
+func readTotalPriceType(parent *object, path string, raw json.RawMessage) (types.TotalPriceType, bool) {
+	obj, isObject := parent.child(path, raw, "TotalPriceType", "Datatypes 2.108")
+	if !isObject {
+		return types.TotalPriceType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.TotalPriceTypeFields{
+		ExclTax:    optional(obj, "exclTax", decimal),
+		InclTax:    optional(obj, "inclTax", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewTotalPriceType)
+}
+
+// writeTotalPriceType writes value, a TotalPriceType (Part 2, Datatypes 2.108).
+func writeTotalPriceType(out *jsonWriter, path string, value types.TotalPriceType) {
+	obj := out.object(path)
+	writeOptional(obj, "exclTax", value.ExclTax(), writeDecimal)
+	writeOptional(obj, "inclTax", value.InclTax(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readTotalUsageType reads a field of type TotalUsageType (Part 2, Datatypes 2.109).
+func readTotalUsageType(parent *object, path string, raw json.RawMessage) (types.TotalUsageType, bool) {
+	obj, isObject := parent.child(path, raw, "TotalUsageType", "Datatypes 2.109")
+	if !isObject {
+		return types.TotalUsageType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.TotalUsageTypeFields{
+		Energy:          required(obj, "energy", decimal),
+		ChargingTime:    required(obj, "chargingTime", integer),
+		IdleTime:        required(obj, "idleTime", integer),
+		ReservationTime: optional(obj, "reservationTime", integer),
+		CustomData:      optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewTotalUsageType))
+}
+
+// writeTotalUsageType writes value, a TotalUsageType (Part 2, Datatypes 2.109).
+func writeTotalUsageType(out *jsonWriter, path string, value types.TotalUsageType) {
+	obj := out.object(path)
+	writeField(obj, "energy", value.Energy(), writeDecimal)
+	writeField(obj, "chargingTime", value.ChargingTime(), writeInteger)
+	writeField(obj, "idleTime", value.IdleTime(), writeInteger)
+	writeOptional(obj, "reservationTime", value.ReservationTime(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readTransactionLimitType reads a field of type TransactionLimitType (Part 2, Datatypes 2.110).
+func readTransactionLimitType(parent *object, path string, raw json.RawMessage) (types.TransactionLimitType, bool) {
+	obj, isObject := parent.child(path, raw, "TransactionLimitType", "Datatypes 2.110")
+	if !isObject {
+		return types.TransactionLimitType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.TransactionLimitTypeFields{
+		MaxCost:    optional(obj, "maxCost", decimal),
+		MaxEnergy:  optional(obj, "maxEnergy", decimal),
+		MaxTime:    optional(obj, "maxTime", integer),
+		MaxSoC:     optional(obj, "maxSoC", integer),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewTransactionLimitType)
+}
+
+// writeTransactionLimitType writes value, a TransactionLimitType (Part 2, Datatypes 2.110).
+func writeTransactionLimitType(out *jsonWriter, path string, value types.TransactionLimitType) {
+	obj := out.object(path)
+	writeOptional(obj, "maxCost", value.MaxCost(), writeDecimal)
+	writeOptional(obj, "maxEnergy", value.MaxEnergy(), writeDecimal)
+	writeOptional(obj, "maxTime", value.MaxTime(), writeInteger)
+	writeOptional(obj, "maxSoC", value.MaxSoC(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readTransactionType reads a field of type TransactionType (Part 2, Datatypes 2.111).
+func readTransactionType(parent *object, path string, raw json.RawMessage) (types.TransactionType, bool) {
+	obj, isObject := parent.child(path, raw, "TransactionType", "Datatypes 2.111")
+	if !isObject {
+		return types.TransactionType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.TransactionTypeFields{
+		TransactionId:     required(obj, "transactionId", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		ChargingState:     optional(obj, "chargingState", fromText("ChargingStateEnumType", types.ParseChargingStateEnumType)),
+		TimeSpentCharging: optional(obj, "timeSpentCharging", integer),
+		StoppedReason:     optional(obj, "stoppedReason", fromText("ReasonEnumType", types.ParseReasonEnumType)),
+		RemoteStartId:     optional(obj, "remoteStartId", integer),
+		OperationMode:     optional(obj, "operationMode", fromText("OperationModeEnumType", types.ParseOperationModeEnumType)),
+		TariffId:          optional(obj, "tariffId", fromText("string[0..60]", types.NewString60)),
+		TransactionLimit:  optional(obj, "transactionLimit", readTransactionLimitType),
+		CustomData:        optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewTransactionType)
+}
+
+// writeTransactionType writes value, a TransactionType (Part 2, Datatypes 2.111).
+func writeTransactionType(out *jsonWriter, path string, value types.TransactionType) {
+	obj := out.object(path)
+	writeField(obj, "transactionId", value.TransactionId(), writeString[types.IdentifierString36])
+	writeOptional(obj, "chargingState", value.ChargingState(), writeEnum[types.ChargingStateEnumType])
+	writeOptional(obj, "timeSpentCharging", value.TimeSpentCharging(), writeInteger)
+	writeOptional(obj, "stoppedReason", value.StoppedReason(), writeEnum[types.ReasonEnumType])
+	writeOptional(obj, "remoteStartId", value.RemoteStartId(), writeInteger)
+	writeOptional(obj, "operationMode", value.OperationMode(), writeEnum[types.OperationModeEnumType])
+	writeOptional(obj, "tariffId", value.TariffId(), writeString[types.String60])
+	writeOptional(obj, "transactionLimit", value.TransactionLimit(), writeTransactionLimitType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readUnitOfMeasureType reads a field of type UnitOfMeasureType (Part 2, Datatypes 2.112).
+func readUnitOfMeasureType(parent *object, path string, raw json.RawMessage) (types.UnitOfMeasureType, bool) {
+	obj, isObject := parent.child(path, raw, "UnitOfMeasureType", "Datatypes 2.112")
+	if !isObject {
+		return types.UnitOfMeasureType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.UnitOfMeasureTypeFields{
+		Unit:       optional(obj, "unit", fromText("string[0..20]", types.NewString20)),
+		Multiplier: optional(obj, "multiplier", integer),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewUnitOfMeasureType))
+}
+
+// writeUnitOfMeasureType writes value, a UnitOfMeasureType (Part 2, Datatypes 2.112).
+func writeUnitOfMeasureType(out *jsonWriter, path string, value types.UnitOfMeasureType) {
+	obj := out.object(path)
+	writeOptional(obj, "unit", value.Unit(), writeString[types.String20])
+	writeOptional(obj, "multiplier", value.Multiplier(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readV2XFreqWattPointType reads a field of type V2XFreqWattPointType (Part 2, Datatypes 2.114).
+func readV2XFreqWattPointType(parent *object, path string, raw json.RawMessage) (types.V2XFreqWattPointType, bool) {
+	obj, isObject := parent.child(path, raw, "V2XFreqWattPointType", "Datatypes 2.114")
+	if !isObject {
+		return types.V2XFreqWattPointType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.V2XFreqWattPointTypeFields{
+		Frequency:  required(obj, "frequency", decimal),
+		Power:      required(obj, "power", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewV2XFreqWattPointType))
+}
+
+// writeV2XFreqWattPointType writes value, a V2XFreqWattPointType (Part 2, Datatypes 2.114).
+func writeV2XFreqWattPointType(out *jsonWriter, path string, value types.V2XFreqWattPointType) {
+	obj := out.object(path)
+	writeField(obj, "frequency", value.Frequency(), writeDecimal)
+	writeField(obj, "power", value.Power(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readV2XSignalWattPointType reads a field of type V2XSignalWattPointType (Part 2, Datatypes 2.115).
+func readV2XSignalWattPointType(parent *object, path string, raw json.RawMessage) (types.V2XSignalWattPointType, bool) {
+	obj, isObject := parent.child(path, raw, "V2XSignalWattPointType", "Datatypes 2.115")
+	if !isObject {
+		return types.V2XSignalWattPointType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.V2XSignalWattPointTypeFields{
+		Signal:     required(obj, "signal", integer),
+		Power:      required(obj, "power", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewV2XSignalWattPointType))
+}
+
+// writeV2XSignalWattPointType writes value, a V2XSignalWattPointType (Part 2, Datatypes 2.115).
+func writeV2XSignalWattPointType(out *jsonWriter, path string, value types.V2XSignalWattPointType) {
+	obj := out.object(path)
+	writeField(obj, "signal", value.Signal(), writeInteger)
+	writeField(obj, "power", value.Power(), writeDecimal)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }

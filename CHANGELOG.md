@@ -47,6 +47,10 @@ with the section names of Conventional Changelog. The project follows
   NotifyEvent, NotifyMonitoringReport, NotifyReport, Reset,
   SetMonitoringBase, SetMonitoringLevel, SetNetworkProfile,
   SetVariableMonitoring and SetVariables. ([#6])
+- The payload codec for the security messages: CertificateSigned,
+  DeleteCertificate, Get15118EVCertificate, GetCertificateChainStatus,
+  GetCertificateStatus, GetInstalledCertificateIds, InstallCertificate,
+  SecurityEventNotification and SignCertificate. ([#7])
 
 ### Documentation
 
@@ -68,3 +72,4 @@ with the section names of Conventional Changelog. The project follows
 [#4]: https://github.com/evcorehq/ocpp21j/pull/4
 [#5]: https://github.com/evcorehq/ocpp21j/pull/5
 [#6]: https://github.com/evcorehq/ocpp21j/pull/6
+[#7]: https://github.com/evcorehq/ocpp21j/pull/7

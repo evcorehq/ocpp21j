@@ -10,29 +10,38 @@ import (
 
 	"github.com/aasanchez/ocpp21messages/authorize"
 	"github.com/aasanchez/ocpp21messages/bootnotification"
+	"github.com/aasanchez/ocpp21messages/certificatesigned"
 	"github.com/aasanchez/ocpp21messages/clearcache"
 	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp21messages/customerinformation"
 	"github.com/aasanchez/ocpp21messages/datatransfer"
+	"github.com/aasanchez/ocpp21messages/deletecertificate"
+	"github.com/aasanchez/ocpp21messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp21messages/getbasereport"
+	"github.com/aasanchez/ocpp21messages/getcertificatechainstatus"
+	"github.com/aasanchez/ocpp21messages/getcertificatestatus"
+	"github.com/aasanchez/ocpp21messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp21messages/getlocallistversion"
 	"github.com/aasanchez/ocpp21messages/getlog"
 	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
 	"github.com/aasanchez/ocpp21messages/getreport"
 	"github.com/aasanchez/ocpp21messages/getvariables"
 	"github.com/aasanchez/ocpp21messages/heartbeat"
+	"github.com/aasanchez/ocpp21messages/installcertificate"
 	"github.com/aasanchez/ocpp21messages/logstatusnotification"
 	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
 	"github.com/aasanchez/ocpp21messages/notifyevent"
 	"github.com/aasanchez/ocpp21messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp21messages/notifyreport"
 	"github.com/aasanchez/ocpp21messages/reset"
+	"github.com/aasanchez/ocpp21messages/securityeventnotification"
 	"github.com/aasanchez/ocpp21messages/sendlocallist"
 	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
 	"github.com/aasanchez/ocpp21messages/setvariablemonitoring"
 	"github.com/aasanchez/ocpp21messages/setvariables"
+	"github.com/aasanchez/ocpp21messages/signcertificate"
 	"github.com/aasanchez/ocpp21messages/statusnotification"
 )
 
@@ -42,29 +51,38 @@ import (
 type RequestPayload interface {
 	authorize.Request |
 		bootnotification.Request |
+		certificatesigned.Request |
 		clearcache.Request |
 		clearvariablemonitoring.Request |
 		customerinformation.Request |
 		datatransfer.Request |
+		deletecertificate.Request |
+		get15118evcertificate.Request |
 		getbasereport.Request |
+		getcertificatechainstatus.Request |
+		getcertificatestatus.Request |
+		getinstalledcertificateids.Request |
 		getlocallistversion.Request |
 		getlog.Request |
 		getmonitoringreport.Request |
 		getreport.Request |
 		getvariables.Request |
 		heartbeat.Request |
+		installcertificate.Request |
 		logstatusnotification.Request |
 		notifycustomerinformation.Request |
 		notifyevent.Request |
 		notifymonitoringreport.Request |
 		notifyreport.Request |
 		reset.Request |
+		securityeventnotification.Request |
 		sendlocallist.Request |
 		setmonitoringbase.Request |
 		setmonitoringlevel.Request |
 		setnetworkprofile.Request |
 		setvariablemonitoring.Request |
 		setvariables.Request |
+		signcertificate.Request |
 		statusnotification.Request
 }
 
@@ -74,29 +92,38 @@ type RequestPayload interface {
 type ResponsePayload interface {
 	authorize.Response |
 		bootnotification.Response |
+		certificatesigned.Response |
 		clearcache.Response |
 		clearvariablemonitoring.Response |
 		customerinformation.Response |
 		datatransfer.Response |
+		deletecertificate.Response |
+		get15118evcertificate.Response |
 		getbasereport.Response |
+		getcertificatechainstatus.Response |
+		getcertificatestatus.Response |
+		getinstalledcertificateids.Response |
 		getlocallistversion.Response |
 		getlog.Response |
 		getmonitoringreport.Response |
 		getreport.Response |
 		getvariables.Response |
 		heartbeat.Response |
+		installcertificate.Response |
 		logstatusnotification.Response |
 		notifycustomerinformation.Response |
 		notifyevent.Response |
 		notifymonitoringreport.Response |
 		notifyreport.Response |
 		reset.Response |
+		securityeventnotification.Response |
 		sendlocallist.Response |
 		setmonitoringbase.Response |
 		setmonitoringlevel.Response |
 		setnetworkprofile.Response |
 		setvariablemonitoring.Response |
 		setvariables.Response |
+		signcertificate.Response |
 		statusnotification.Response
 }
 
@@ -108,6 +135,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.3.1", readAuthorizeRequest, authorize.NewRequest)
 	case *bootnotification.Request:
 		return decodeInto(target, payload, "Messages 1.5.1", readBootNotificationRequest, bootnotification.NewRequest)
+	case *certificatesigned.Request:
+		return decodeInto(target, payload, "Messages 1.7.1", readCertificateSignedRequest, certificatesigned.NewRequest)
 	case *clearcache.Request:
 		return decodeInto(target, payload, "Messages 1.10.1", readClearCacheRequest, alwaysValid(clearcache.NewRequest))
 	case *clearvariablemonitoring.Request:
@@ -116,8 +145,18 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.19.1", readCustomerInformationRequest, customerinformation.NewRequest)
 	case *datatransfer.Request:
 		return decodeInto(target, payload, "Messages 1.20.1", readDataTransferRequest, alwaysValid(datatransfer.NewRequest))
+	case *deletecertificate.Request:
+		return decodeInto(target, payload, "Messages 1.21.1", readDeleteCertificateRequest, deletecertificate.NewRequest)
+	case *get15118evcertificate.Request:
+		return decodeInto(target, payload, "Messages 1.23.1", readGet15118EVCertificateRequest, get15118evcertificate.NewRequest)
 	case *getbasereport.Request:
 		return decodeInto(target, payload, "Messages 1.24.1", readGetBaseReportRequest, getbasereport.NewRequest)
+	case *getcertificatechainstatus.Request:
+		return decodeInto(target, payload, "Messages 1.25.1", readGetCertificateChainStatusRequest, getcertificatechainstatus.NewRequest)
+	case *getcertificatestatus.Request:
+		return decodeInto(target, payload, "Messages 1.26.1", readGetCertificateStatusRequest, getcertificatestatus.NewRequest)
+	case *getinstalledcertificateids.Request:
+		return decodeInto(target, payload, "Messages 1.31.1", readGetInstalledCertificateIdsRequest, getinstalledcertificateids.NewRequest)
 	case *getlocallistversion.Request:
 		return decodeInto(target, payload, "Messages 1.32.1", readGetLocalListVersionRequest, alwaysValid(getlocallistversion.NewRequest))
 	case *getlog.Request:
@@ -130,6 +169,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.39.1", readGetVariablesRequest, getvariables.NewRequest)
 	case *heartbeat.Request:
 		return decodeInto(target, payload, "Messages 1.40.1", readHeartbeatRequest, alwaysValid(heartbeat.NewRequest))
+	case *installcertificate.Request:
+		return decodeInto(target, payload, "Messages 1.41.1", readInstallCertificateRequest, installcertificate.NewRequest)
 	case *logstatusnotification.Request:
 		return decodeInto(target, payload, "Messages 1.42.1", readLogStatusNotificationRequest, logstatusnotification.NewRequest)
 	case *notifycustomerinformation.Request:
@@ -142,6 +183,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.56.1", readNotifyReportRequest, notifyreport.NewRequest)
 	case *reset.Request:
 		return decodeInto(target, payload, "Messages 1.70.1", readResetRequest, reset.NewRequest)
+	case *securityeventnotification.Request:
+		return decodeInto(target, payload, "Messages 1.71.1", readSecurityEventNotificationRequest, alwaysValid(securityeventnotification.NewRequest))
 	case *sendlocallist.Request:
 		return decodeInto(target, payload, "Messages 1.72.1", readSendLocalListRequest, sendlocallist.NewRequest)
 	case *setmonitoringbase.Request:
@@ -154,6 +197,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.80.1", readSetVariableMonitoringRequest, setvariablemonitoring.NewRequest)
 	case *setvariables.Request:
 		return decodeInto(target, payload, "Messages 1.81.1", readSetVariablesRequest, setvariables.NewRequest)
+	case *signcertificate.Request:
+		return decodeInto(target, payload, "Messages 1.82.1", readSignCertificateRequest, signcertificate.NewRequest)
 	default:
 		// The type set of RequestPayload leaves only statusnotification.Request.
 		last, _ := target.(*statusnotification.Request)
@@ -169,6 +214,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.3.1", fieldsAuthorizeRequest, authorize.NewRequest, writeAuthorizeRequest)
 	case bootnotification.Request:
 		return encodeMessage(value, "Messages 1.5.1", fieldsBootNotificationRequest, bootnotification.NewRequest, writeBootNotificationRequest)
+	case certificatesigned.Request:
+		return encodeMessage(value, "Messages 1.7.1", fieldsCertificateSignedRequest, certificatesigned.NewRequest, writeCertificateSignedRequest)
 	case clearcache.Request:
 		return encodeMessage(value, "Messages 1.10.1", fieldsClearCacheRequest, alwaysValid(clearcache.NewRequest), writeClearCacheRequest)
 	case clearvariablemonitoring.Request:
@@ -177,8 +224,18 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.19.1", fieldsCustomerInformationRequest, customerinformation.NewRequest, writeCustomerInformationRequest)
 	case datatransfer.Request:
 		return encodeMessage(value, "Messages 1.20.1", fieldsDataTransferRequest, alwaysValid(datatransfer.NewRequest), writeDataTransferRequest)
+	case deletecertificate.Request:
+		return encodeMessage(value, "Messages 1.21.1", fieldsDeleteCertificateRequest, deletecertificate.NewRequest, writeDeleteCertificateRequest)
+	case get15118evcertificate.Request:
+		return encodeMessage(value, "Messages 1.23.1", fieldsGet15118EVCertificateRequest, get15118evcertificate.NewRequest, writeGet15118EVCertificateRequest)
 	case getbasereport.Request:
 		return encodeMessage(value, "Messages 1.24.1", fieldsGetBaseReportRequest, getbasereport.NewRequest, writeGetBaseReportRequest)
+	case getcertificatechainstatus.Request:
+		return encodeMessage(value, "Messages 1.25.1", fieldsGetCertificateChainStatusRequest, getcertificatechainstatus.NewRequest, writeGetCertificateChainStatusRequest)
+	case getcertificatestatus.Request:
+		return encodeMessage(value, "Messages 1.26.1", fieldsGetCertificateStatusRequest, getcertificatestatus.NewRequest, writeGetCertificateStatusRequest)
+	case getinstalledcertificateids.Request:
+		return encodeMessage(value, "Messages 1.31.1", fieldsGetInstalledCertificateIdsRequest, getinstalledcertificateids.NewRequest, writeGetInstalledCertificateIdsRequest)
 	case getlocallistversion.Request:
 		return encodeMessage(value, "Messages 1.32.1", fieldsGetLocalListVersionRequest, alwaysValid(getlocallistversion.NewRequest), writeGetLocalListVersionRequest)
 	case getlog.Request:
@@ -191,6 +248,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.39.1", fieldsGetVariablesRequest, getvariables.NewRequest, writeGetVariablesRequest)
 	case heartbeat.Request:
 		return encodeMessage(value, "Messages 1.40.1", fieldsHeartbeatRequest, alwaysValid(heartbeat.NewRequest), writeHeartbeatRequest)
+	case installcertificate.Request:
+		return encodeMessage(value, "Messages 1.41.1", fieldsInstallCertificateRequest, installcertificate.NewRequest, writeInstallCertificateRequest)
 	case logstatusnotification.Request:
 		return encodeMessage(value, "Messages 1.42.1", fieldsLogStatusNotificationRequest, logstatusnotification.NewRequest, writeLogStatusNotificationRequest)
 	case notifycustomerinformation.Request:
@@ -203,6 +262,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.56.1", fieldsNotifyReportRequest, notifyreport.NewRequest, writeNotifyReportRequest)
 	case reset.Request:
 		return encodeMessage(value, "Messages 1.70.1", fieldsResetRequest, reset.NewRequest, writeResetRequest)
+	case securityeventnotification.Request:
+		return encodeMessage(value, "Messages 1.71.1", fieldsSecurityEventNotificationRequest, alwaysValid(securityeventnotification.NewRequest), writeSecurityEventNotificationRequest)
 	case sendlocallist.Request:
 		return encodeMessage(value, "Messages 1.72.1", fieldsSendLocalListRequest, sendlocallist.NewRequest, writeSendLocalListRequest)
 	case setmonitoringbase.Request:
@@ -215,6 +276,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.80.1", fieldsSetVariableMonitoringRequest, setvariablemonitoring.NewRequest, writeSetVariableMonitoringRequest)
 	case setvariables.Request:
 		return encodeMessage(value, "Messages 1.81.1", fieldsSetVariablesRequest, setvariables.NewRequest, writeSetVariablesRequest)
+	case signcertificate.Request:
+		return encodeMessage(value, "Messages 1.82.1", fieldsSignCertificateRequest, signcertificate.NewRequest, writeSignCertificateRequest)
 	default:
 		// The type set of RequestPayload leaves only statusnotification.Request.
 		last, _ := value.(statusnotification.Request)
@@ -231,6 +294,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.3.2", readAuthorizeResponse, authorize.NewResponse)
 	case *bootnotification.Response:
 		return decodeInto(target, payload, "Messages 1.5.2", readBootNotificationResponse, bootnotification.NewResponse)
+	case *certificatesigned.Response:
+		return decodeInto(target, payload, "Messages 1.7.2", readCertificateSignedResponse, certificatesigned.NewResponse)
 	case *clearcache.Response:
 		return decodeInto(target, payload, "Messages 1.10.2", readClearCacheResponse, clearcache.NewResponse)
 	case *clearvariablemonitoring.Response:
@@ -239,8 +304,18 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.19.2", readCustomerInformationResponse, customerinformation.NewResponse)
 	case *datatransfer.Response:
 		return decodeInto(target, payload, "Messages 1.20.2", readDataTransferResponse, datatransfer.NewResponse)
+	case *deletecertificate.Response:
+		return decodeInto(target, payload, "Messages 1.21.2", readDeleteCertificateResponse, deletecertificate.NewResponse)
+	case *get15118evcertificate.Response:
+		return decodeInto(target, payload, "Messages 1.23.2", readGet15118EVCertificateResponse, get15118evcertificate.NewResponse)
 	case *getbasereport.Response:
 		return decodeInto(target, payload, "Messages 1.24.2", readGetBaseReportResponse, getbasereport.NewResponse)
+	case *getcertificatechainstatus.Response:
+		return decodeInto(target, payload, "Messages 1.25.2", readGetCertificateChainStatusResponse, getcertificatechainstatus.NewResponse)
+	case *getcertificatestatus.Response:
+		return decodeInto(target, payload, "Messages 1.26.2", readGetCertificateStatusResponse, getcertificatestatus.NewResponse)
+	case *getinstalledcertificateids.Response:
+		return decodeInto(target, payload, "Messages 1.31.2", readGetInstalledCertificateIdsResponse, getinstalledcertificateids.NewResponse)
 	case *getlocallistversion.Response:
 		return decodeInto(target, payload, "Messages 1.32.2", readGetLocalListVersionResponse, alwaysValid(getlocallistversion.NewResponse))
 	case *getlog.Response:
@@ -253,6 +328,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.39.2", readGetVariablesResponse, getvariables.NewResponse)
 	case *heartbeat.Response:
 		return decodeInto(target, payload, "Messages 1.40.2", readHeartbeatResponse, alwaysValid(heartbeat.NewResponse))
+	case *installcertificate.Response:
+		return decodeInto(target, payload, "Messages 1.41.2", readInstallCertificateResponse, installcertificate.NewResponse)
 	case *logstatusnotification.Response:
 		return decodeInto(target, payload, "Messages 1.42.2", readLogStatusNotificationResponse, alwaysValid(logstatusnotification.NewResponse))
 	case *notifycustomerinformation.Response:
@@ -265,6 +342,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.56.2", readNotifyReportResponse, alwaysValid(notifyreport.NewResponse))
 	case *reset.Response:
 		return decodeInto(target, payload, "Messages 1.70.2", readResetResponse, reset.NewResponse)
+	case *securityeventnotification.Response:
+		return decodeInto(target, payload, "Messages 1.71.2", readSecurityEventNotificationResponse, alwaysValid(securityeventnotification.NewResponse))
 	case *sendlocallist.Response:
 		return decodeInto(target, payload, "Messages 1.72.2", readSendLocalListResponse, sendlocallist.NewResponse)
 	case *setmonitoringbase.Response:
@@ -277,6 +356,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.80.2", readSetVariableMonitoringResponse, setvariablemonitoring.NewResponse)
 	case *setvariables.Response:
 		return decodeInto(target, payload, "Messages 1.81.2", readSetVariablesResponse, setvariables.NewResponse)
+	case *signcertificate.Response:
+		return decodeInto(target, payload, "Messages 1.82.2", readSignCertificateResponse, signcertificate.NewResponse)
 	default:
 		// The type set of ResponsePayload leaves only statusnotification.Response.
 		last, _ := target.(*statusnotification.Response)
@@ -292,6 +373,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.3.2", fieldsAuthorizeResponse, authorize.NewResponse, writeAuthorizeResponse)
 	case bootnotification.Response:
 		return encodeMessage(value, "Messages 1.5.2", fieldsBootNotificationResponse, bootnotification.NewResponse, writeBootNotificationResponse)
+	case certificatesigned.Response:
+		return encodeMessage(value, "Messages 1.7.2", fieldsCertificateSignedResponse, certificatesigned.NewResponse, writeCertificateSignedResponse)
 	case clearcache.Response:
 		return encodeMessage(value, "Messages 1.10.2", fieldsClearCacheResponse, clearcache.NewResponse, writeClearCacheResponse)
 	case clearvariablemonitoring.Response:
@@ -300,8 +383,18 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.19.2", fieldsCustomerInformationResponse, customerinformation.NewResponse, writeCustomerInformationResponse)
 	case datatransfer.Response:
 		return encodeMessage(value, "Messages 1.20.2", fieldsDataTransferResponse, datatransfer.NewResponse, writeDataTransferResponse)
+	case deletecertificate.Response:
+		return encodeMessage(value, "Messages 1.21.2", fieldsDeleteCertificateResponse, deletecertificate.NewResponse, writeDeleteCertificateResponse)
+	case get15118evcertificate.Response:
+		return encodeMessage(value, "Messages 1.23.2", fieldsGet15118EVCertificateResponse, get15118evcertificate.NewResponse, writeGet15118EVCertificateResponse)
 	case getbasereport.Response:
 		return encodeMessage(value, "Messages 1.24.2", fieldsGetBaseReportResponse, getbasereport.NewResponse, writeGetBaseReportResponse)
+	case getcertificatechainstatus.Response:
+		return encodeMessage(value, "Messages 1.25.2", fieldsGetCertificateChainStatusResponse, getcertificatechainstatus.NewResponse, writeGetCertificateChainStatusResponse)
+	case getcertificatestatus.Response:
+		return encodeMessage(value, "Messages 1.26.2", fieldsGetCertificateStatusResponse, getcertificatestatus.NewResponse, writeGetCertificateStatusResponse)
+	case getinstalledcertificateids.Response:
+		return encodeMessage(value, "Messages 1.31.2", fieldsGetInstalledCertificateIdsResponse, getinstalledcertificateids.NewResponse, writeGetInstalledCertificateIdsResponse)
 	case getlocallistversion.Response:
 		return encodeMessage(value, "Messages 1.32.2", fieldsGetLocalListVersionResponse, alwaysValid(getlocallistversion.NewResponse), writeGetLocalListVersionResponse)
 	case getlog.Response:
@@ -314,6 +407,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.39.2", fieldsGetVariablesResponse, getvariables.NewResponse, writeGetVariablesResponse)
 	case heartbeat.Response:
 		return encodeMessage(value, "Messages 1.40.2", fieldsHeartbeatResponse, alwaysValid(heartbeat.NewResponse), writeHeartbeatResponse)
+	case installcertificate.Response:
+		return encodeMessage(value, "Messages 1.41.2", fieldsInstallCertificateResponse, installcertificate.NewResponse, writeInstallCertificateResponse)
 	case logstatusnotification.Response:
 		return encodeMessage(value, "Messages 1.42.2", fieldsLogStatusNotificationResponse, alwaysValid(logstatusnotification.NewResponse), writeLogStatusNotificationResponse)
 	case notifycustomerinformation.Response:
@@ -326,6 +421,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.56.2", fieldsNotifyReportResponse, alwaysValid(notifyreport.NewResponse), writeNotifyReportResponse)
 	case reset.Response:
 		return encodeMessage(value, "Messages 1.70.2", fieldsResetResponse, reset.NewResponse, writeResetResponse)
+	case securityeventnotification.Response:
+		return encodeMessage(value, "Messages 1.71.2", fieldsSecurityEventNotificationResponse, alwaysValid(securityeventnotification.NewResponse), writeSecurityEventNotificationResponse)
 	case sendlocallist.Response:
 		return encodeMessage(value, "Messages 1.72.2", fieldsSendLocalListResponse, sendlocallist.NewResponse, writeSendLocalListResponse)
 	case setmonitoringbase.Response:
@@ -338,6 +435,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.80.2", fieldsSetVariableMonitoringResponse, setvariablemonitoring.NewResponse, writeSetVariableMonitoringResponse)
 	case setvariables.Response:
 		return encodeMessage(value, "Messages 1.81.2", fieldsSetVariablesResponse, setvariables.NewResponse, writeSetVariablesResponse)
+	case signcertificate.Response:
+		return encodeMessage(value, "Messages 1.82.2", fieldsSignCertificateResponse, signcertificate.NewResponse, writeSignCertificateResponse)
 	default:
 		// The type set of ResponsePayload leaves only statusnotification.Response.
 		last, _ := value.(statusnotification.Response)

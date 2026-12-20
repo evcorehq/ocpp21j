@@ -101,6 +101,11 @@ The `Makefile` is the same in every OCPP library of the project.
 - **Definition of done.** A change updates the tests, examples, godoc,
   doc.go, README and, for an API or rule change, a line under `Unreleased` in
   CHANGELOG.md, in the same pull request.
+- **Generated code.** The files that end in `_gen.go` or `_gen_test.go`,
+  and the JSON texts in `tests/testdata/full`, come from the codec
+  generator, which reads the JSON schemas and the `Fields` types of
+  `ocpp21types` and `ocpp21messages`. Do not edit them by hand: change the
+  generator and generate them again. golangci-lint skips them.
 - **Branches** follow [Conventional Branch](https://conventionalbranch.org/):
   `feature/`, `bugfix/`, `hotfix/`, `release/` or `chore/`, then a short
   description in lower case with hyphens.

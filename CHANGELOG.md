@@ -30,6 +30,17 @@ with the section names of Conventional Changelog. The project follows
   identity of the connection URL (section 3.1.1): identifierString
   characters, no colon, at most 48 characters. `Equal` ignores case. Errors
   wrap `ErrInvalidChargingStationIdentity`. ([#4])
+- The payload codec (Part 3, the JSON schemas): `DecodeRequest`,
+  `DecodeResponse`, `EncodeRequest` and `EncodeResponse`, with the type sets
+  `RequestPayload` and `ResponsePayload`, for the core messages Authorize,
+  BootNotification, ClearCache, DataTransfer, GetLocalListVersion,
+  Heartbeat, SendLocalList and StatusNotification. Each broken rule is a
+  `*PayloadError` that names the ErrorCode of Table 9: `FormatViolation`,
+  `ProtocolError` (a field that the schema does not define, section 9),
+  `OccurrenceConstraintViolation`, `TypeConstraintViolation` (also for an
+  optional field that is `null`, `{}` or `[]`, section 4.1.5) or
+  `PropertyConstraintViolation`. `customData` keeps any field next to
+  `vendorId`. ([#5])
 
 ### Documentation
 
@@ -49,3 +60,4 @@ with the section names of Conventional Changelog. The project follows
 [#2]: https://github.com/evcorehq/ocpp21j/pull/2
 [#3]: https://github.com/evcorehq/ocpp21j/pull/3
 [#4]: https://github.com/evcorehq/ocpp21j/pull/4
+[#5]: https://github.com/evcorehq/ocpp21j/pull/5

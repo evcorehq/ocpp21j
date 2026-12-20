@@ -111,6 +111,13 @@ linters:
       - path: example.*_test\.go
         linters:
           - funlen
+      # The test builders hold one line for each field of each class and of
+      # each message, with the spec names, which can be long. They are a
+      # copy of those of ocpp21messages.
+      - path: internal/testutil/(classes|sample/sample)\.go
+        linters:
+          - revive
+        text: "line-length-limit"
 
 output:
   formats:

@@ -12,10 +12,28 @@ import (
 	"github.com/aasanchez/ocpp21messages/authorize"
 	"github.com/aasanchez/ocpp21messages/bootnotification"
 	"github.com/aasanchez/ocpp21messages/clearcache"
+	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
+	"github.com/aasanchez/ocpp21messages/customerinformation"
 	"github.com/aasanchez/ocpp21messages/datatransfer"
+	"github.com/aasanchez/ocpp21messages/getbasereport"
 	"github.com/aasanchez/ocpp21messages/getlocallistversion"
+	"github.com/aasanchez/ocpp21messages/getlog"
+	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
+	"github.com/aasanchez/ocpp21messages/getreport"
+	"github.com/aasanchez/ocpp21messages/getvariables"
 	"github.com/aasanchez/ocpp21messages/heartbeat"
+	"github.com/aasanchez/ocpp21messages/logstatusnotification"
+	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp21messages/notifyevent"
+	"github.com/aasanchez/ocpp21messages/notifymonitoringreport"
+	"github.com/aasanchez/ocpp21messages/notifyreport"
+	"github.com/aasanchez/ocpp21messages/reset"
 	"github.com/aasanchez/ocpp21messages/sendlocallist"
+	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
+	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
+	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
+	"github.com/aasanchez/ocpp21messages/setvariablemonitoring"
+	"github.com/aasanchez/ocpp21messages/setvariables"
 	"github.com/aasanchez/ocpp21messages/statusnotification"
 	"github.com/evcorehq/ocpp21j/internal/testutil/sample"
 )
@@ -29,10 +47,28 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"AuthorizeRequest", requestRoundTrip(sample.AuthorizeRequest, authorize.NewRequest)},
 		{"BootNotificationRequest", requestRoundTrip(sample.BootNotificationRequest, bootnotification.NewRequest)},
 		{"ClearCacheRequest", requestRoundTrip(sample.ClearCacheRequest, noError(clearcache.NewRequest))},
+		{"ClearVariableMonitoringRequest", requestRoundTrip(sample.ClearVariableMonitoringRequest, clearvariablemonitoring.NewRequest)},
+		{"CustomerInformationRequest", requestRoundTrip(sample.CustomerInformationRequest, customerinformation.NewRequest)},
 		{"DataTransferRequest", requestRoundTrip(sample.DataTransferRequest, noError(datatransfer.NewRequest))},
+		{"GetBaseReportRequest", requestRoundTrip(sample.GetBaseReportRequest, getbasereport.NewRequest)},
 		{"GetLocalListVersionRequest", requestRoundTrip(sample.GetLocalListVersionRequest, noError(getlocallistversion.NewRequest))},
+		{"GetLogRequest", requestRoundTrip(sample.GetLogRequest, getlog.NewRequest)},
+		{"GetMonitoringReportRequest", requestRoundTrip(sample.GetMonitoringReportRequest, getmonitoringreport.NewRequest)},
+		{"GetReportRequest", requestRoundTrip(sample.GetReportRequest, getreport.NewRequest)},
+		{"GetVariablesRequest", requestRoundTrip(sample.GetVariablesRequest, getvariables.NewRequest)},
 		{"HeartbeatRequest", requestRoundTrip(sample.HeartbeatRequest, noError(heartbeat.NewRequest))},
+		{"LogStatusNotificationRequest", requestRoundTrip(sample.LogStatusNotificationRequest, logstatusnotification.NewRequest)},
+		{"NotifyCustomerInformationRequest", requestRoundTrip(sample.NotifyCustomerInformationRequest, notifycustomerinformation.NewRequest)},
+		{"NotifyEventRequest", requestRoundTrip(sample.NotifyEventRequest, notifyevent.NewRequest)},
+		{"NotifyMonitoringReportRequest", requestRoundTrip(sample.NotifyMonitoringReportRequest, notifymonitoringreport.NewRequest)},
+		{"NotifyReportRequest", requestRoundTrip(sample.NotifyReportRequest, notifyreport.NewRequest)},
+		{"ResetRequest", requestRoundTrip(sample.ResetRequest, reset.NewRequest)},
 		{"SendLocalListRequest", requestRoundTrip(sample.SendLocalListRequest, sendlocallist.NewRequest)},
+		{"SetMonitoringBaseRequest", requestRoundTrip(sample.SetMonitoringBaseRequest, setmonitoringbase.NewRequest)},
+		{"SetMonitoringLevelRequest", requestRoundTrip(sample.SetMonitoringLevelRequest, setmonitoringlevel.NewRequest)},
+		{"SetNetworkProfileRequest", requestRoundTrip(sample.SetNetworkProfileRequest, setnetworkprofile.NewRequest)},
+		{"SetVariableMonitoringRequest", requestRoundTrip(sample.SetVariableMonitoringRequest, setvariablemonitoring.NewRequest)},
+		{"SetVariablesRequest", requestRoundTrip(sample.SetVariablesRequest, setvariables.NewRequest)},
 		{"StatusNotificationRequest", requestRoundTrip(sample.StatusNotificationRequest, statusnotification.NewRequest)},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -51,10 +87,28 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"AuthorizeResponse", responseRoundTrip(sample.AuthorizeResponse, authorize.NewResponse)},
 		{"BootNotificationResponse", responseRoundTrip(sample.BootNotificationResponse, bootnotification.NewResponse)},
 		{"ClearCacheResponse", responseRoundTrip(sample.ClearCacheResponse, clearcache.NewResponse)},
+		{"ClearVariableMonitoringResponse", responseRoundTrip(sample.ClearVariableMonitoringResponse, clearvariablemonitoring.NewResponse)},
+		{"CustomerInformationResponse", responseRoundTrip(sample.CustomerInformationResponse, customerinformation.NewResponse)},
 		{"DataTransferResponse", responseRoundTrip(sample.DataTransferResponse, datatransfer.NewResponse)},
+		{"GetBaseReportResponse", responseRoundTrip(sample.GetBaseReportResponse, getbasereport.NewResponse)},
 		{"GetLocalListVersionResponse", responseRoundTrip(sample.GetLocalListVersionResponse, noError(getlocallistversion.NewResponse))},
+		{"GetLogResponse", responseRoundTrip(sample.GetLogResponse, getlog.NewResponse)},
+		{"GetMonitoringReportResponse", responseRoundTrip(sample.GetMonitoringReportResponse, getmonitoringreport.NewResponse)},
+		{"GetReportResponse", responseRoundTrip(sample.GetReportResponse, getreport.NewResponse)},
+		{"GetVariablesResponse", responseRoundTrip(sample.GetVariablesResponse, getvariables.NewResponse)},
 		{"HeartbeatResponse", responseRoundTrip(sample.HeartbeatResponse, noError(heartbeat.NewResponse))},
+		{"LogStatusNotificationResponse", responseRoundTrip(sample.LogStatusNotificationResponse, noError(logstatusnotification.NewResponse))},
+		{"NotifyCustomerInformationResponse", responseRoundTrip(sample.NotifyCustomerInformationResponse, noError(notifycustomerinformation.NewResponse))},
+		{"NotifyEventResponse", responseRoundTrip(sample.NotifyEventResponse, noError(notifyevent.NewResponse))},
+		{"NotifyMonitoringReportResponse", responseRoundTrip(sample.NotifyMonitoringReportResponse, noError(notifymonitoringreport.NewResponse))},
+		{"NotifyReportResponse", responseRoundTrip(sample.NotifyReportResponse, noError(notifyreport.NewResponse))},
+		{"ResetResponse", responseRoundTrip(sample.ResetResponse, reset.NewResponse)},
 		{"SendLocalListResponse", responseRoundTrip(sample.SendLocalListResponse, sendlocallist.NewResponse)},
+		{"SetMonitoringBaseResponse", responseRoundTrip(sample.SetMonitoringBaseResponse, setmonitoringbase.NewResponse)},
+		{"SetMonitoringLevelResponse", responseRoundTrip(sample.SetMonitoringLevelResponse, setmonitoringlevel.NewResponse)},
+		{"SetNetworkProfileResponse", responseRoundTrip(sample.SetNetworkProfileResponse, setnetworkprofile.NewResponse)},
+		{"SetVariableMonitoringResponse", responseRoundTrip(sample.SetVariableMonitoringResponse, setvariablemonitoring.NewResponse)},
+		{"SetVariablesResponse", responseRoundTrip(sample.SetVariablesResponse, setvariables.NewResponse)},
 		{"StatusNotificationResponse", responseRoundTrip(sample.StatusNotificationResponse, noError(statusnotification.NewResponse))},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -73,18 +127,54 @@ func TestFullPayloads(t *testing.T) {
 		{"AuthorizeRequest", fullRequest[authorize.Request]},
 		{"BootNotificationRequest", fullRequest[bootnotification.Request]},
 		{"ClearCacheRequest", fullRequest[clearcache.Request]},
+		{"ClearVariableMonitoringRequest", fullRequest[clearvariablemonitoring.Request]},
+		{"CustomerInformationRequest", fullRequest[customerinformation.Request]},
 		{"DataTransferRequest", fullRequest[datatransfer.Request]},
+		{"GetBaseReportRequest", fullRequest[getbasereport.Request]},
 		{"GetLocalListVersionRequest", fullRequest[getlocallistversion.Request]},
+		{"GetLogRequest", fullRequest[getlog.Request]},
+		{"GetMonitoringReportRequest", fullRequest[getmonitoringreport.Request]},
+		{"GetReportRequest", fullRequest[getreport.Request]},
+		{"GetVariablesRequest", fullRequest[getvariables.Request]},
 		{"HeartbeatRequest", fullRequest[heartbeat.Request]},
+		{"LogStatusNotificationRequest", fullRequest[logstatusnotification.Request]},
+		{"NotifyCustomerInformationRequest", fullRequest[notifycustomerinformation.Request]},
+		{"NotifyEventRequest", fullRequest[notifyevent.Request]},
+		{"NotifyMonitoringReportRequest", fullRequest[notifymonitoringreport.Request]},
+		{"NotifyReportRequest", fullRequest[notifyreport.Request]},
+		{"ResetRequest", fullRequest[reset.Request]},
 		{"SendLocalListRequest", fullRequest[sendlocallist.Request]},
+		{"SetMonitoringBaseRequest", fullRequest[setmonitoringbase.Request]},
+		{"SetMonitoringLevelRequest", fullRequest[setmonitoringlevel.Request]},
+		{"SetNetworkProfileRequest", fullRequest[setnetworkprofile.Request]},
+		{"SetVariableMonitoringRequest", fullRequest[setvariablemonitoring.Request]},
+		{"SetVariablesRequest", fullRequest[setvariables.Request]},
 		{"StatusNotificationRequest", fullRequest[statusnotification.Request]},
 		{"AuthorizeResponse", fullResponse[authorize.Response]},
 		{"BootNotificationResponse", fullResponse[bootnotification.Response]},
 		{"ClearCacheResponse", fullResponse[clearcache.Response]},
+		{"ClearVariableMonitoringResponse", fullResponse[clearvariablemonitoring.Response]},
+		{"CustomerInformationResponse", fullResponse[customerinformation.Response]},
 		{"DataTransferResponse", fullResponse[datatransfer.Response]},
+		{"GetBaseReportResponse", fullResponse[getbasereport.Response]},
 		{"GetLocalListVersionResponse", fullResponse[getlocallistversion.Response]},
+		{"GetLogResponse", fullResponse[getlog.Response]},
+		{"GetMonitoringReportResponse", fullResponse[getmonitoringreport.Response]},
+		{"GetReportResponse", fullResponse[getreport.Response]},
+		{"GetVariablesResponse", fullResponse[getvariables.Response]},
 		{"HeartbeatResponse", fullResponse[heartbeat.Response]},
+		{"LogStatusNotificationResponse", fullResponse[logstatusnotification.Response]},
+		{"NotifyCustomerInformationResponse", fullResponse[notifycustomerinformation.Response]},
+		{"NotifyEventResponse", fullResponse[notifyevent.Response]},
+		{"NotifyMonitoringReportResponse", fullResponse[notifymonitoringreport.Response]},
+		{"NotifyReportResponse", fullResponse[notifyreport.Response]},
+		{"ResetResponse", fullResponse[reset.Response]},
 		{"SendLocalListResponse", fullResponse[sendlocallist.Response]},
+		{"SetMonitoringBaseResponse", fullResponse[setmonitoringbase.Response]},
+		{"SetMonitoringLevelResponse", fullResponse[setmonitoringlevel.Response]},
+		{"SetNetworkProfileResponse", fullResponse[setnetworkprofile.Response]},
+		{"SetVariableMonitoringResponse", fullResponse[setvariablemonitoring.Response]},
+		{"SetVariablesResponse", fullResponse[setvariables.Response]},
 		{"StatusNotificationResponse", fullResponse[statusnotification.Response]},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -98,21 +188,57 @@ func TestFullPayloads(t *testing.T) {
 // Payload of the message.
 func payloadDecoders() map[string]func(json.RawMessage) error {
 	return map[string]func(json.RawMessage) error{
-		"AuthorizeRequest":            decoderRequest[authorize.Request],
-		"BootNotificationRequest":     decoderRequest[bootnotification.Request],
-		"ClearCacheRequest":           decoderRequest[clearcache.Request],
-		"DataTransferRequest":         decoderRequest[datatransfer.Request],
-		"GetLocalListVersionRequest":  decoderRequest[getlocallistversion.Request],
-		"HeartbeatRequest":            decoderRequest[heartbeat.Request],
-		"SendLocalListRequest":        decoderRequest[sendlocallist.Request],
-		"StatusNotificationRequest":   decoderRequest[statusnotification.Request],
-		"AuthorizeResponse":           decoderResponse[authorize.Response],
-		"BootNotificationResponse":    decoderResponse[bootnotification.Response],
-		"ClearCacheResponse":          decoderResponse[clearcache.Response],
-		"DataTransferResponse":        decoderResponse[datatransfer.Response],
-		"GetLocalListVersionResponse": decoderResponse[getlocallistversion.Response],
-		"HeartbeatResponse":           decoderResponse[heartbeat.Response],
-		"SendLocalListResponse":       decoderResponse[sendlocallist.Response],
-		"StatusNotificationResponse":  decoderResponse[statusnotification.Response],
+		"AuthorizeRequest":                  decoderRequest[authorize.Request],
+		"BootNotificationRequest":           decoderRequest[bootnotification.Request],
+		"ClearCacheRequest":                 decoderRequest[clearcache.Request],
+		"ClearVariableMonitoringRequest":    decoderRequest[clearvariablemonitoring.Request],
+		"CustomerInformationRequest":        decoderRequest[customerinformation.Request],
+		"DataTransferRequest":               decoderRequest[datatransfer.Request],
+		"GetBaseReportRequest":              decoderRequest[getbasereport.Request],
+		"GetLocalListVersionRequest":        decoderRequest[getlocallistversion.Request],
+		"GetLogRequest":                     decoderRequest[getlog.Request],
+		"GetMonitoringReportRequest":        decoderRequest[getmonitoringreport.Request],
+		"GetReportRequest":                  decoderRequest[getreport.Request],
+		"GetVariablesRequest":               decoderRequest[getvariables.Request],
+		"HeartbeatRequest":                  decoderRequest[heartbeat.Request],
+		"LogStatusNotificationRequest":      decoderRequest[logstatusnotification.Request],
+		"NotifyCustomerInformationRequest":  decoderRequest[notifycustomerinformation.Request],
+		"NotifyEventRequest":                decoderRequest[notifyevent.Request],
+		"NotifyMonitoringReportRequest":     decoderRequest[notifymonitoringreport.Request],
+		"NotifyReportRequest":               decoderRequest[notifyreport.Request],
+		"ResetRequest":                      decoderRequest[reset.Request],
+		"SendLocalListRequest":              decoderRequest[sendlocallist.Request],
+		"SetMonitoringBaseRequest":          decoderRequest[setmonitoringbase.Request],
+		"SetMonitoringLevelRequest":         decoderRequest[setmonitoringlevel.Request],
+		"SetNetworkProfileRequest":          decoderRequest[setnetworkprofile.Request],
+		"SetVariableMonitoringRequest":      decoderRequest[setvariablemonitoring.Request],
+		"SetVariablesRequest":               decoderRequest[setvariables.Request],
+		"StatusNotificationRequest":         decoderRequest[statusnotification.Request],
+		"AuthorizeResponse":                 decoderResponse[authorize.Response],
+		"BootNotificationResponse":          decoderResponse[bootnotification.Response],
+		"ClearCacheResponse":                decoderResponse[clearcache.Response],
+		"ClearVariableMonitoringResponse":   decoderResponse[clearvariablemonitoring.Response],
+		"CustomerInformationResponse":       decoderResponse[customerinformation.Response],
+		"DataTransferResponse":              decoderResponse[datatransfer.Response],
+		"GetBaseReportResponse":             decoderResponse[getbasereport.Response],
+		"GetLocalListVersionResponse":       decoderResponse[getlocallistversion.Response],
+		"GetLogResponse":                    decoderResponse[getlog.Response],
+		"GetMonitoringReportResponse":       decoderResponse[getmonitoringreport.Response],
+		"GetReportResponse":                 decoderResponse[getreport.Response],
+		"GetVariablesResponse":              decoderResponse[getvariables.Response],
+		"HeartbeatResponse":                 decoderResponse[heartbeat.Response],
+		"LogStatusNotificationResponse":     decoderResponse[logstatusnotification.Response],
+		"NotifyCustomerInformationResponse": decoderResponse[notifycustomerinformation.Response],
+		"NotifyEventResponse":               decoderResponse[notifyevent.Response],
+		"NotifyMonitoringReportResponse":    decoderResponse[notifymonitoringreport.Response],
+		"NotifyReportResponse":              decoderResponse[notifyreport.Response],
+		"ResetResponse":                     decoderResponse[reset.Response],
+		"SendLocalListResponse":             decoderResponse[sendlocallist.Response],
+		"SetMonitoringBaseResponse":         decoderResponse[setmonitoringbase.Response],
+		"SetMonitoringLevelResponse":        decoderResponse[setmonitoringlevel.Response],
+		"SetNetworkProfileResponse":         decoderResponse[setnetworkprofile.Response],
+		"SetVariableMonitoringResponse":     decoderResponse[setvariablemonitoring.Response],
+		"SetVariablesResponse":              decoderResponse[setvariables.Response],
+		"StatusNotificationResponse":        decoderResponse[statusnotification.Response],
 	}
 }

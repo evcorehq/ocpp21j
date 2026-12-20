@@ -51,6 +51,10 @@ with the section names of Conventional Changelog. The project follows
   DeleteCertificate, Get15118EVCertificate, GetCertificateChainStatus,
   GetCertificateStatus, GetInstalledCertificateIds, InstallCertificate,
   SecurityEventNotification and SignCertificate. ([#7])
+- The payload codec for the transaction messages: CancelReservation,
+  ChangeAvailability, GetTransactionStatus, MeterValues,
+  RequestStartTransaction, RequestStopTransaction, ReservationStatusUpdate,
+  ReserveNow, TransactionEvent, TriggerMessage and UnlockConnector. ([#8])
 
 ### Documentation
 
@@ -73,3 +77,4 @@ with the section names of Conventional Changelog. The project follows
 [#5]: https://github.com/evcorehq/ocpp21j/pull/5
 [#6]: https://github.com/evcorehq/ocpp21j/pull/6
 [#7]: https://github.com/evcorehq/ocpp21j/pull/7
+[#8]: https://github.com/evcorehq/ocpp21j/pull/8

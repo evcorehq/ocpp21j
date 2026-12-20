@@ -128,6 +128,22 @@ data, err := json.Marshal(callError)
 `NewCall`, `NewCallResult`, `NewCallResultError` and `NewSend` build the
 other message types in the same way.
 
+### Check the Charging Station identity
+
+```go
+// The connection URL wss://csms.example.com/ocppj/RDAM%7C123, after the
+// application decodes the path:
+identity, err := ocpp21j.NewChargingStationIdentity("RDAM|123")
+if err != nil {
+    // identifierString characters, no ':', at most 48 characters
+    // (section 3.1.1). The CSMS SHOULD answer with HTTP 404 (section 3.3).
+    return err
+}
+```
+
+`WebSocketSubprotocol` is "ocpp2.1", and `ComponentOCPPCommCtrlr` with the
+`Key...` constants names the variables of section 8.
+
 ## Development
 
 [AGENTS.md](AGENTS.md) lists the tools and commands, and

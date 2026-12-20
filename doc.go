@@ -24,6 +24,14 @@
 // (errata 2026-09, item 4.1). Every other broken rule is a
 // [*ValidationError] that wraps [ErrInvalidMessage].
 //
+// # Connection
+//
+// [ChargingStationIdentity] checks the identity that a Charging Station
+// appends to the connection URL (section 3.1.1). [WebSocketSubprotocol] is
+// the subprotocol name "ocpp2.1" (section 3.1.2), and
+// [ComponentOCPPCommCtrlr] with the Key constants names the configuration
+// variables of section 8.
+//
 // # Scope
 //
 // The package holds the rules of Part 4 only. The datatypes and their rules

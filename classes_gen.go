@@ -102,6 +102,35 @@ func writeAuthorizationData(out *jsonWriter, path string, value types.Authorizat
 	obj.end()
 }
 
+// readCertificateHashDataChainType reads a field of type CertificateHashDataChainType (Part 2, Datatypes 2.9).
+func readCertificateHashDataChainType(parent *object, path string, raw json.RawMessage) (types.CertificateHashDataChainType, bool) {
+	obj, isObject := parent.child(path, raw, "CertificateHashDataChainType", "Datatypes 2.9")
+	if !isObject {
+		return types.CertificateHashDataChainType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CertificateHashDataChainTypeFields{
+		CertificateType:          required(obj, "certificateType", fromText("GetCertificateIdUseEnumType", types.ParseGetCertificateIdUseEnumType)),
+		CertificateHashData:      required(obj, "certificateHashData", readCertificateHashDataType),
+		ChildCertificateHashData: optionalList(obj, "childCertificateHashData", list("CertificateHashDataType", "0..4", 1, 4, readCertificateHashDataType)),
+		CustomData:               optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCertificateHashDataChainType)
+}
+
+// writeCertificateHashDataChainType writes value, a CertificateHashDataChainType (Part 2, Datatypes 2.9).
+func writeCertificateHashDataChainType(out *jsonWriter, path string, value types.CertificateHashDataChainType) {
+	obj := out.object(path)
+	writeField(obj, "certificateType", value.CertificateType(), writeEnum[types.GetCertificateIdUseEnumType])
+	writeField(obj, "certificateHashData", value.CertificateHashData(), writeCertificateHashDataType)
+	writeOptionalList(obj, "childCertificateHashData", value.ChildCertificateHashData(), writeCertificateHashDataType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readCertificateHashDataType reads a field of type CertificateHashDataType (Part 2, Datatypes 2.10).
 func readCertificateHashDataType(parent *object, path string, raw json.RawMessage) (types.CertificateHashDataType, bool) {
 	obj, isObject := parent.child(path, raw, "CertificateHashDataType", "Datatypes 2.10")
@@ -129,6 +158,66 @@ func writeCertificateHashDataType(out *jsonWriter, path string, value types.Cert
 	writeField(obj, "issuerNameHash", value.IssuerNameHash(), writeString[types.IdentifierString128])
 	writeField(obj, "issuerKeyHash", value.IssuerKeyHash(), writeString[types.String128])
 	writeField(obj, "serialNumber", value.SerialNumber(), writeString[types.IdentifierString40])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readCertificateStatusRequestInfoType reads a field of type CertificateStatusRequestInfoType (Part 2, Datatypes 2.11).
+func readCertificateStatusRequestInfoType(parent *object, path string, raw json.RawMessage) (types.CertificateStatusRequestInfoType, bool) {
+	obj, isObject := parent.child(path, raw, "CertificateStatusRequestInfoType", "Datatypes 2.11")
+	if !isObject {
+		return types.CertificateStatusRequestInfoType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CertificateStatusRequestInfoTypeFields{
+		Source:              required(obj, "source", fromText("CertificateStatusSourceEnumType", types.ParseCertificateStatusSourceEnumType)),
+		Urls:                required(obj, "urls", list("string[0..2000]", "1..5", 1, 5, fromText("string[0..2000]", types.NewString2000))),
+		CertificateHashData: required(obj, "certificateHashData", readCertificateHashDataType),
+		CustomData:          optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCertificateStatusRequestInfoType)
+}
+
+// writeCertificateStatusRequestInfoType writes value, a CertificateStatusRequestInfoType (Part 2, Datatypes 2.11).
+func writeCertificateStatusRequestInfoType(out *jsonWriter, path string, value types.CertificateStatusRequestInfoType) {
+	obj := out.object(path)
+	writeField(obj, "source", value.Source(), writeEnum[types.CertificateStatusSourceEnumType])
+	writeList(obj, "urls", value.Urls(), writeString[types.String2000])
+	writeField(obj, "certificateHashData", value.CertificateHashData(), writeCertificateHashDataType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readCertificateStatusType reads a field of type CertificateStatusType (Part 2, Datatypes 2.12).
+func readCertificateStatusType(parent *object, path string, raw json.RawMessage) (types.CertificateStatusType, bool) {
+	obj, isObject := parent.child(path, raw, "CertificateStatusType", "Datatypes 2.12")
+	if !isObject {
+		return types.CertificateStatusType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CertificateStatusTypeFields{
+		Source:              required(obj, "source", fromText("CertificateStatusSourceEnumType", types.ParseCertificateStatusSourceEnumType)),
+		Status:              required(obj, "status", fromText("CertificateStatusEnumType", types.ParseCertificateStatusEnumType)),
+		NextUpdate:          required(obj, "nextUpdate", dateTime()),
+		CertificateHashData: required(obj, "certificateHashData", readCertificateHashDataType),
+		CustomData:          optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCertificateStatusType)
+}
+
+// writeCertificateStatusType writes value, a CertificateStatusType (Part 2, Datatypes 2.12).
+func writeCertificateStatusType(out *jsonWriter, path string, value types.CertificateStatusType) {
+	obj := out.object(path)
+	writeField(obj, "source", value.Source(), writeEnum[types.CertificateStatusSourceEnumType])
+	writeField(obj, "status", value.Status(), writeEnum[types.CertificateStatusEnumType])
+	writeField(obj, "nextUpdate", value.NextUpdate(), writeString[types.DateTime])
+	writeField(obj, "certificateHashData", value.CertificateHashData(), writeCertificateHashDataType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }

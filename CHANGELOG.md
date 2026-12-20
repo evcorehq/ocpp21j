@@ -41,6 +41,12 @@ with the section names of Conventional Changelog. The project follows
   optional field that is `null`, `{}` or `[]`, section 4.1.5) or
   `PropertyConstraintViolation`. `customData` keeps any field next to
   `vendorId`. ([#5])
+- The payload codec for the provisioning messages: ClearVariableMonitoring,
+  CustomerInformation, GetBaseReport, GetLog, GetMonitoringReport,
+  GetReport, GetVariables, LogStatusNotification, NotifyCustomerInformation,
+  NotifyEvent, NotifyMonitoringReport, NotifyReport, Reset,
+  SetMonitoringBase, SetMonitoringLevel, SetNetworkProfile,
+  SetVariableMonitoring and SetVariables. ([#6])
 
 ### Documentation
 
@@ -61,3 +67,4 @@ with the section names of Conventional Changelog. The project follows
 [#3]: https://github.com/evcorehq/ocpp21j/pull/3
 [#4]: https://github.com/evcorehq/ocpp21j/pull/4
 [#5]: https://github.com/evcorehq/ocpp21j/pull/5
+[#6]: https://github.com/evcorehq/ocpp21j/pull/6

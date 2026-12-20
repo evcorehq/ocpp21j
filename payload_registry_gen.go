@@ -11,10 +11,28 @@ import (
 	"github.com/aasanchez/ocpp21messages/authorize"
 	"github.com/aasanchez/ocpp21messages/bootnotification"
 	"github.com/aasanchez/ocpp21messages/clearcache"
+	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
+	"github.com/aasanchez/ocpp21messages/customerinformation"
 	"github.com/aasanchez/ocpp21messages/datatransfer"
+	"github.com/aasanchez/ocpp21messages/getbasereport"
 	"github.com/aasanchez/ocpp21messages/getlocallistversion"
+	"github.com/aasanchez/ocpp21messages/getlog"
+	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
+	"github.com/aasanchez/ocpp21messages/getreport"
+	"github.com/aasanchez/ocpp21messages/getvariables"
 	"github.com/aasanchez/ocpp21messages/heartbeat"
+	"github.com/aasanchez/ocpp21messages/logstatusnotification"
+	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp21messages/notifyevent"
+	"github.com/aasanchez/ocpp21messages/notifymonitoringreport"
+	"github.com/aasanchez/ocpp21messages/notifyreport"
+	"github.com/aasanchez/ocpp21messages/reset"
 	"github.com/aasanchez/ocpp21messages/sendlocallist"
+	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
+	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
+	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
+	"github.com/aasanchez/ocpp21messages/setvariablemonitoring"
+	"github.com/aasanchez/ocpp21messages/setvariables"
 	"github.com/aasanchez/ocpp21messages/statusnotification"
 )
 
@@ -25,10 +43,28 @@ type RequestPayload interface {
 	authorize.Request |
 		bootnotification.Request |
 		clearcache.Request |
+		clearvariablemonitoring.Request |
+		customerinformation.Request |
 		datatransfer.Request |
+		getbasereport.Request |
 		getlocallistversion.Request |
+		getlog.Request |
+		getmonitoringreport.Request |
+		getreport.Request |
+		getvariables.Request |
 		heartbeat.Request |
+		logstatusnotification.Request |
+		notifycustomerinformation.Request |
+		notifyevent.Request |
+		notifymonitoringreport.Request |
+		notifyreport.Request |
+		reset.Request |
 		sendlocallist.Request |
+		setmonitoringbase.Request |
+		setmonitoringlevel.Request |
+		setnetworkprofile.Request |
+		setvariablemonitoring.Request |
+		setvariables.Request |
 		statusnotification.Request
 }
 
@@ -39,10 +75,28 @@ type ResponsePayload interface {
 	authorize.Response |
 		bootnotification.Response |
 		clearcache.Response |
+		clearvariablemonitoring.Response |
+		customerinformation.Response |
 		datatransfer.Response |
+		getbasereport.Response |
 		getlocallistversion.Response |
+		getlog.Response |
+		getmonitoringreport.Response |
+		getreport.Response |
+		getvariables.Response |
 		heartbeat.Response |
+		logstatusnotification.Response |
+		notifycustomerinformation.Response |
+		notifyevent.Response |
+		notifymonitoringreport.Response |
+		notifyreport.Response |
+		reset.Response |
 		sendlocallist.Response |
+		setmonitoringbase.Response |
+		setmonitoringlevel.Response |
+		setnetworkprofile.Response |
+		setvariablemonitoring.Response |
+		setvariables.Response |
 		statusnotification.Response
 }
 
@@ -56,14 +110,50 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.5.1", readBootNotificationRequest, bootnotification.NewRequest)
 	case *clearcache.Request:
 		return decodeInto(target, payload, "Messages 1.10.1", readClearCacheRequest, alwaysValid(clearcache.NewRequest))
+	case *clearvariablemonitoring.Request:
+		return decodeInto(target, payload, "Messages 1.16.1", readClearVariableMonitoringRequest, clearvariablemonitoring.NewRequest)
+	case *customerinformation.Request:
+		return decodeInto(target, payload, "Messages 1.19.1", readCustomerInformationRequest, customerinformation.NewRequest)
 	case *datatransfer.Request:
 		return decodeInto(target, payload, "Messages 1.20.1", readDataTransferRequest, alwaysValid(datatransfer.NewRequest))
+	case *getbasereport.Request:
+		return decodeInto(target, payload, "Messages 1.24.1", readGetBaseReportRequest, getbasereport.NewRequest)
 	case *getlocallistversion.Request:
 		return decodeInto(target, payload, "Messages 1.32.1", readGetLocalListVersionRequest, alwaysValid(getlocallistversion.NewRequest))
+	case *getlog.Request:
+		return decodeInto(target, payload, "Messages 1.33.1", readGetLogRequest, getlog.NewRequest)
+	case *getmonitoringreport.Request:
+		return decodeInto(target, payload, "Messages 1.34.1", readGetMonitoringReportRequest, getmonitoringreport.NewRequest)
+	case *getreport.Request:
+		return decodeInto(target, payload, "Messages 1.36.1", readGetReportRequest, getreport.NewRequest)
+	case *getvariables.Request:
+		return decodeInto(target, payload, "Messages 1.39.1", readGetVariablesRequest, getvariables.NewRequest)
 	case *heartbeat.Request:
 		return decodeInto(target, payload, "Messages 1.40.1", readHeartbeatRequest, alwaysValid(heartbeat.NewRequest))
+	case *logstatusnotification.Request:
+		return decodeInto(target, payload, "Messages 1.42.1", readLogStatusNotificationRequest, logstatusnotification.NewRequest)
+	case *notifycustomerinformation.Request:
+		return decodeInto(target, payload, "Messages 1.46.1", readNotifyCustomerInformationRequest, notifycustomerinformation.NewRequest)
+	case *notifyevent.Request:
+		return decodeInto(target, payload, "Messages 1.52.1", readNotifyEventRequest, notifyevent.NewRequest)
+	case *notifymonitoringreport.Request:
+		return decodeInto(target, payload, "Messages 1.53.1", readNotifyMonitoringReportRequest, notifymonitoringreport.NewRequest)
+	case *notifyreport.Request:
+		return decodeInto(target, payload, "Messages 1.56.1", readNotifyReportRequest, notifyreport.NewRequest)
+	case *reset.Request:
+		return decodeInto(target, payload, "Messages 1.70.1", readResetRequest, reset.NewRequest)
 	case *sendlocallist.Request:
 		return decodeInto(target, payload, "Messages 1.72.1", readSendLocalListRequest, sendlocallist.NewRequest)
+	case *setmonitoringbase.Request:
+		return decodeInto(target, payload, "Messages 1.77.1", readSetMonitoringBaseRequest, setmonitoringbase.NewRequest)
+	case *setmonitoringlevel.Request:
+		return decodeInto(target, payload, "Messages 1.78.1", readSetMonitoringLevelRequest, setmonitoringlevel.NewRequest)
+	case *setnetworkprofile.Request:
+		return decodeInto(target, payload, "Messages 1.79.1", readSetNetworkProfileRequest, setnetworkprofile.NewRequest)
+	case *setvariablemonitoring.Request:
+		return decodeInto(target, payload, "Messages 1.80.1", readSetVariableMonitoringRequest, setvariablemonitoring.NewRequest)
+	case *setvariables.Request:
+		return decodeInto(target, payload, "Messages 1.81.1", readSetVariablesRequest, setvariables.NewRequest)
 	default:
 		// The type set of RequestPayload leaves only statusnotification.Request.
 		last, _ := target.(*statusnotification.Request)
@@ -81,14 +171,50 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.5.1", fieldsBootNotificationRequest, bootnotification.NewRequest, writeBootNotificationRequest)
 	case clearcache.Request:
 		return encodeMessage(value, "Messages 1.10.1", fieldsClearCacheRequest, alwaysValid(clearcache.NewRequest), writeClearCacheRequest)
+	case clearvariablemonitoring.Request:
+		return encodeMessage(value, "Messages 1.16.1", fieldsClearVariableMonitoringRequest, clearvariablemonitoring.NewRequest, writeClearVariableMonitoringRequest)
+	case customerinformation.Request:
+		return encodeMessage(value, "Messages 1.19.1", fieldsCustomerInformationRequest, customerinformation.NewRequest, writeCustomerInformationRequest)
 	case datatransfer.Request:
 		return encodeMessage(value, "Messages 1.20.1", fieldsDataTransferRequest, alwaysValid(datatransfer.NewRequest), writeDataTransferRequest)
+	case getbasereport.Request:
+		return encodeMessage(value, "Messages 1.24.1", fieldsGetBaseReportRequest, getbasereport.NewRequest, writeGetBaseReportRequest)
 	case getlocallistversion.Request:
 		return encodeMessage(value, "Messages 1.32.1", fieldsGetLocalListVersionRequest, alwaysValid(getlocallistversion.NewRequest), writeGetLocalListVersionRequest)
+	case getlog.Request:
+		return encodeMessage(value, "Messages 1.33.1", fieldsGetLogRequest, getlog.NewRequest, writeGetLogRequest)
+	case getmonitoringreport.Request:
+		return encodeMessage(value, "Messages 1.34.1", fieldsGetMonitoringReportRequest, getmonitoringreport.NewRequest, writeGetMonitoringReportRequest)
+	case getreport.Request:
+		return encodeMessage(value, "Messages 1.36.1", fieldsGetReportRequest, getreport.NewRequest, writeGetReportRequest)
+	case getvariables.Request:
+		return encodeMessage(value, "Messages 1.39.1", fieldsGetVariablesRequest, getvariables.NewRequest, writeGetVariablesRequest)
 	case heartbeat.Request:
 		return encodeMessage(value, "Messages 1.40.1", fieldsHeartbeatRequest, alwaysValid(heartbeat.NewRequest), writeHeartbeatRequest)
+	case logstatusnotification.Request:
+		return encodeMessage(value, "Messages 1.42.1", fieldsLogStatusNotificationRequest, logstatusnotification.NewRequest, writeLogStatusNotificationRequest)
+	case notifycustomerinformation.Request:
+		return encodeMessage(value, "Messages 1.46.1", fieldsNotifyCustomerInformationRequest, notifycustomerinformation.NewRequest, writeNotifyCustomerInformationRequest)
+	case notifyevent.Request:
+		return encodeMessage(value, "Messages 1.52.1", fieldsNotifyEventRequest, notifyevent.NewRequest, writeNotifyEventRequest)
+	case notifymonitoringreport.Request:
+		return encodeMessage(value, "Messages 1.53.1", fieldsNotifyMonitoringReportRequest, notifymonitoringreport.NewRequest, writeNotifyMonitoringReportRequest)
+	case notifyreport.Request:
+		return encodeMessage(value, "Messages 1.56.1", fieldsNotifyReportRequest, notifyreport.NewRequest, writeNotifyReportRequest)
+	case reset.Request:
+		return encodeMessage(value, "Messages 1.70.1", fieldsResetRequest, reset.NewRequest, writeResetRequest)
 	case sendlocallist.Request:
 		return encodeMessage(value, "Messages 1.72.1", fieldsSendLocalListRequest, sendlocallist.NewRequest, writeSendLocalListRequest)
+	case setmonitoringbase.Request:
+		return encodeMessage(value, "Messages 1.77.1", fieldsSetMonitoringBaseRequest, setmonitoringbase.NewRequest, writeSetMonitoringBaseRequest)
+	case setmonitoringlevel.Request:
+		return encodeMessage(value, "Messages 1.78.1", fieldsSetMonitoringLevelRequest, setmonitoringlevel.NewRequest, writeSetMonitoringLevelRequest)
+	case setnetworkprofile.Request:
+		return encodeMessage(value, "Messages 1.79.1", fieldsSetNetworkProfileRequest, setnetworkprofile.NewRequest, writeSetNetworkProfileRequest)
+	case setvariablemonitoring.Request:
+		return encodeMessage(value, "Messages 1.80.1", fieldsSetVariableMonitoringRequest, setvariablemonitoring.NewRequest, writeSetVariableMonitoringRequest)
+	case setvariables.Request:
+		return encodeMessage(value, "Messages 1.81.1", fieldsSetVariablesRequest, setvariables.NewRequest, writeSetVariablesRequest)
 	default:
 		// The type set of RequestPayload leaves only statusnotification.Request.
 		last, _ := value.(statusnotification.Request)
@@ -107,14 +233,50 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.5.2", readBootNotificationResponse, bootnotification.NewResponse)
 	case *clearcache.Response:
 		return decodeInto(target, payload, "Messages 1.10.2", readClearCacheResponse, clearcache.NewResponse)
+	case *clearvariablemonitoring.Response:
+		return decodeInto(target, payload, "Messages 1.16.2", readClearVariableMonitoringResponse, clearvariablemonitoring.NewResponse)
+	case *customerinformation.Response:
+		return decodeInto(target, payload, "Messages 1.19.2", readCustomerInformationResponse, customerinformation.NewResponse)
 	case *datatransfer.Response:
 		return decodeInto(target, payload, "Messages 1.20.2", readDataTransferResponse, datatransfer.NewResponse)
+	case *getbasereport.Response:
+		return decodeInto(target, payload, "Messages 1.24.2", readGetBaseReportResponse, getbasereport.NewResponse)
 	case *getlocallistversion.Response:
 		return decodeInto(target, payload, "Messages 1.32.2", readGetLocalListVersionResponse, alwaysValid(getlocallistversion.NewResponse))
+	case *getlog.Response:
+		return decodeInto(target, payload, "Messages 1.33.2", readGetLogResponse, getlog.NewResponse)
+	case *getmonitoringreport.Response:
+		return decodeInto(target, payload, "Messages 1.34.2", readGetMonitoringReportResponse, getmonitoringreport.NewResponse)
+	case *getreport.Response:
+		return decodeInto(target, payload, "Messages 1.36.2", readGetReportResponse, getreport.NewResponse)
+	case *getvariables.Response:
+		return decodeInto(target, payload, "Messages 1.39.2", readGetVariablesResponse, getvariables.NewResponse)
 	case *heartbeat.Response:
 		return decodeInto(target, payload, "Messages 1.40.2", readHeartbeatResponse, alwaysValid(heartbeat.NewResponse))
+	case *logstatusnotification.Response:
+		return decodeInto(target, payload, "Messages 1.42.2", readLogStatusNotificationResponse, alwaysValid(logstatusnotification.NewResponse))
+	case *notifycustomerinformation.Response:
+		return decodeInto(target, payload, "Messages 1.46.2", readNotifyCustomerInformationResponse, alwaysValid(notifycustomerinformation.NewResponse))
+	case *notifyevent.Response:
+		return decodeInto(target, payload, "Messages 1.52.2", readNotifyEventResponse, alwaysValid(notifyevent.NewResponse))
+	case *notifymonitoringreport.Response:
+		return decodeInto(target, payload, "Messages 1.53.2", readNotifyMonitoringReportResponse, alwaysValid(notifymonitoringreport.NewResponse))
+	case *notifyreport.Response:
+		return decodeInto(target, payload, "Messages 1.56.2", readNotifyReportResponse, alwaysValid(notifyreport.NewResponse))
+	case *reset.Response:
+		return decodeInto(target, payload, "Messages 1.70.2", readResetResponse, reset.NewResponse)
 	case *sendlocallist.Response:
 		return decodeInto(target, payload, "Messages 1.72.2", readSendLocalListResponse, sendlocallist.NewResponse)
+	case *setmonitoringbase.Response:
+		return decodeInto(target, payload, "Messages 1.77.2", readSetMonitoringBaseResponse, setmonitoringbase.NewResponse)
+	case *setmonitoringlevel.Response:
+		return decodeInto(target, payload, "Messages 1.78.2", readSetMonitoringLevelResponse, setmonitoringlevel.NewResponse)
+	case *setnetworkprofile.Response:
+		return decodeInto(target, payload, "Messages 1.79.2", readSetNetworkProfileResponse, setnetworkprofile.NewResponse)
+	case *setvariablemonitoring.Response:
+		return decodeInto(target, payload, "Messages 1.80.2", readSetVariableMonitoringResponse, setvariablemonitoring.NewResponse)
+	case *setvariables.Response:
+		return decodeInto(target, payload, "Messages 1.81.2", readSetVariablesResponse, setvariables.NewResponse)
 	default:
 		// The type set of ResponsePayload leaves only statusnotification.Response.
 		last, _ := target.(*statusnotification.Response)
@@ -132,14 +294,50 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.5.2", fieldsBootNotificationResponse, bootnotification.NewResponse, writeBootNotificationResponse)
 	case clearcache.Response:
 		return encodeMessage(value, "Messages 1.10.2", fieldsClearCacheResponse, clearcache.NewResponse, writeClearCacheResponse)
+	case clearvariablemonitoring.Response:
+		return encodeMessage(value, "Messages 1.16.2", fieldsClearVariableMonitoringResponse, clearvariablemonitoring.NewResponse, writeClearVariableMonitoringResponse)
+	case customerinformation.Response:
+		return encodeMessage(value, "Messages 1.19.2", fieldsCustomerInformationResponse, customerinformation.NewResponse, writeCustomerInformationResponse)
 	case datatransfer.Response:
 		return encodeMessage(value, "Messages 1.20.2", fieldsDataTransferResponse, datatransfer.NewResponse, writeDataTransferResponse)
+	case getbasereport.Response:
+		return encodeMessage(value, "Messages 1.24.2", fieldsGetBaseReportResponse, getbasereport.NewResponse, writeGetBaseReportResponse)
 	case getlocallistversion.Response:
 		return encodeMessage(value, "Messages 1.32.2", fieldsGetLocalListVersionResponse, alwaysValid(getlocallistversion.NewResponse), writeGetLocalListVersionResponse)
+	case getlog.Response:
+		return encodeMessage(value, "Messages 1.33.2", fieldsGetLogResponse, getlog.NewResponse, writeGetLogResponse)
+	case getmonitoringreport.Response:
+		return encodeMessage(value, "Messages 1.34.2", fieldsGetMonitoringReportResponse, getmonitoringreport.NewResponse, writeGetMonitoringReportResponse)
+	case getreport.Response:
+		return encodeMessage(value, "Messages 1.36.2", fieldsGetReportResponse, getreport.NewResponse, writeGetReportResponse)
+	case getvariables.Response:
+		return encodeMessage(value, "Messages 1.39.2", fieldsGetVariablesResponse, getvariables.NewResponse, writeGetVariablesResponse)
 	case heartbeat.Response:
 		return encodeMessage(value, "Messages 1.40.2", fieldsHeartbeatResponse, alwaysValid(heartbeat.NewResponse), writeHeartbeatResponse)
+	case logstatusnotification.Response:
+		return encodeMessage(value, "Messages 1.42.2", fieldsLogStatusNotificationResponse, alwaysValid(logstatusnotification.NewResponse), writeLogStatusNotificationResponse)
+	case notifycustomerinformation.Response:
+		return encodeMessage(value, "Messages 1.46.2", fieldsNotifyCustomerInformationResponse, alwaysValid(notifycustomerinformation.NewResponse), writeNotifyCustomerInformationResponse)
+	case notifyevent.Response:
+		return encodeMessage(value, "Messages 1.52.2", fieldsNotifyEventResponse, alwaysValid(notifyevent.NewResponse), writeNotifyEventResponse)
+	case notifymonitoringreport.Response:
+		return encodeMessage(value, "Messages 1.53.2", fieldsNotifyMonitoringReportResponse, alwaysValid(notifymonitoringreport.NewResponse), writeNotifyMonitoringReportResponse)
+	case notifyreport.Response:
+		return encodeMessage(value, "Messages 1.56.2", fieldsNotifyReportResponse, alwaysValid(notifyreport.NewResponse), writeNotifyReportResponse)
+	case reset.Response:
+		return encodeMessage(value, "Messages 1.70.2", fieldsResetResponse, reset.NewResponse, writeResetResponse)
 	case sendlocallist.Response:
 		return encodeMessage(value, "Messages 1.72.2", fieldsSendLocalListResponse, sendlocallist.NewResponse, writeSendLocalListResponse)
+	case setmonitoringbase.Response:
+		return encodeMessage(value, "Messages 1.77.2", fieldsSetMonitoringBaseResponse, setmonitoringbase.NewResponse, writeSetMonitoringBaseResponse)
+	case setmonitoringlevel.Response:
+		return encodeMessage(value, "Messages 1.78.2", fieldsSetMonitoringLevelResponse, setmonitoringlevel.NewResponse, writeSetMonitoringLevelResponse)
+	case setnetworkprofile.Response:
+		return encodeMessage(value, "Messages 1.79.2", fieldsSetNetworkProfileResponse, setnetworkprofile.NewResponse, writeSetNetworkProfileResponse)
+	case setvariablemonitoring.Response:
+		return encodeMessage(value, "Messages 1.80.2", fieldsSetVariableMonitoringResponse, setvariablemonitoring.NewResponse, writeSetVariableMonitoringResponse)
+	case setvariables.Response:
+		return encodeMessage(value, "Messages 1.81.2", fieldsSetVariablesResponse, setvariables.NewResponse, writeSetVariablesResponse)
 	default:
 		// The type set of ResponsePayload leaves only statusnotification.Response.
 		last, _ := value.(statusnotification.Response)

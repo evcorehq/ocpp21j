@@ -11,6 +11,43 @@ import (
 	types "github.com/aasanchez/ocpp21types"
 )
 
+// readAPNType reads a field of type APNType (Part 2, Datatypes 2.6).
+func readAPNType(parent *object, path string, raw json.RawMessage) (types.APNType, bool) {
+	obj, isObject := parent.child(path, raw, "APNType", "Datatypes 2.6")
+	if !isObject {
+		return types.APNType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.APNTypeFields{
+		Apn:                     required(obj, "apn", fromText("string[0..2000]", types.NewString2000)),
+		ApnUserName:             optional(obj, "apnUserName", fromText("string[0..50]", types.NewString50)),
+		ApnPassword:             optional(obj, "apnPassword", fromText("string[0..64]", types.NewString64)),
+		SimPin:                  optional(obj, "simPin", integer),
+		PreferredNetwork:        optional(obj, "preferredNetwork", fromText("identifierString[0..6]", types.NewIdentifierString6)),
+		UseOnlyPreferredNetwork: optional(obj, "useOnlyPreferredNetwork", boolean),
+		ApnAuthentication:       required(obj, "apnAuthentication", fromText("APNAuthenticationEnumType", types.ParseAPNAuthenticationEnumType)),
+		CustomData:              optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewAPNType)
+}
+
+// writeAPNType writes value, a APNType (Part 2, Datatypes 2.6).
+func writeAPNType(out *jsonWriter, path string, value types.APNType) {
+	obj := out.object(path)
+	writeField(obj, "apn", value.Apn(), writeString[types.String2000])
+	writeOptional(obj, "apnUserName", value.ApnUserName(), writeString[types.String50])
+	writeOptional(obj, "apnPassword", value.ApnPassword(), writeString[types.String64])
+	writeOptional(obj, "simPin", value.SimPin(), writeInteger)
+	writeOptional(obj, "preferredNetwork", value.PreferredNetwork(), writeString[types.IdentifierString6])
+	writeOptional(obj, "useOnlyPreferredNetwork", value.UseOnlyPreferredNetwork(), writeBoolean)
+	writeField(obj, "apnAuthentication", value.ApnAuthentication(), writeEnum[types.APNAuthenticationEnumType])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readAdditionalInfoType reads a field of type AdditionalInfoType (Part 2, Datatypes 2.3).
 func readAdditionalInfoType(parent *object, path string, raw json.RawMessage) (types.AdditionalInfoType, bool) {
 	obj, isObject := parent.child(path, raw, "AdditionalInfoType", "Datatypes 2.3")
@@ -65,6 +102,37 @@ func writeAuthorizationData(out *jsonWriter, path string, value types.Authorizat
 	obj.end()
 }
 
+// readCertificateHashDataType reads a field of type CertificateHashDataType (Part 2, Datatypes 2.10).
+func readCertificateHashDataType(parent *object, path string, raw json.RawMessage) (types.CertificateHashDataType, bool) {
+	obj, isObject := parent.child(path, raw, "CertificateHashDataType", "Datatypes 2.10")
+	if !isObject {
+		return types.CertificateHashDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CertificateHashDataTypeFields{
+		HashAlgorithm:  required(obj, "hashAlgorithm", fromText("HashAlgorithmEnumType", types.ParseHashAlgorithmEnumType)),
+		IssuerNameHash: required(obj, "issuerNameHash", fromText("identifierString[0..128]", types.NewIdentifierString128)),
+		IssuerKeyHash:  required(obj, "issuerKeyHash", fromText("string[0..128]", types.NewString128)),
+		SerialNumber:   required(obj, "serialNumber", fromText("identifierString[0..40]", types.NewIdentifierString40)),
+		CustomData:     optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCertificateHashDataType)
+}
+
+// writeCertificateHashDataType writes value, a CertificateHashDataType (Part 2, Datatypes 2.10).
+func writeCertificateHashDataType(out *jsonWriter, path string, value types.CertificateHashDataType) {
+	obj := out.object(path)
+	writeField(obj, "hashAlgorithm", value.HashAlgorithm(), writeEnum[types.HashAlgorithmEnumType])
+	writeField(obj, "issuerNameHash", value.IssuerNameHash(), writeString[types.IdentifierString128])
+	writeField(obj, "issuerKeyHash", value.IssuerKeyHash(), writeString[types.String128])
+	writeField(obj, "serialNumber", value.SerialNumber(), writeString[types.IdentifierString40])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readChargingStationType reads a field of type ChargingStationType (Part 2, Datatypes 2.21).
 func readChargingStationType(parent *object, path string, raw json.RawMessage) (types.ChargingStationType, bool) {
 	obj, isObject := parent.child(path, raw, "ChargingStationType", "Datatypes 2.21")
@@ -94,6 +162,233 @@ func writeChargingStationType(out *jsonWriter, path string, value types.Charging
 	writeField(obj, "vendorName", value.VendorName(), writeString[types.String50])
 	writeOptional(obj, "firmwareVersion", value.FirmwareVersion(), writeString[types.String50])
 	writeOptional(obj, "modem", value.Modem(), writeModemType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readClearMonitoringResultType reads a field of type ClearMonitoringResultType (Part 2, Datatypes 2.23).
+func readClearMonitoringResultType(parent *object, path string, raw json.RawMessage) (types.ClearMonitoringResultType, bool) {
+	obj, isObject := parent.child(path, raw, "ClearMonitoringResultType", "Datatypes 2.23")
+	if !isObject {
+		return types.ClearMonitoringResultType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ClearMonitoringResultTypeFields{
+		Status:     required(obj, "status", fromText("ClearMonitoringStatusEnumType", types.ParseClearMonitoringStatusEnumType)),
+		Id:         required(obj, "id", integer),
+		StatusInfo: optional(obj, "statusInfo", readStatusInfoType),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewClearMonitoringResultType)
+}
+
+// writeClearMonitoringResultType writes value, a ClearMonitoringResultType (Part 2, Datatypes 2.23).
+func writeClearMonitoringResultType(out *jsonWriter, path string, value types.ClearMonitoringResultType) {
+	obj := out.object(path)
+	writeField(obj, "status", value.Status(), writeEnum[types.ClearMonitoringStatusEnumType])
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeOptional(obj, "statusInfo", value.StatusInfo(), writeStatusInfoType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readComponentType reads a field of type ComponentType (Part 2, Datatypes 2.25).
+func readComponentType(parent *object, path string, raw json.RawMessage) (types.ComponentType, bool) {
+	obj, isObject := parent.child(path, raw, "ComponentType", "Datatypes 2.25")
+	if !isObject {
+		return types.ComponentType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ComponentTypeFields{
+		Name:       required(obj, "name", fromText("identifierString[0..50]", types.NewIdentifierString50)),
+		Instance:   optional(obj, "instance", fromText("identifierString[0..50]", types.NewIdentifierString50)),
+		Evse:       optional(obj, "evse", readEVSEType),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewComponentType)
+}
+
+// writeComponentType writes value, a ComponentType (Part 2, Datatypes 2.25).
+func writeComponentType(out *jsonWriter, path string, value types.ComponentType) {
+	obj := out.object(path)
+	writeField(obj, "name", value.Name(), writeString[types.IdentifierString50])
+	writeOptional(obj, "instance", value.Instance(), writeString[types.IdentifierString50])
+	writeOptional(obj, "evse", value.Evse(), writeEVSEType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readComponentVariableType reads a field of type ComponentVariableType (Part 2, Datatypes 2.26).
+func readComponentVariableType(parent *object, path string, raw json.RawMessage) (types.ComponentVariableType, bool) {
+	obj, isObject := parent.child(path, raw, "ComponentVariableType", "Datatypes 2.26")
+	if !isObject {
+		return types.ComponentVariableType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ComponentVariableTypeFields{
+		Component:  required(obj, "component", readComponentType),
+		Variable:   optional(obj, "variable", readVariableType),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewComponentVariableType))
+}
+
+// writeComponentVariableType writes value, a ComponentVariableType (Part 2, Datatypes 2.26).
+func writeComponentVariableType(out *jsonWriter, path string, value types.ComponentVariableType) {
+	obj := out.object(path)
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeOptional(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEVSEType reads a field of type EVSEType (Part 2, Datatypes 2.47).
+func readEVSEType(parent *object, path string, raw json.RawMessage) (types.EVSEType, bool) {
+	obj, isObject := parent.child(path, raw, "EVSEType", "Datatypes 2.47")
+	if !isObject {
+		return types.EVSEType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EVSETypeFields{
+		Id:          required(obj, "id", integer),
+		ConnectorId: optional(obj, "connectorId", integer),
+		CustomData:  optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEVSEType)
+}
+
+// writeEVSEType writes value, a EVSEType (Part 2, Datatypes 2.47).
+func writeEVSEType(out *jsonWriter, path string, value types.EVSEType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeOptional(obj, "connectorId", value.ConnectorId(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEventDataType reads a field of type EventDataType (Part 2, Datatypes 2.43).
+func readEventDataType(parent *object, path string, raw json.RawMessage) (types.EventDataType, bool) {
+	obj, isObject := parent.child(path, raw, "EventDataType", "Datatypes 2.43")
+	if !isObject {
+		return types.EventDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EventDataTypeFields{
+		EventId:               required(obj, "eventId", integer),
+		Timestamp:             required(obj, "timestamp", dateTime()),
+		Trigger:               required(obj, "trigger", fromText("EventTriggerEnumType", types.ParseEventTriggerEnumType)),
+		Cause:                 optional(obj, "cause", integer),
+		ActualValue:           required(obj, "actualValue", fromText("string[0..2500]", types.NewString2500)),
+		TechCode:              optional(obj, "techCode", fromText("string[0..50]", types.NewString50)),
+		TechInfo:              optional(obj, "techInfo", fromText("string[0..500]", types.NewString500)),
+		Cleared:               optional(obj, "cleared", boolean),
+		TransactionId:         optional(obj, "transactionId", fromText("identifierString[0..36]", types.NewIdentifierString36)),
+		VariableMonitoringId:  optional(obj, "variableMonitoringId", integer),
+		EventNotificationType: required(obj, "eventNotificationType", fromText("EventNotificationEnumType", types.ParseEventNotificationEnumType)),
+		Severity:              optional(obj, "severity", integer),
+		Component:             required(obj, "component", readComponentType),
+		Variable:              required(obj, "variable", readVariableType),
+		CustomData:            optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEventDataType)
+}
+
+// writeEventDataType writes value, a EventDataType (Part 2, Datatypes 2.43).
+func writeEventDataType(out *jsonWriter, path string, value types.EventDataType) {
+	obj := out.object(path)
+	writeField(obj, "eventId", value.EventId(), writeInteger)
+	writeField(obj, "timestamp", value.Timestamp(), writeString[types.DateTime])
+	writeField(obj, "trigger", value.Trigger(), writeEnum[types.EventTriggerEnumType])
+	writeOptional(obj, "cause", value.Cause(), writeInteger)
+	writeField(obj, "actualValue", value.ActualValue(), writeString[types.String2500])
+	writeOptional(obj, "techCode", value.TechCode(), writeString[types.String50])
+	writeOptional(obj, "techInfo", value.TechInfo(), writeString[types.String500])
+	writeOptional(obj, "cleared", value.Cleared(), writeBoolean)
+	writeOptional(obj, "transactionId", value.TransactionId(), writeString[types.IdentifierString36])
+	writeOptional(obj, "variableMonitoringId", value.VariableMonitoringId(), writeInteger)
+	writeField(obj, "eventNotificationType", value.EventNotificationType(), writeEnum[types.EventNotificationEnumType])
+	writeOptional(obj, "severity", value.Severity(), writeInteger)
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readGetVariableDataType reads a field of type GetVariableDataType (Part 2, Datatypes 2.55).
+func readGetVariableDataType(parent *object, path string, raw json.RawMessage) (types.GetVariableDataType, bool) {
+	obj, isObject := parent.child(path, raw, "GetVariableDataType", "Datatypes 2.55")
+	if !isObject {
+		return types.GetVariableDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.GetVariableDataTypeFields{
+		AttributeType: optional(obj, "attributeType", fromText("AttributeEnumType", types.ParseAttributeEnumType)),
+		Component:     required(obj, "component", readComponentType),
+		Variable:      required(obj, "variable", readVariableType),
+		CustomData:    optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewGetVariableDataType)
+}
+
+// writeGetVariableDataType writes value, a GetVariableDataType (Part 2, Datatypes 2.55).
+func writeGetVariableDataType(out *jsonWriter, path string, value types.GetVariableDataType) {
+	obj := out.object(path)
+	writeOptional(obj, "attributeType", value.AttributeType(), writeEnum[types.AttributeEnumType])
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readGetVariableResultType reads a field of type GetVariableResultType (Part 2, Datatypes 2.56).
+func readGetVariableResultType(parent *object, path string, raw json.RawMessage) (types.GetVariableResultType, bool) {
+	obj, isObject := parent.child(path, raw, "GetVariableResultType", "Datatypes 2.56")
+	if !isObject {
+		return types.GetVariableResultType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.GetVariableResultTypeFields{
+		AttributeStatus:     required(obj, "attributeStatus", fromText("GetVariableStatusEnumType", types.ParseGetVariableStatusEnumType)),
+		AttributeType:       optional(obj, "attributeType", fromText("AttributeEnumType", types.ParseAttributeEnumType)),
+		AttributeValue:      optional(obj, "attributeValue", fromText("string[0..2500]", types.NewString2500)),
+		Component:           required(obj, "component", readComponentType),
+		Variable:            required(obj, "variable", readVariableType),
+		AttributeStatusInfo: optional(obj, "attributeStatusInfo", readStatusInfoType),
+		CustomData:          optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewGetVariableResultType)
+}
+
+// writeGetVariableResultType writes value, a GetVariableResultType (Part 2, Datatypes 2.56).
+func writeGetVariableResultType(out *jsonWriter, path string, value types.GetVariableResultType) {
+	obj := out.object(path)
+	writeField(obj, "attributeStatus", value.AttributeStatus(), writeEnum[types.GetVariableStatusEnumType])
+	writeOptional(obj, "attributeType", value.AttributeType(), writeEnum[types.AttributeEnumType])
+	writeOptional(obj, "attributeValue", value.AttributeValue(), writeString[types.String2500])
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "attributeStatusInfo", value.AttributeStatusInfo(), writeStatusInfoType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -166,6 +461,35 @@ func writeIdTokenType(out *jsonWriter, path string, value types.IdTokenType) {
 	obj.end()
 }
 
+// readLogParametersType reads a field of type LogParametersType (Part 2, Datatypes 2.65).
+func readLogParametersType(parent *object, path string, raw json.RawMessage) (types.LogParametersType, bool) {
+	obj, isObject := parent.child(path, raw, "LogParametersType", "Datatypes 2.65")
+	if !isObject {
+		return types.LogParametersType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.LogParametersTypeFields{
+		RemoteLocation:  required(obj, "remoteLocation", fromText("string[0..2000]", types.NewString2000)),
+		OldestTimestamp: optional(obj, "oldestTimestamp", dateTime()),
+		LatestTimestamp: optional(obj, "latestTimestamp", dateTime()),
+		CustomData:      optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewLogParametersType))
+}
+
+// writeLogParametersType writes value, a LogParametersType (Part 2, Datatypes 2.65).
+func writeLogParametersType(out *jsonWriter, path string, value types.LogParametersType) {
+	obj := out.object(path)
+	writeField(obj, "remoteLocation", value.RemoteLocation(), writeString[types.String2000])
+	writeOptional(obj, "oldestTimestamp", value.OldestTimestamp(), writeString[types.DateTime])
+	writeOptional(obj, "latestTimestamp", value.LatestTimestamp(), writeString[types.DateTime])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readMessageContentType reads a field of type MessageContentType (Part 2, Datatypes 2.66).
 func readMessageContentType(parent *object, path string, raw json.RawMessage) (types.MessageContentType, bool) {
 	obj, isObject := parent.child(path, raw, "MessageContentType", "Datatypes 2.66")
@@ -222,6 +546,78 @@ func writeModemType(out *jsonWriter, path string, value types.ModemType) {
 	obj.end()
 }
 
+// readMonitoringDataType reads a field of type MonitoringDataType (Part 2, Datatypes 2.70).
+func readMonitoringDataType(parent *object, path string, raw json.RawMessage) (types.MonitoringDataType, bool) {
+	obj, isObject := parent.child(path, raw, "MonitoringDataType", "Datatypes 2.70")
+	if !isObject {
+		return types.MonitoringDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.MonitoringDataTypeFields{
+		Component:          required(obj, "component", readComponentType),
+		Variable:           required(obj, "variable", readVariableType),
+		VariableMonitoring: required(obj, "variableMonitoring", list("VariableMonitoringType", "1..*", 1, 0, readVariableMonitoringType)),
+		CustomData:         optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewMonitoringDataType)
+}
+
+// writeMonitoringDataType writes value, a MonitoringDataType (Part 2, Datatypes 2.70).
+func writeMonitoringDataType(out *jsonWriter, path string, value types.MonitoringDataType) {
+	obj := out.object(path)
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeList(obj, "variableMonitoring", value.VariableMonitoring(), writeVariableMonitoringType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readNetworkConnectionProfileType reads a field of type NetworkConnectionProfileType (Part 2, Datatypes 2.71).
+func readNetworkConnectionProfileType(parent *object, path string, raw json.RawMessage) (types.NetworkConnectionProfileType, bool) {
+	obj, isObject := parent.child(path, raw, "NetworkConnectionProfileType", "Datatypes 2.71")
+	if !isObject {
+		return types.NetworkConnectionProfileType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.NetworkConnectionProfileTypeFields{
+		OcppVersion:       optional(obj, "ocppVersion", fromText("OCPPVersionEnumType", types.ParseOCPPVersionEnumType)),
+		OcppInterface:     required(obj, "ocppInterface", fromText("OCPPInterfaceEnumType", types.ParseOCPPInterfaceEnumType)),
+		OcppTransport:     required(obj, "ocppTransport", fromText("OCPPTransportEnumType", types.ParseOCPPTransportEnumType)),
+		MessageTimeout:    required(obj, "messageTimeout", integer),
+		OcppCsmsUrl:       required(obj, "ocppCsmsUrl", fromText("string[0..2000]", types.NewString2000)),
+		SecurityProfile:   required(obj, "securityProfile", integer),
+		Identity:          optional(obj, "identity", fromText("string[0..48]", types.NewString48)),
+		BasicAuthPassword: optional(obj, "basicAuthPassword", fromText("string[0..64]", types.NewString64)),
+		Vpn:               optional(obj, "vpn", readVPNType),
+		Apn:               optional(obj, "apn", readAPNType),
+		CustomData:        optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewNetworkConnectionProfileType)
+}
+
+// writeNetworkConnectionProfileType writes value, a NetworkConnectionProfileType (Part 2, Datatypes 2.71).
+func writeNetworkConnectionProfileType(out *jsonWriter, path string, value types.NetworkConnectionProfileType) {
+	obj := out.object(path)
+	writeOptional(obj, "ocppVersion", value.OcppVersion(), writeEnum[types.OCPPVersionEnumType])
+	writeField(obj, "ocppInterface", value.OcppInterface(), writeEnum[types.OCPPInterfaceEnumType])
+	writeField(obj, "ocppTransport", value.OcppTransport(), writeEnum[types.OCPPTransportEnumType])
+	writeField(obj, "messageTimeout", value.MessageTimeout(), writeInteger)
+	writeField(obj, "ocppCsmsUrl", value.OcppCsmsUrl(), writeString[types.String2000])
+	writeField(obj, "securityProfile", value.SecurityProfile(), writeInteger)
+	writeOptional(obj, "identity", value.Identity(), writeString[types.String48])
+	writeOptional(obj, "basicAuthPassword", value.BasicAuthPassword(), writeString[types.String64])
+	writeOptional(obj, "vpn", value.Vpn(), writeVPNType)
+	writeOptional(obj, "apn", value.Apn(), writeAPNType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readOCSPRequestDataType reads a field of type OCSPRequestDataType (Part 2, Datatypes 2.72).
 func readOCSPRequestDataType(parent *object, path string, raw json.RawMessage) (types.OCSPRequestDataType, bool) {
 	obj, isObject := parent.child(path, raw, "OCSPRequestDataType", "Datatypes 2.72")
@@ -255,6 +651,33 @@ func writeOCSPRequestDataType(out *jsonWriter, path string, value types.OCSPRequ
 	obj.end()
 }
 
+// readPeriodicEventStreamParamsType reads a field of type PeriodicEventStreamParamsType (Part 2, Datatypes 2.75).
+func readPeriodicEventStreamParamsType(parent *object, path string, raw json.RawMessage) (types.PeriodicEventStreamParamsType, bool) {
+	obj, isObject := parent.child(path, raw, "PeriodicEventStreamParamsType", "Datatypes 2.75")
+	if !isObject {
+		return types.PeriodicEventStreamParamsType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.PeriodicEventStreamParamsTypeFields{
+		Interval:   optional(obj, "interval", integer),
+		Values:     optional(obj, "values", integer),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewPeriodicEventStreamParamsType)
+}
+
+// writePeriodicEventStreamParamsType writes value, a PeriodicEventStreamParamsType (Part 2, Datatypes 2.75).
+func writePeriodicEventStreamParamsType(out *jsonWriter, path string, value types.PeriodicEventStreamParamsType) {
+	obj := out.object(path)
+	writeOptional(obj, "interval", value.Interval(), writeInteger)
+	writeOptional(obj, "values", value.Values(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readPriceType reads a field of type PriceType (Part 2, Datatypes 2.80).
 func readPriceType(parent *object, path string, raw json.RawMessage) (types.PriceType, bool) {
 	obj, isObject := parent.child(path, raw, "PriceType", "Datatypes 2.80")
@@ -280,6 +703,177 @@ func writePriceType(out *jsonWriter, path string, value types.PriceType) {
 	writeOptional(obj, "exclTax", value.ExclTax(), writeDecimal)
 	writeOptional(obj, "inclTax", value.InclTax(), writeDecimal)
 	writeOptionalList(obj, "taxRates", value.TaxRates(), writeTaxRateType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readReportDataType reads a field of type ReportDataType (Part 2, Datatypes 2.84).
+func readReportDataType(parent *object, path string, raw json.RawMessage) (types.ReportDataType, bool) {
+	obj, isObject := parent.child(path, raw, "ReportDataType", "Datatypes 2.84")
+	if !isObject {
+		return types.ReportDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ReportDataTypeFields{
+		Component:               required(obj, "component", readComponentType),
+		Variable:                required(obj, "variable", readVariableType),
+		VariableAttribute:       required(obj, "variableAttribute", list("VariableAttributeType", "1..4", 1, 4, readVariableAttributeType)),
+		VariableCharacteristics: optional(obj, "variableCharacteristics", readVariableCharacteristicsType),
+		CustomData:              optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewReportDataType)
+}
+
+// writeReportDataType writes value, a ReportDataType (Part 2, Datatypes 2.84).
+func writeReportDataType(out *jsonWriter, path string, value types.ReportDataType) {
+	obj := out.object(path)
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeList(obj, "variableAttribute", value.VariableAttribute(), writeVariableAttributeType)
+	writeOptional(obj, "variableCharacteristics", value.VariableCharacteristics(), writeVariableCharacteristicsType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSetMonitoringDataType reads a field of type SetMonitoringDataType (Part 2, Datatypes 2.88).
+func readSetMonitoringDataType(parent *object, path string, raw json.RawMessage) (types.SetMonitoringDataType, bool) {
+	obj, isObject := parent.child(path, raw, "SetMonitoringDataType", "Datatypes 2.88")
+	if !isObject {
+		return types.SetMonitoringDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SetMonitoringDataTypeFields{
+		Id:                  optional(obj, "id", integer),
+		Transaction:         optional(obj, "transaction", boolean),
+		Value:               required(obj, "value", decimal),
+		Type:                required(obj, "type", fromText("MonitorEnumType", types.ParseMonitorEnumType)),
+		Severity:            required(obj, "severity", integer),
+		Component:           required(obj, "component", readComponentType),
+		Variable:            required(obj, "variable", readVariableType),
+		PeriodicEventStream: optional(obj, "periodicEventStream", readPeriodicEventStreamParamsType),
+		CustomData:          optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewSetMonitoringDataType)
+}
+
+// writeSetMonitoringDataType writes value, a SetMonitoringDataType (Part 2, Datatypes 2.88).
+func writeSetMonitoringDataType(out *jsonWriter, path string, value types.SetMonitoringDataType) {
+	obj := out.object(path)
+	writeOptional(obj, "id", value.Id(), writeInteger)
+	writeOptional(obj, "transaction", value.Transaction(), writeBoolean)
+	writeField(obj, "value", value.Value(), writeDecimal)
+	writeField(obj, "type", value.Type(), writeEnum[types.MonitorEnumType])
+	writeField(obj, "severity", value.Severity(), writeInteger)
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "periodicEventStream", value.PeriodicEventStream(), writePeriodicEventStreamParamsType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSetMonitoringResultType reads a field of type SetMonitoringResultType (Part 2, Datatypes 2.89).
+func readSetMonitoringResultType(parent *object, path string, raw json.RawMessage) (types.SetMonitoringResultType, bool) {
+	obj, isObject := parent.child(path, raw, "SetMonitoringResultType", "Datatypes 2.89")
+	if !isObject {
+		return types.SetMonitoringResultType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SetMonitoringResultTypeFields{
+		Id:         optional(obj, "id", integer),
+		Status:     required(obj, "status", fromText("SetMonitoringStatusEnumType", types.ParseSetMonitoringStatusEnumType)),
+		Type:       required(obj, "type", fromText("MonitorEnumType", types.ParseMonitorEnumType)),
+		Severity:   required(obj, "severity", integer),
+		Component:  required(obj, "component", readComponentType),
+		Variable:   required(obj, "variable", readVariableType),
+		StatusInfo: optional(obj, "statusInfo", readStatusInfoType),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewSetMonitoringResultType)
+}
+
+// writeSetMonitoringResultType writes value, a SetMonitoringResultType (Part 2, Datatypes 2.89).
+func writeSetMonitoringResultType(out *jsonWriter, path string, value types.SetMonitoringResultType) {
+	obj := out.object(path)
+	writeOptional(obj, "id", value.Id(), writeInteger)
+	writeField(obj, "status", value.Status(), writeEnum[types.SetMonitoringStatusEnumType])
+	writeField(obj, "type", value.Type(), writeEnum[types.MonitorEnumType])
+	writeField(obj, "severity", value.Severity(), writeInteger)
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "statusInfo", value.StatusInfo(), writeStatusInfoType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSetVariableDataType reads a field of type SetVariableDataType (Part 2, Datatypes 2.90).
+func readSetVariableDataType(parent *object, path string, raw json.RawMessage) (types.SetVariableDataType, bool) {
+	obj, isObject := parent.child(path, raw, "SetVariableDataType", "Datatypes 2.90")
+	if !isObject {
+		return types.SetVariableDataType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SetVariableDataTypeFields{
+		AttributeType:  optional(obj, "attributeType", fromText("AttributeEnumType", types.ParseAttributeEnumType)),
+		AttributeValue: required(obj, "attributeValue", fromText("string[0..2500]", types.NewString2500)),
+		Component:      required(obj, "component", readComponentType),
+		Variable:       required(obj, "variable", readVariableType),
+		CustomData:     optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewSetVariableDataType)
+}
+
+// writeSetVariableDataType writes value, a SetVariableDataType (Part 2, Datatypes 2.90).
+func writeSetVariableDataType(out *jsonWriter, path string, value types.SetVariableDataType) {
+	obj := out.object(path)
+	writeOptional(obj, "attributeType", value.AttributeType(), writeEnum[types.AttributeEnumType])
+	writeField(obj, "attributeValue", value.AttributeValue(), writeString[types.String2500])
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readSetVariableResultType reads a field of type SetVariableResultType (Part 2, Datatypes 2.91).
+func readSetVariableResultType(parent *object, path string, raw json.RawMessage) (types.SetVariableResultType, bool) {
+	obj, isObject := parent.child(path, raw, "SetVariableResultType", "Datatypes 2.91")
+	if !isObject {
+		return types.SetVariableResultType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.SetVariableResultTypeFields{
+		AttributeType:       optional(obj, "attributeType", fromText("AttributeEnumType", types.ParseAttributeEnumType)),
+		AttributeStatus:     required(obj, "attributeStatus", fromText("SetVariableStatusEnumType", types.ParseSetVariableStatusEnumType)),
+		Component:           required(obj, "component", readComponentType),
+		Variable:            required(obj, "variable", readVariableType),
+		AttributeStatusInfo: optional(obj, "attributeStatusInfo", readStatusInfoType),
+		CustomData:          optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewSetVariableResultType)
+}
+
+// writeSetVariableResultType writes value, a SetVariableResultType (Part 2, Datatypes 2.91).
+func writeSetVariableResultType(out *jsonWriter, path string, value types.SetVariableResultType) {
+	obj := out.object(path)
+	writeOptional(obj, "attributeType", value.AttributeType(), writeEnum[types.AttributeEnumType])
+	writeField(obj, "attributeStatus", value.AttributeStatus(), writeEnum[types.SetVariableStatusEnumType])
+	writeField(obj, "component", value.Component(), writeComponentType)
+	writeField(obj, "variable", value.Variable(), writeVariableType)
+	writeOptional(obj, "attributeStatusInfo", value.AttributeStatusInfo(), writeStatusInfoType)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -643,6 +1237,173 @@ func writeTaxRateType(out *jsonWriter, path string, value types.TaxRateType) {
 	writeField(obj, "type", value.Type(), writeString[types.String20])
 	writeField(obj, "tax", value.Tax(), writeDecimal)
 	writeOptional(obj, "stack", value.Stack(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readVPNType reads a field of type VPNType (Part 2, Datatypes 2.121).
+func readVPNType(parent *object, path string, raw json.RawMessage) (types.VPNType, bool) {
+	obj, isObject := parent.child(path, raw, "VPNType", "Datatypes 2.121")
+	if !isObject {
+		return types.VPNType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.VPNTypeFields{
+		Server:     required(obj, "server", fromText("string[0..2000]", types.NewString2000)),
+		User:       required(obj, "user", fromText("string[0..50]", types.NewString50)),
+		Group:      optional(obj, "group", fromText("string[0..50]", types.NewString50)),
+		Password:   required(obj, "password", fromText("string[0..64]", types.NewString64)),
+		Key:        required(obj, "key", fromText("string[0..255]", types.NewString255)),
+		Type:       required(obj, "type", fromText("VPNEnumType", types.ParseVPNEnumType)),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewVPNType)
+}
+
+// writeVPNType writes value, a VPNType (Part 2, Datatypes 2.121).
+func writeVPNType(out *jsonWriter, path string, value types.VPNType) {
+	obj := out.object(path)
+	writeField(obj, "server", value.Server(), writeString[types.String2000])
+	writeField(obj, "user", value.User(), writeString[types.String50])
+	writeOptional(obj, "group", value.Group(), writeString[types.String50])
+	writeField(obj, "password", value.Password(), writeString[types.String64])
+	writeField(obj, "key", value.Key(), writeString[types.String255])
+	writeField(obj, "type", value.Type(), writeEnum[types.VPNEnumType])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readVariableAttributeType reads a field of type VariableAttributeType (Part 2, Datatypes 2.116).
+func readVariableAttributeType(parent *object, path string, raw json.RawMessage) (types.VariableAttributeType, bool) {
+	obj, isObject := parent.child(path, raw, "VariableAttributeType", "Datatypes 2.116")
+	if !isObject {
+		return types.VariableAttributeType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.VariableAttributeTypeFields{
+		Type:       optional(obj, "type", fromText("AttributeEnumType", types.ParseAttributeEnumType)),
+		Value:      optional(obj, "value", fromText("string[0..2500]", types.NewString2500)),
+		Mutability: optional(obj, "mutability", fromText("MutabilityEnumType", types.ParseMutabilityEnumType)),
+		Persistent: optional(obj, "persistent", boolean),
+		Constant:   optional(obj, "constant", boolean),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewVariableAttributeType)
+}
+
+// writeVariableAttributeType writes value, a VariableAttributeType (Part 2, Datatypes 2.116).
+func writeVariableAttributeType(out *jsonWriter, path string, value types.VariableAttributeType) {
+	obj := out.object(path)
+	writeOptional(obj, "type", value.Type(), writeEnum[types.AttributeEnumType])
+	writeOptional(obj, "value", value.Value(), writeString[types.String2500])
+	writeOptional(obj, "mutability", value.Mutability(), writeEnum[types.MutabilityEnumType])
+	writeOptional(obj, "persistent", value.Persistent(), writeBoolean)
+	writeOptional(obj, "constant", value.Constant(), writeBoolean)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readVariableCharacteristicsType reads a field of type VariableCharacteristicsType (Part 2, Datatypes 2.117).
+func readVariableCharacteristicsType(parent *object, path string, raw json.RawMessage) (types.VariableCharacteristicsType, bool) {
+	obj, isObject := parent.child(path, raw, "VariableCharacteristicsType", "Datatypes 2.117")
+	if !isObject {
+		return types.VariableCharacteristicsType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.VariableCharacteristicsTypeFields{
+		Unit:               optional(obj, "unit", fromText("string[0..16]", types.NewString16)),
+		DataType:           required(obj, "dataType", fromText("DataEnumType", types.ParseDataEnumType)),
+		MinLimit:           optional(obj, "minLimit", decimal),
+		MaxLimit:           optional(obj, "maxLimit", decimal),
+		MaxElements:        optional(obj, "maxElements", integer),
+		ValuesList:         optional(obj, "valuesList", fromText("string[0..1000]", types.NewString1000)),
+		SupportsMonitoring: required(obj, "supportsMonitoring", boolean),
+		CustomData:         optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewVariableCharacteristicsType)
+}
+
+// writeVariableCharacteristicsType writes value, a VariableCharacteristicsType (Part 2, Datatypes 2.117).
+func writeVariableCharacteristicsType(out *jsonWriter, path string, value types.VariableCharacteristicsType) {
+	obj := out.object(path)
+	writeOptional(obj, "unit", value.Unit(), writeString[types.String16])
+	writeField(obj, "dataType", value.DataType(), writeEnum[types.DataEnumType])
+	writeOptional(obj, "minLimit", value.MinLimit(), writeDecimal)
+	writeOptional(obj, "maxLimit", value.MaxLimit(), writeDecimal)
+	writeOptional(obj, "maxElements", value.MaxElements(), writeInteger)
+	writeOptional(obj, "valuesList", value.ValuesList(), writeString[types.String1000])
+	writeField(obj, "supportsMonitoring", value.SupportsMonitoring(), writeBoolean)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readVariableMonitoringType reads a field of type VariableMonitoringType (Part 2, Datatypes 2.118).
+func readVariableMonitoringType(parent *object, path string, raw json.RawMessage) (types.VariableMonitoringType, bool) {
+	obj, isObject := parent.child(path, raw, "VariableMonitoringType", "Datatypes 2.118")
+	if !isObject {
+		return types.VariableMonitoringType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.VariableMonitoringTypeFields{
+		Id:                    required(obj, "id", integer),
+		Transaction:           required(obj, "transaction", boolean),
+		Value:                 required(obj, "value", decimal),
+		Type:                  required(obj, "type", fromText("MonitorEnumType", types.ParseMonitorEnumType)),
+		Severity:              required(obj, "severity", integer),
+		EventNotificationType: required(obj, "eventNotificationType", fromText("EventNotificationEnumType", types.ParseEventNotificationEnumType)),
+		CustomData:            optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewVariableMonitoringType)
+}
+
+// writeVariableMonitoringType writes value, a VariableMonitoringType (Part 2, Datatypes 2.118).
+func writeVariableMonitoringType(out *jsonWriter, path string, value types.VariableMonitoringType) {
+	obj := out.object(path)
+	writeField(obj, "id", value.Id(), writeInteger)
+	writeField(obj, "transaction", value.Transaction(), writeBoolean)
+	writeField(obj, "value", value.Value(), writeDecimal)
+	writeField(obj, "type", value.Type(), writeEnum[types.MonitorEnumType])
+	writeField(obj, "severity", value.Severity(), writeInteger)
+	writeField(obj, "eventNotificationType", value.EventNotificationType(), writeEnum[types.EventNotificationEnumType])
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readVariableType reads a field of type VariableType (Part 2, Datatypes 2.119).
+func readVariableType(parent *object, path string, raw json.RawMessage) (types.VariableType, bool) {
+	obj, isObject := parent.child(path, raw, "VariableType", "Datatypes 2.119")
+	if !isObject {
+		return types.VariableType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.VariableTypeFields{
+		Name:       required(obj, "name", fromText("identifierString[0..50]", types.NewIdentifierString50)),
+		Instance:   optional(obj, "instance", fromText("identifierString[0..50]", types.NewIdentifierString50)),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewVariableType))
+}
+
+// writeVariableType writes value, a VariableType (Part 2, Datatypes 2.119).
+func writeVariableType(out *jsonWriter, path string, value types.VariableType) {
+	obj := out.object(path)
+	writeField(obj, "name", value.Name(), writeString[types.IdentifierString50])
+	writeOptional(obj, "instance", value.Instance(), writeString[types.IdentifierString50])
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }

@@ -33,6 +33,10 @@ const (
 // not known by receiver"). The application decides whether to send it. Use
 // IsValid to find out.
 //
+// A signed message of section 7 has the Action with "-Signed" appended,
+// such as "BootNotification-Signed". IsValid reports false for it, and
+// IsSigned reports true: pass the message to [ExtractSigned].
+//
 // Spec: OCPP-J 2.1, sections 4.1.6 and 4.2, Tables 5 and 8.
 type Action string
 

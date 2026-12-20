@@ -16,6 +16,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/changetransactiontariff"
 	"github.com/aasanchez/ocpp21messages/clearcache"
 	"github.com/aasanchez/ocpp21messages/clearchargingprofile"
+	"github.com/aasanchez/ocpp21messages/cleardisplaymessage"
 	"github.com/aasanchez/ocpp21messages/clearedcharginglimit"
 	"github.com/aasanchez/ocpp21messages/cleartariffs"
 	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
@@ -23,12 +24,14 @@ import (
 	"github.com/aasanchez/ocpp21messages/customerinformation"
 	"github.com/aasanchez/ocpp21messages/datatransfer"
 	"github.com/aasanchez/ocpp21messages/deletecertificate"
+	"github.com/aasanchez/ocpp21messages/firmwarestatusnotification"
 	"github.com/aasanchez/ocpp21messages/get15118evcertificate"
 	"github.com/aasanchez/ocpp21messages/getbasereport"
 	"github.com/aasanchez/ocpp21messages/getcertificatechainstatus"
 	"github.com/aasanchez/ocpp21messages/getcertificatestatus"
 	"github.com/aasanchez/ocpp21messages/getchargingprofiles"
 	"github.com/aasanchez/ocpp21messages/getcompositeschedule"
+	"github.com/aasanchez/ocpp21messages/getdisplaymessages"
 	"github.com/aasanchez/ocpp21messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp21messages/getlocallistversion"
 	"github.com/aasanchez/ocpp21messages/getlog"
@@ -44,6 +47,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/notifyallowedenergytransfer"
 	"github.com/aasanchez/ocpp21messages/notifycharginglimit"
 	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp21messages/notifydisplaymessages"
 	"github.com/aasanchez/ocpp21messages/notifyevchargingneeds"
 	"github.com/aasanchez/ocpp21messages/notifyevchargingschedule"
 	"github.com/aasanchez/ocpp21messages/notifyevent"
@@ -52,6 +56,8 @@ import (
 	"github.com/aasanchez/ocpp21messages/notifyreport"
 	"github.com/aasanchez/ocpp21messages/notifysettlement"
 	"github.com/aasanchez/ocpp21messages/notifywebpaymentstarted"
+	"github.com/aasanchez/ocpp21messages/publishfirmware"
+	"github.com/aasanchez/ocpp21messages/publishfirmwarestatusnotification"
 	"github.com/aasanchez/ocpp21messages/pulldynamicscheduleupdate"
 	"github.com/aasanchez/ocpp21messages/reportchargingprofiles"
 	"github.com/aasanchez/ocpp21messages/requeststarttransaction"
@@ -63,6 +69,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/sendlocallist"
 	"github.com/aasanchez/ocpp21messages/setchargingprofile"
 	"github.com/aasanchez/ocpp21messages/setdefaulttariff"
+	"github.com/aasanchez/ocpp21messages/setdisplaymessage"
 	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
@@ -73,7 +80,9 @@ import (
 	"github.com/aasanchez/ocpp21messages/transactionevent"
 	"github.com/aasanchez/ocpp21messages/triggermessage"
 	"github.com/aasanchez/ocpp21messages/unlockconnector"
+	"github.com/aasanchez/ocpp21messages/unpublishfirmware"
 	"github.com/aasanchez/ocpp21messages/updatedynamicschedule"
+	"github.com/aasanchez/ocpp21messages/updatefirmware"
 	"github.com/aasanchez/ocpp21messages/useprioritycharging"
 	"github.com/aasanchez/ocpp21messages/vatnumbervalidation"
 )
@@ -90,6 +99,7 @@ type RequestPayload interface {
 		changetransactiontariff.Request |
 		clearcache.Request |
 		clearchargingprofile.Request |
+		cleardisplaymessage.Request |
 		clearedcharginglimit.Request |
 		cleartariffs.Request |
 		clearvariablemonitoring.Request |
@@ -97,12 +107,14 @@ type RequestPayload interface {
 		customerinformation.Request |
 		datatransfer.Request |
 		deletecertificate.Request |
+		firmwarestatusnotification.Request |
 		get15118evcertificate.Request |
 		getbasereport.Request |
 		getcertificatechainstatus.Request |
 		getcertificatestatus.Request |
 		getchargingprofiles.Request |
 		getcompositeschedule.Request |
+		getdisplaymessages.Request |
 		getinstalledcertificateids.Request |
 		getlocallistversion.Request |
 		getlog.Request |
@@ -118,6 +130,7 @@ type RequestPayload interface {
 		notifyallowedenergytransfer.Request |
 		notifycharginglimit.Request |
 		notifycustomerinformation.Request |
+		notifydisplaymessages.Request |
 		notifyevchargingneeds.Request |
 		notifyevchargingschedule.Request |
 		notifyevent.Request |
@@ -126,6 +139,8 @@ type RequestPayload interface {
 		notifyreport.Request |
 		notifysettlement.Request |
 		notifywebpaymentstarted.Request |
+		publishfirmware.Request |
+		publishfirmwarestatusnotification.Request |
 		pulldynamicscheduleupdate.Request |
 		reportchargingprofiles.Request |
 		requeststarttransaction.Request |
@@ -137,6 +152,7 @@ type RequestPayload interface {
 		sendlocallist.Request |
 		setchargingprofile.Request |
 		setdefaulttariff.Request |
+		setdisplaymessage.Request |
 		setmonitoringbase.Request |
 		setmonitoringlevel.Request |
 		setnetworkprofile.Request |
@@ -147,7 +163,9 @@ type RequestPayload interface {
 		transactionevent.Request |
 		triggermessage.Request |
 		unlockconnector.Request |
+		unpublishfirmware.Request |
 		updatedynamicschedule.Request |
+		updatefirmware.Request |
 		useprioritycharging.Request |
 		vatnumbervalidation.Request
 }
@@ -164,6 +182,7 @@ type ResponsePayload interface {
 		changetransactiontariff.Response |
 		clearcache.Response |
 		clearchargingprofile.Response |
+		cleardisplaymessage.Response |
 		clearedcharginglimit.Response |
 		cleartariffs.Response |
 		clearvariablemonitoring.Response |
@@ -171,12 +190,14 @@ type ResponsePayload interface {
 		customerinformation.Response |
 		datatransfer.Response |
 		deletecertificate.Response |
+		firmwarestatusnotification.Response |
 		get15118evcertificate.Response |
 		getbasereport.Response |
 		getcertificatechainstatus.Response |
 		getcertificatestatus.Response |
 		getchargingprofiles.Response |
 		getcompositeschedule.Response |
+		getdisplaymessages.Response |
 		getinstalledcertificateids.Response |
 		getlocallistversion.Response |
 		getlog.Response |
@@ -192,6 +213,7 @@ type ResponsePayload interface {
 		notifyallowedenergytransfer.Response |
 		notifycharginglimit.Response |
 		notifycustomerinformation.Response |
+		notifydisplaymessages.Response |
 		notifyevchargingneeds.Response |
 		notifyevchargingschedule.Response |
 		notifyevent.Response |
@@ -200,6 +222,8 @@ type ResponsePayload interface {
 		notifyreport.Response |
 		notifysettlement.Response |
 		notifywebpaymentstarted.Response |
+		publishfirmware.Response |
+		publishfirmwarestatusnotification.Response |
 		pulldynamicscheduleupdate.Response |
 		reportchargingprofiles.Response |
 		requeststarttransaction.Response |
@@ -211,6 +235,7 @@ type ResponsePayload interface {
 		sendlocallist.Response |
 		setchargingprofile.Response |
 		setdefaulttariff.Response |
+		setdisplaymessage.Response |
 		setmonitoringbase.Response |
 		setmonitoringlevel.Response |
 		setnetworkprofile.Response |
@@ -221,7 +246,9 @@ type ResponsePayload interface {
 		transactionevent.Response |
 		triggermessage.Response |
 		unlockconnector.Response |
+		unpublishfirmware.Response |
 		updatedynamicschedule.Response |
+		updatefirmware.Response |
 		useprioritycharging.Response |
 		vatnumbervalidation.Response
 }
@@ -246,6 +273,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.10.1", readClearCacheRequest, alwaysValid(clearcache.NewRequest))
 	case *clearchargingprofile.Request:
 		return decodeInto(target, payload, "Messages 1.11.1", readClearChargingProfileRequest, alwaysValid(clearchargingprofile.NewRequest))
+	case *cleardisplaymessage.Request:
+		return decodeInto(target, payload, "Messages 1.13.1", readClearDisplayMessageRequest, cleardisplaymessage.NewRequest)
 	case *clearedcharginglimit.Request:
 		return decodeInto(target, payload, "Messages 1.14.1", readClearedChargingLimitRequest, clearedcharginglimit.NewRequest)
 	case *cleartariffs.Request:
@@ -260,6 +289,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.20.1", readDataTransferRequest, alwaysValid(datatransfer.NewRequest))
 	case *deletecertificate.Request:
 		return decodeInto(target, payload, "Messages 1.21.1", readDeleteCertificateRequest, deletecertificate.NewRequest)
+	case *firmwarestatusnotification.Request:
+		return decodeInto(target, payload, "Messages 1.22.1", readFirmwareStatusNotificationRequest, firmwarestatusnotification.NewRequest)
 	case *get15118evcertificate.Request:
 		return decodeInto(target, payload, "Messages 1.23.1", readGet15118EVCertificateRequest, get15118evcertificate.NewRequest)
 	case *getbasereport.Request:
@@ -272,6 +303,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.27.1", readGetChargingProfilesRequest, getchargingprofiles.NewRequest)
 	case *getcompositeschedule.Request:
 		return decodeInto(target, payload, "Messages 1.28.1", readGetCompositeScheduleRequest, getcompositeschedule.NewRequest)
+	case *getdisplaymessages.Request:
+		return decodeInto(target, payload, "Messages 1.30.1", readGetDisplayMessagesRequest, getdisplaymessages.NewRequest)
 	case *getinstalledcertificateids.Request:
 		return decodeInto(target, payload, "Messages 1.31.1", readGetInstalledCertificateIdsRequest, getinstalledcertificateids.NewRequest)
 	case *getlocallistversion.Request:
@@ -302,6 +335,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.45.1", readNotifyChargingLimitRequest, notifycharginglimit.NewRequest)
 	case *notifycustomerinformation.Request:
 		return decodeInto(target, payload, "Messages 1.46.1", readNotifyCustomerInformationRequest, notifycustomerinformation.NewRequest)
+	case *notifydisplaymessages.Request:
+		return decodeInto(target, payload, "Messages 1.49.1", readNotifyDisplayMessagesRequest, notifydisplaymessages.NewRequest)
 	case *notifyevchargingneeds.Request:
 		return decodeInto(target, payload, "Messages 1.50.1", readNotifyEVChargingNeedsRequest, notifyevchargingneeds.NewRequest)
 	case *notifyevchargingschedule.Request:
@@ -318,6 +353,10 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.57.1", readNotifySettlementRequest, notifysettlement.NewRequest)
 	case *notifywebpaymentstarted.Request:
 		return decodeInto(target, payload, "Messages 1.58.1", readNotifyWebPaymentStartedRequest, notifywebpaymentstarted.NewRequest)
+	case *publishfirmware.Request:
+		return decodeInto(target, payload, "Messages 1.60.1", readPublishFirmwareRequest, publishfirmware.NewRequest)
+	case *publishfirmwarestatusnotification.Request:
+		return decodeInto(target, payload, "Messages 1.61.1", readPublishFirmwareStatusNotificationRequest, publishfirmwarestatusnotification.NewRequest)
 	case *pulldynamicscheduleupdate.Request:
 		return decodeInto(target, payload, "Messages 1.62.1", readPullDynamicScheduleUpdateRequest, alwaysValid(pulldynamicscheduleupdate.NewRequest))
 	case *reportchargingprofiles.Request:
@@ -340,6 +379,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.73.1", readSetChargingProfileRequest, setchargingprofile.NewRequest)
 	case *setdefaulttariff.Request:
 		return decodeInto(target, payload, "Messages 1.74.1", readSetDefaultTariffRequest, setdefaulttariff.NewRequest)
+	case *setdisplaymessage.Request:
+		return decodeInto(target, payload, "Messages 1.76.1", readSetDisplayMessageRequest, setdisplaymessage.NewRequest)
 	case *setmonitoringbase.Request:
 		return decodeInto(target, payload, "Messages 1.77.1", readSetMonitoringBaseRequest, setmonitoringbase.NewRequest)
 	case *setmonitoringlevel.Request:
@@ -360,8 +401,12 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.85.1", readTriggerMessageRequest, triggermessage.NewRequest)
 	case *unlockconnector.Request:
 		return decodeInto(target, payload, "Messages 1.86.1", readUnlockConnectorRequest, unlockconnector.NewRequest)
+	case *unpublishfirmware.Request:
+		return decodeInto(target, payload, "Messages 1.87.1", readUnpublishFirmwareRequest, alwaysValid(unpublishfirmware.NewRequest))
 	case *updatedynamicschedule.Request:
 		return decodeInto(target, payload, "Messages 1.88.1", readUpdateDynamicScheduleRequest, alwaysValid(updatedynamicschedule.NewRequest))
+	case *updatefirmware.Request:
+		return decodeInto(target, payload, "Messages 1.89.1", readUpdateFirmwareRequest, updatefirmware.NewRequest)
 	case *useprioritycharging.Request:
 		return decodeInto(target, payload, "Messages 1.90.1", readUsePriorityChargingRequest, alwaysValid(useprioritycharging.NewRequest))
 	default:
@@ -391,6 +436,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.10.1", fieldsClearCacheRequest, alwaysValid(clearcache.NewRequest), writeClearCacheRequest)
 	case clearchargingprofile.Request:
 		return encodeMessage(value, "Messages 1.11.1", fieldsClearChargingProfileRequest, alwaysValid(clearchargingprofile.NewRequest), writeClearChargingProfileRequest)
+	case cleardisplaymessage.Request:
+		return encodeMessage(value, "Messages 1.13.1", fieldsClearDisplayMessageRequest, cleardisplaymessage.NewRequest, writeClearDisplayMessageRequest)
 	case clearedcharginglimit.Request:
 		return encodeMessage(value, "Messages 1.14.1", fieldsClearedChargingLimitRequest, clearedcharginglimit.NewRequest, writeClearedChargingLimitRequest)
 	case cleartariffs.Request:
@@ -405,6 +452,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.20.1", fieldsDataTransferRequest, alwaysValid(datatransfer.NewRequest), writeDataTransferRequest)
 	case deletecertificate.Request:
 		return encodeMessage(value, "Messages 1.21.1", fieldsDeleteCertificateRequest, deletecertificate.NewRequest, writeDeleteCertificateRequest)
+	case firmwarestatusnotification.Request:
+		return encodeMessage(value, "Messages 1.22.1", fieldsFirmwareStatusNotificationRequest, firmwarestatusnotification.NewRequest, writeFirmwareStatusNotificationRequest)
 	case get15118evcertificate.Request:
 		return encodeMessage(value, "Messages 1.23.1", fieldsGet15118EVCertificateRequest, get15118evcertificate.NewRequest, writeGet15118EVCertificateRequest)
 	case getbasereport.Request:
@@ -417,6 +466,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.27.1", fieldsGetChargingProfilesRequest, getchargingprofiles.NewRequest, writeGetChargingProfilesRequest)
 	case getcompositeschedule.Request:
 		return encodeMessage(value, "Messages 1.28.1", fieldsGetCompositeScheduleRequest, getcompositeschedule.NewRequest, writeGetCompositeScheduleRequest)
+	case getdisplaymessages.Request:
+		return encodeMessage(value, "Messages 1.30.1", fieldsGetDisplayMessagesRequest, getdisplaymessages.NewRequest, writeGetDisplayMessagesRequest)
 	case getinstalledcertificateids.Request:
 		return encodeMessage(value, "Messages 1.31.1", fieldsGetInstalledCertificateIdsRequest, getinstalledcertificateids.NewRequest, writeGetInstalledCertificateIdsRequest)
 	case getlocallistversion.Request:
@@ -447,6 +498,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.45.1", fieldsNotifyChargingLimitRequest, notifycharginglimit.NewRequest, writeNotifyChargingLimitRequest)
 	case notifycustomerinformation.Request:
 		return encodeMessage(value, "Messages 1.46.1", fieldsNotifyCustomerInformationRequest, notifycustomerinformation.NewRequest, writeNotifyCustomerInformationRequest)
+	case notifydisplaymessages.Request:
+		return encodeMessage(value, "Messages 1.49.1", fieldsNotifyDisplayMessagesRequest, notifydisplaymessages.NewRequest, writeNotifyDisplayMessagesRequest)
 	case notifyevchargingneeds.Request:
 		return encodeMessage(value, "Messages 1.50.1", fieldsNotifyEVChargingNeedsRequest, notifyevchargingneeds.NewRequest, writeNotifyEVChargingNeedsRequest)
 	case notifyevchargingschedule.Request:
@@ -463,6 +516,10 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.57.1", fieldsNotifySettlementRequest, notifysettlement.NewRequest, writeNotifySettlementRequest)
 	case notifywebpaymentstarted.Request:
 		return encodeMessage(value, "Messages 1.58.1", fieldsNotifyWebPaymentStartedRequest, notifywebpaymentstarted.NewRequest, writeNotifyWebPaymentStartedRequest)
+	case publishfirmware.Request:
+		return encodeMessage(value, "Messages 1.60.1", fieldsPublishFirmwareRequest, publishfirmware.NewRequest, writePublishFirmwareRequest)
+	case publishfirmwarestatusnotification.Request:
+		return encodeMessage(value, "Messages 1.61.1", fieldsPublishFirmwareStatusNotificationRequest, publishfirmwarestatusnotification.NewRequest, writePublishFirmwareStatusNotificationRequest)
 	case pulldynamicscheduleupdate.Request:
 		return encodeMessage(value, "Messages 1.62.1", fieldsPullDynamicScheduleUpdateRequest, alwaysValid(pulldynamicscheduleupdate.NewRequest), writePullDynamicScheduleUpdateRequest)
 	case reportchargingprofiles.Request:
@@ -485,6 +542,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.73.1", fieldsSetChargingProfileRequest, setchargingprofile.NewRequest, writeSetChargingProfileRequest)
 	case setdefaulttariff.Request:
 		return encodeMessage(value, "Messages 1.74.1", fieldsSetDefaultTariffRequest, setdefaulttariff.NewRequest, writeSetDefaultTariffRequest)
+	case setdisplaymessage.Request:
+		return encodeMessage(value, "Messages 1.76.1", fieldsSetDisplayMessageRequest, setdisplaymessage.NewRequest, writeSetDisplayMessageRequest)
 	case setmonitoringbase.Request:
 		return encodeMessage(value, "Messages 1.77.1", fieldsSetMonitoringBaseRequest, setmonitoringbase.NewRequest, writeSetMonitoringBaseRequest)
 	case setmonitoringlevel.Request:
@@ -505,8 +564,12 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.85.1", fieldsTriggerMessageRequest, triggermessage.NewRequest, writeTriggerMessageRequest)
 	case unlockconnector.Request:
 		return encodeMessage(value, "Messages 1.86.1", fieldsUnlockConnectorRequest, unlockconnector.NewRequest, writeUnlockConnectorRequest)
+	case unpublishfirmware.Request:
+		return encodeMessage(value, "Messages 1.87.1", fieldsUnpublishFirmwareRequest, alwaysValid(unpublishfirmware.NewRequest), writeUnpublishFirmwareRequest)
 	case updatedynamicschedule.Request:
 		return encodeMessage(value, "Messages 1.88.1", fieldsUpdateDynamicScheduleRequest, alwaysValid(updatedynamicschedule.NewRequest), writeUpdateDynamicScheduleRequest)
+	case updatefirmware.Request:
+		return encodeMessage(value, "Messages 1.89.1", fieldsUpdateFirmwareRequest, updatefirmware.NewRequest, writeUpdateFirmwareRequest)
 	case useprioritycharging.Request:
 		return encodeMessage(value, "Messages 1.90.1", fieldsUsePriorityChargingRequest, alwaysValid(useprioritycharging.NewRequest), writeUsePriorityChargingRequest)
 	default:
@@ -537,6 +600,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.10.2", readClearCacheResponse, clearcache.NewResponse)
 	case *clearchargingprofile.Response:
 		return decodeInto(target, payload, "Messages 1.11.2", readClearChargingProfileResponse, clearchargingprofile.NewResponse)
+	case *cleardisplaymessage.Response:
+		return decodeInto(target, payload, "Messages 1.13.2", readClearDisplayMessageResponse, cleardisplaymessage.NewResponse)
 	case *clearedcharginglimit.Response:
 		return decodeInto(target, payload, "Messages 1.14.2", readClearedChargingLimitResponse, alwaysValid(clearedcharginglimit.NewResponse))
 	case *cleartariffs.Response:
@@ -551,6 +616,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.20.2", readDataTransferResponse, datatransfer.NewResponse)
 	case *deletecertificate.Response:
 		return decodeInto(target, payload, "Messages 1.21.2", readDeleteCertificateResponse, deletecertificate.NewResponse)
+	case *firmwarestatusnotification.Response:
+		return decodeInto(target, payload, "Messages 1.22.2", readFirmwareStatusNotificationResponse, alwaysValid(firmwarestatusnotification.NewResponse))
 	case *get15118evcertificate.Response:
 		return decodeInto(target, payload, "Messages 1.23.2", readGet15118EVCertificateResponse, get15118evcertificate.NewResponse)
 	case *getbasereport.Response:
@@ -563,6 +630,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.27.2", readGetChargingProfilesResponse, getchargingprofiles.NewResponse)
 	case *getcompositeschedule.Response:
 		return decodeInto(target, payload, "Messages 1.28.2", readGetCompositeScheduleResponse, getcompositeschedule.NewResponse)
+	case *getdisplaymessages.Response:
+		return decodeInto(target, payload, "Messages 1.30.2", readGetDisplayMessagesResponse, getdisplaymessages.NewResponse)
 	case *getinstalledcertificateids.Response:
 		return decodeInto(target, payload, "Messages 1.31.2", readGetInstalledCertificateIdsResponse, getinstalledcertificateids.NewResponse)
 	case *getlocallistversion.Response:
@@ -593,6 +662,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.45.2", readNotifyChargingLimitResponse, alwaysValid(notifycharginglimit.NewResponse))
 	case *notifycustomerinformation.Response:
 		return decodeInto(target, payload, "Messages 1.46.2", readNotifyCustomerInformationResponse, alwaysValid(notifycustomerinformation.NewResponse))
+	case *notifydisplaymessages.Response:
+		return decodeInto(target, payload, "Messages 1.49.2", readNotifyDisplayMessagesResponse, alwaysValid(notifydisplaymessages.NewResponse))
 	case *notifyevchargingneeds.Response:
 		return decodeInto(target, payload, "Messages 1.50.2", readNotifyEVChargingNeedsResponse, notifyevchargingneeds.NewResponse)
 	case *notifyevchargingschedule.Response:
@@ -609,6 +680,10 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.57.2", readNotifySettlementResponse, alwaysValid(notifysettlement.NewResponse))
 	case *notifywebpaymentstarted.Response:
 		return decodeInto(target, payload, "Messages 1.58.2", readNotifyWebPaymentStartedResponse, alwaysValid(notifywebpaymentstarted.NewResponse))
+	case *publishfirmware.Response:
+		return decodeInto(target, payload, "Messages 1.60.2", readPublishFirmwareResponse, publishfirmware.NewResponse)
+	case *publishfirmwarestatusnotification.Response:
+		return decodeInto(target, payload, "Messages 1.61.2", readPublishFirmwareStatusNotificationResponse, alwaysValid(publishfirmwarestatusnotification.NewResponse))
 	case *pulldynamicscheduleupdate.Response:
 		return decodeInto(target, payload, "Messages 1.62.2", readPullDynamicScheduleUpdateResponse, pulldynamicscheduleupdate.NewResponse)
 	case *reportchargingprofiles.Response:
@@ -631,6 +706,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.73.2", readSetChargingProfileResponse, setchargingprofile.NewResponse)
 	case *setdefaulttariff.Response:
 		return decodeInto(target, payload, "Messages 1.74.2", readSetDefaultTariffResponse, setdefaulttariff.NewResponse)
+	case *setdisplaymessage.Response:
+		return decodeInto(target, payload, "Messages 1.76.2", readSetDisplayMessageResponse, setdisplaymessage.NewResponse)
 	case *setmonitoringbase.Response:
 		return decodeInto(target, payload, "Messages 1.77.2", readSetMonitoringBaseResponse, setmonitoringbase.NewResponse)
 	case *setmonitoringlevel.Response:
@@ -651,8 +728,12 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.85.2", readTriggerMessageResponse, triggermessage.NewResponse)
 	case *unlockconnector.Response:
 		return decodeInto(target, payload, "Messages 1.86.2", readUnlockConnectorResponse, unlockconnector.NewResponse)
+	case *unpublishfirmware.Response:
+		return decodeInto(target, payload, "Messages 1.87.2", readUnpublishFirmwareResponse, unpublishfirmware.NewResponse)
 	case *updatedynamicschedule.Response:
 		return decodeInto(target, payload, "Messages 1.88.2", readUpdateDynamicScheduleResponse, updatedynamicschedule.NewResponse)
+	case *updatefirmware.Response:
+		return decodeInto(target, payload, "Messages 1.89.2", readUpdateFirmwareResponse, updatefirmware.NewResponse)
 	case *useprioritycharging.Response:
 		return decodeInto(target, payload, "Messages 1.90.2", readUsePriorityChargingResponse, useprioritycharging.NewResponse)
 	default:
@@ -682,6 +763,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.10.2", fieldsClearCacheResponse, clearcache.NewResponse, writeClearCacheResponse)
 	case clearchargingprofile.Response:
 		return encodeMessage(value, "Messages 1.11.2", fieldsClearChargingProfileResponse, clearchargingprofile.NewResponse, writeClearChargingProfileResponse)
+	case cleardisplaymessage.Response:
+		return encodeMessage(value, "Messages 1.13.2", fieldsClearDisplayMessageResponse, cleardisplaymessage.NewResponse, writeClearDisplayMessageResponse)
 	case clearedcharginglimit.Response:
 		return encodeMessage(value, "Messages 1.14.2", fieldsClearedChargingLimitResponse, alwaysValid(clearedcharginglimit.NewResponse), writeClearedChargingLimitResponse)
 	case cleartariffs.Response:
@@ -696,6 +779,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.20.2", fieldsDataTransferResponse, datatransfer.NewResponse, writeDataTransferResponse)
 	case deletecertificate.Response:
 		return encodeMessage(value, "Messages 1.21.2", fieldsDeleteCertificateResponse, deletecertificate.NewResponse, writeDeleteCertificateResponse)
+	case firmwarestatusnotification.Response:
+		return encodeMessage(value, "Messages 1.22.2", fieldsFirmwareStatusNotificationResponse, alwaysValid(firmwarestatusnotification.NewResponse), writeFirmwareStatusNotificationResponse)
 	case get15118evcertificate.Response:
 		return encodeMessage(value, "Messages 1.23.2", fieldsGet15118EVCertificateResponse, get15118evcertificate.NewResponse, writeGet15118EVCertificateResponse)
 	case getbasereport.Response:
@@ -708,6 +793,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.27.2", fieldsGetChargingProfilesResponse, getchargingprofiles.NewResponse, writeGetChargingProfilesResponse)
 	case getcompositeschedule.Response:
 		return encodeMessage(value, "Messages 1.28.2", fieldsGetCompositeScheduleResponse, getcompositeschedule.NewResponse, writeGetCompositeScheduleResponse)
+	case getdisplaymessages.Response:
+		return encodeMessage(value, "Messages 1.30.2", fieldsGetDisplayMessagesResponse, getdisplaymessages.NewResponse, writeGetDisplayMessagesResponse)
 	case getinstalledcertificateids.Response:
 		return encodeMessage(value, "Messages 1.31.2", fieldsGetInstalledCertificateIdsResponse, getinstalledcertificateids.NewResponse, writeGetInstalledCertificateIdsResponse)
 	case getlocallistversion.Response:
@@ -738,6 +825,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.45.2", fieldsNotifyChargingLimitResponse, alwaysValid(notifycharginglimit.NewResponse), writeNotifyChargingLimitResponse)
 	case notifycustomerinformation.Response:
 		return encodeMessage(value, "Messages 1.46.2", fieldsNotifyCustomerInformationResponse, alwaysValid(notifycustomerinformation.NewResponse), writeNotifyCustomerInformationResponse)
+	case notifydisplaymessages.Response:
+		return encodeMessage(value, "Messages 1.49.2", fieldsNotifyDisplayMessagesResponse, alwaysValid(notifydisplaymessages.NewResponse), writeNotifyDisplayMessagesResponse)
 	case notifyevchargingneeds.Response:
 		return encodeMessage(value, "Messages 1.50.2", fieldsNotifyEVChargingNeedsResponse, notifyevchargingneeds.NewResponse, writeNotifyEVChargingNeedsResponse)
 	case notifyevchargingschedule.Response:
@@ -754,6 +843,10 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.57.2", fieldsNotifySettlementResponse, alwaysValid(notifysettlement.NewResponse), writeNotifySettlementResponse)
 	case notifywebpaymentstarted.Response:
 		return encodeMessage(value, "Messages 1.58.2", fieldsNotifyWebPaymentStartedResponse, alwaysValid(notifywebpaymentstarted.NewResponse), writeNotifyWebPaymentStartedResponse)
+	case publishfirmware.Response:
+		return encodeMessage(value, "Messages 1.60.2", fieldsPublishFirmwareResponse, publishfirmware.NewResponse, writePublishFirmwareResponse)
+	case publishfirmwarestatusnotification.Response:
+		return encodeMessage(value, "Messages 1.61.2", fieldsPublishFirmwareStatusNotificationResponse, alwaysValid(publishfirmwarestatusnotification.NewResponse), writePublishFirmwareStatusNotificationResponse)
 	case pulldynamicscheduleupdate.Response:
 		return encodeMessage(value, "Messages 1.62.2", fieldsPullDynamicScheduleUpdateResponse, pulldynamicscheduleupdate.NewResponse, writePullDynamicScheduleUpdateResponse)
 	case reportchargingprofiles.Response:
@@ -776,6 +869,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.73.2", fieldsSetChargingProfileResponse, setchargingprofile.NewResponse, writeSetChargingProfileResponse)
 	case setdefaulttariff.Response:
 		return encodeMessage(value, "Messages 1.74.2", fieldsSetDefaultTariffResponse, setdefaulttariff.NewResponse, writeSetDefaultTariffResponse)
+	case setdisplaymessage.Response:
+		return encodeMessage(value, "Messages 1.76.2", fieldsSetDisplayMessageResponse, setdisplaymessage.NewResponse, writeSetDisplayMessageResponse)
 	case setmonitoringbase.Response:
 		return encodeMessage(value, "Messages 1.77.2", fieldsSetMonitoringBaseResponse, setmonitoringbase.NewResponse, writeSetMonitoringBaseResponse)
 	case setmonitoringlevel.Response:
@@ -796,8 +891,12 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.85.2", fieldsTriggerMessageResponse, triggermessage.NewResponse, writeTriggerMessageResponse)
 	case unlockconnector.Response:
 		return encodeMessage(value, "Messages 1.86.2", fieldsUnlockConnectorResponse, unlockconnector.NewResponse, writeUnlockConnectorResponse)
+	case unpublishfirmware.Response:
+		return encodeMessage(value, "Messages 1.87.2", fieldsUnpublishFirmwareResponse, unpublishfirmware.NewResponse, writeUnpublishFirmwareResponse)
 	case updatedynamicschedule.Response:
 		return encodeMessage(value, "Messages 1.88.2", fieldsUpdateDynamicScheduleResponse, updatedynamicschedule.NewResponse, writeUpdateDynamicScheduleResponse)
+	case updatefirmware.Response:
+		return encodeMessage(value, "Messages 1.89.2", fieldsUpdateFirmwareResponse, updatefirmware.NewResponse, writeUpdateFirmwareResponse)
 	case useprioritycharging.Response:
 		return encodeMessage(value, "Messages 1.90.2", fieldsUsePriorityChargingResponse, useprioritycharging.NewResponse, writeUsePriorityChargingResponse)
 	default:

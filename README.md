@@ -73,6 +73,61 @@ The exported API follows [Semantic Versioning](https://semver.org/). The
 module path has no major-version suffix. [CHANGELOG.md](CHANGELOG.md) lists
 each change and how to upgrade.
 
+## Usage
+
+### Parse an incoming message
+
+```go
+message, err := ocpp21j.Parse(data)
+if errors.Is(err, ocpp21j.ErrUnsupportedMessageType) {
+    // Errata 2026-09, item 4.1: ignore the whole message, do not answer.
+    return nil
+}
+if err != nil {
+    // Each broken rule is a *ocpp21j.ValidationError with the element,
+    // the spec text of the rule and its section.
+    return err
+}
+
+switch message := message.(type) {
+case ocpp21j.Call:
+    fmt.Println(message.MessageId(), message.Action()) // 19223201 BootNotification
+case ocpp21j.CallResult:
+    // the response to the Call with the same MessageId
+case ocpp21j.CallError:
+    fmt.Println(message.ErrorCode(), message.ErrorDescription())
+case ocpp21j.CallResultError:
+    // the error response to the CallResult with the same MessageId
+case ocpp21j.Send:
+    // an unconfirmed message: never answer it (section 4.2.4)
+}
+```
+
+### Build a CALLERROR
+
+```go
+messageId, err := ocpp21j.NewMessageId("162376037")
+if err != nil {
+    return err
+}
+
+callError, err := ocpp21j.NewCallError(
+    messageId,
+    ocpp21j.ErrorCodeNotSupported,
+    "SetDisplayMessageRequest not supported",
+    json.RawMessage(`{}`),
+)
+if err != nil {
+    return err
+}
+
+data, err := json.Marshal(callError)
+// [4,"162376037","NotSupported","SetDisplayMessageRequest not supported",{}]
+```
+
+`NewCall`, `NewCallResult`, `NewCallResultError` and `NewSend` build the
+other message types in the same way.
+
 ## Development
 
 [AGENTS.md](AGENTS.md) lists the tools and commands, and

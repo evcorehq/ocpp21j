@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifycustomerinformation"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyCustomerInformationRequest reads the fields of NotifyCustomerInformationRequest (Part 2, Messages 1.46.1).

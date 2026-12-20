@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/transactionevent"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/transactionevent"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readTransactionEventRequest reads the fields of TransactionEventRequest (Part 2, Messages 1.84.1).

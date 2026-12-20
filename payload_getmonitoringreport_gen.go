@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getmonitoringreport"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetMonitoringReportRequest reads the fields of GetMonitoringReportRequest (Part 2, Messages 1.34.1).

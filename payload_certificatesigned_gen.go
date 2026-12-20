@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/certificatesigned"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/certificatesigned"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readCertificateSignedRequest reads the fields of CertificateSignedRequest (Part 2, Messages 1.7.1).

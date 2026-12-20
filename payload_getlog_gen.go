@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getlog"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getlog"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetLogRequest reads the fields of GetLogRequest (Part 2, Messages 1.33.1).

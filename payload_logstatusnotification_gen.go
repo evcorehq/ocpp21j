@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/logstatusnotification"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/logstatusnotification"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readLogStatusNotificationRequest reads the fields of LogStatusNotificationRequest (Part 2, Messages 1.42.1).

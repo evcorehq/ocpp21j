@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/closeperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/closeperiodiceventstream"
 )
 
 // readClosePeriodicEventStreamRequest reads the fields of ClosePeriodicEventStreamRequest (Part 2, Messages 1.17.1).

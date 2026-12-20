@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifyevchargingneeds"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifyevchargingneeds"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyEVChargingNeedsRequest reads the fields of NotifyEVChargingNeedsRequest (Part 2, Messages 1.50.1).

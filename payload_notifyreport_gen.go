@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifyreport"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifyreport"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyReportRequest reads the fields of NotifyReportRequest (Part 2, Messages 1.56.1).

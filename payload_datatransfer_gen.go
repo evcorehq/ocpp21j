@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/datatransfer"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/datatransfer"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readDataTransferRequest reads the fields of DataTransferRequest (Part 2, Messages 1.20.1).

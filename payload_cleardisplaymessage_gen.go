@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/cleardisplaymessage"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/cleardisplaymessage"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readClearDisplayMessageRequest reads the fields of ClearDisplayMessageRequest (Part 2, Messages 1.13.1).

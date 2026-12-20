@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/setmonitoringlevel"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readSetMonitoringLevelRequest reads the fields of SetMonitoringLevelRequest (Part 2, Messages 1.78.1).

@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/setvariables"
+	"github.com/evcorehq/ocpp21messages/setvariables"
 )
 
 // readSetVariablesRequest reads the fields of SetVariablesRequest (Part 2, Messages 1.81.1).

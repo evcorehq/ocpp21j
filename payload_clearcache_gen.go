@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/clearcache"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/clearcache"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readClearCacheRequest reads the fields of ClearCacheRequest (Part 2, Messages 1.10.1).

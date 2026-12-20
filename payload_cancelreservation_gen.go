@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/cancelreservation"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/cancelreservation"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readCancelReservationRequest reads the fields of CancelReservationRequest (Part 2, Messages 1.6.1).

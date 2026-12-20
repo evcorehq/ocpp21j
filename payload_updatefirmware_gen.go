@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/updatefirmware"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/updatefirmware"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readUpdateFirmwareRequest reads the fields of UpdateFirmwareRequest (Part 2, Messages 1.89.1).

@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifyderstartstop"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifyderstartstop"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyDERStartStopRequest reads the fields of NotifyDERStartStopRequest (Part 2, Messages 1.48.1).

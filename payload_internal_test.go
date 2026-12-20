@@ -6,11 +6,11 @@ import (
 	"strings"
 	"testing"
 
-	"github.com/aasanchez/ocpp21messages/bootnotification"
-	"github.com/aasanchez/ocpp21messages/datatransfer"
-	"github.com/aasanchez/ocpp21messages/heartbeat"
-	"github.com/aasanchez/ocpp21messages/sendlocallist"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/bootnotification"
+	"github.com/evcorehq/ocpp21messages/datatransfer"
+	"github.com/evcorehq/ocpp21messages/heartbeat"
+	"github.com/evcorehq/ocpp21messages/sendlocallist"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // Payloads and fields of the tests.

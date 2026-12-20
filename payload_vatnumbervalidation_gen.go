@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/vatnumbervalidation"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/vatnumbervalidation"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readVatNumberValidationRequest reads the fields of VatNumberValidationRequest (Part 2, Messages 1.91.1).

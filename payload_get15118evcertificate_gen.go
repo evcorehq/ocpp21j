@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/get15118evcertificate"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/get15118evcertificate"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGet15118EVCertificateRequest reads the fields of Get15118EVCertificateRequest (Part 2, Messages 1.23.1).

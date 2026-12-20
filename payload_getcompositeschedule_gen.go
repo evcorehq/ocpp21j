@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getcompositeschedule"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/getcompositeschedule"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readGetCompositeScheduleRequest reads the fields of GetCompositeScheduleRequest (Part 2, Messages 1.28.1).

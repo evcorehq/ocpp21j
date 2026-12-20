@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/triggermessage"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/triggermessage"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readTriggerMessageRequest reads the fields of TriggerMessageRequest (Part 2, Messages 1.85.1).

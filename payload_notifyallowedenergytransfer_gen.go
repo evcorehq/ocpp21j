@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifyallowedenergytransfer"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/notifyallowedenergytransfer"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readNotifyAllowedEnergyTransferRequest reads the fields of NotifyAllowedEnergyTransferRequest (Part 2, Messages 1.44.1).

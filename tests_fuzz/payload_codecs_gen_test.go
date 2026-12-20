@@ -8,283 +8,283 @@
 package fuzz
 
 import (
-	"github.com/aasanchez/ocpp21messages/adjustperiodiceventstream"
-	"github.com/aasanchez/ocpp21messages/afrrsignal"
-	"github.com/aasanchez/ocpp21messages/authorize"
-	"github.com/aasanchez/ocpp21messages/batteryswap"
-	"github.com/aasanchez/ocpp21messages/bootnotification"
-	"github.com/aasanchez/ocpp21messages/cancelreservation"
-	"github.com/aasanchez/ocpp21messages/certificatesigned"
-	"github.com/aasanchez/ocpp21messages/changeavailability"
-	"github.com/aasanchez/ocpp21messages/changetransactiontariff"
-	"github.com/aasanchez/ocpp21messages/clearcache"
-	"github.com/aasanchez/ocpp21messages/clearchargingprofile"
-	"github.com/aasanchez/ocpp21messages/cleardercontrol"
-	"github.com/aasanchez/ocpp21messages/cleardisplaymessage"
-	"github.com/aasanchez/ocpp21messages/clearedcharginglimit"
-	"github.com/aasanchez/ocpp21messages/cleartariffs"
-	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
-	"github.com/aasanchez/ocpp21messages/closeperiodiceventstream"
-	"github.com/aasanchez/ocpp21messages/costupdated"
-	"github.com/aasanchez/ocpp21messages/customerinformation"
-	"github.com/aasanchez/ocpp21messages/datatransfer"
-	"github.com/aasanchez/ocpp21messages/deletecertificate"
-	"github.com/aasanchez/ocpp21messages/firmwarestatusnotification"
-	"github.com/aasanchez/ocpp21messages/get15118evcertificate"
-	"github.com/aasanchez/ocpp21messages/getbasereport"
-	"github.com/aasanchez/ocpp21messages/getcertificatechainstatus"
-	"github.com/aasanchez/ocpp21messages/getcertificatestatus"
-	"github.com/aasanchez/ocpp21messages/getchargingprofiles"
-	"github.com/aasanchez/ocpp21messages/getcompositeschedule"
-	"github.com/aasanchez/ocpp21messages/getdercontrol"
-	"github.com/aasanchez/ocpp21messages/getdisplaymessages"
-	"github.com/aasanchez/ocpp21messages/getinstalledcertificateids"
-	"github.com/aasanchez/ocpp21messages/getlocallistversion"
-	"github.com/aasanchez/ocpp21messages/getlog"
-	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
-	"github.com/aasanchez/ocpp21messages/getperiodiceventstream"
-	"github.com/aasanchez/ocpp21messages/getreport"
-	"github.com/aasanchez/ocpp21messages/gettariffs"
-	"github.com/aasanchez/ocpp21messages/gettransactionstatus"
-	"github.com/aasanchez/ocpp21messages/getvariables"
-	"github.com/aasanchez/ocpp21messages/heartbeat"
-	"github.com/aasanchez/ocpp21messages/installcertificate"
-	"github.com/aasanchez/ocpp21messages/logstatusnotification"
-	"github.com/aasanchez/ocpp21messages/metervalues"
-	"github.com/aasanchez/ocpp21messages/notifyallowedenergytransfer"
-	"github.com/aasanchez/ocpp21messages/notifycharginglimit"
-	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
-	"github.com/aasanchez/ocpp21messages/notifyderalarm"
-	"github.com/aasanchez/ocpp21messages/notifyderstartstop"
-	"github.com/aasanchez/ocpp21messages/notifydisplaymessages"
-	"github.com/aasanchez/ocpp21messages/notifyevchargingneeds"
-	"github.com/aasanchez/ocpp21messages/notifyevchargingschedule"
-	"github.com/aasanchez/ocpp21messages/notifyevent"
-	"github.com/aasanchez/ocpp21messages/notifymonitoringreport"
-	"github.com/aasanchez/ocpp21messages/notifyperiodiceventstream"
-	"github.com/aasanchez/ocpp21messages/notifyprioritycharging"
-	"github.com/aasanchez/ocpp21messages/notifyreport"
-	"github.com/aasanchez/ocpp21messages/notifysettlement"
-	"github.com/aasanchez/ocpp21messages/notifywebpaymentstarted"
-	"github.com/aasanchez/ocpp21messages/openperiodiceventstream"
-	"github.com/aasanchez/ocpp21messages/publishfirmware"
-	"github.com/aasanchez/ocpp21messages/publishfirmwarestatusnotification"
-	"github.com/aasanchez/ocpp21messages/pulldynamicscheduleupdate"
-	"github.com/aasanchez/ocpp21messages/reportchargingprofiles"
-	"github.com/aasanchez/ocpp21messages/reportdercontrol"
-	"github.com/aasanchez/ocpp21messages/requestbatteryswap"
-	"github.com/aasanchez/ocpp21messages/requeststarttransaction"
-	"github.com/aasanchez/ocpp21messages/requeststoptransaction"
-	"github.com/aasanchez/ocpp21messages/reservationstatusupdate"
-	"github.com/aasanchez/ocpp21messages/reservenow"
-	"github.com/aasanchez/ocpp21messages/reset"
-	"github.com/aasanchez/ocpp21messages/securityeventnotification"
-	"github.com/aasanchez/ocpp21messages/sendlocallist"
-	"github.com/aasanchez/ocpp21messages/setchargingprofile"
-	"github.com/aasanchez/ocpp21messages/setdefaulttariff"
-	"github.com/aasanchez/ocpp21messages/setdercontrol"
-	"github.com/aasanchez/ocpp21messages/setdisplaymessage"
-	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
-	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
-	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
-	"github.com/aasanchez/ocpp21messages/setvariablemonitoring"
-	"github.com/aasanchez/ocpp21messages/setvariables"
-	"github.com/aasanchez/ocpp21messages/signcertificate"
-	"github.com/aasanchez/ocpp21messages/statusnotification"
-	"github.com/aasanchez/ocpp21messages/transactionevent"
-	"github.com/aasanchez/ocpp21messages/triggermessage"
-	"github.com/aasanchez/ocpp21messages/unlockconnector"
-	"github.com/aasanchez/ocpp21messages/unpublishfirmware"
-	"github.com/aasanchez/ocpp21messages/updatedynamicschedule"
-	"github.com/aasanchez/ocpp21messages/updatefirmware"
-	"github.com/aasanchez/ocpp21messages/useprioritycharging"
-	"github.com/aasanchez/ocpp21messages/vatnumbervalidation"
+	"github.com/evcorehq/ocpp21messages/adjustperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/afrrsignal"
+	"github.com/evcorehq/ocpp21messages/authorize"
+	"github.com/evcorehq/ocpp21messages/batteryswap"
+	"github.com/evcorehq/ocpp21messages/bootnotification"
+	"github.com/evcorehq/ocpp21messages/cancelreservation"
+	"github.com/evcorehq/ocpp21messages/certificatesigned"
+	"github.com/evcorehq/ocpp21messages/changeavailability"
+	"github.com/evcorehq/ocpp21messages/changetransactiontariff"
+	"github.com/evcorehq/ocpp21messages/clearcache"
+	"github.com/evcorehq/ocpp21messages/clearchargingprofile"
+	"github.com/evcorehq/ocpp21messages/cleardercontrol"
+	"github.com/evcorehq/ocpp21messages/cleardisplaymessage"
+	"github.com/evcorehq/ocpp21messages/clearedcharginglimit"
+	"github.com/evcorehq/ocpp21messages/cleartariffs"
+	"github.com/evcorehq/ocpp21messages/clearvariablemonitoring"
+	"github.com/evcorehq/ocpp21messages/closeperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/costupdated"
+	"github.com/evcorehq/ocpp21messages/customerinformation"
+	"github.com/evcorehq/ocpp21messages/datatransfer"
+	"github.com/evcorehq/ocpp21messages/deletecertificate"
+	"github.com/evcorehq/ocpp21messages/firmwarestatusnotification"
+	"github.com/evcorehq/ocpp21messages/get15118evcertificate"
+	"github.com/evcorehq/ocpp21messages/getbasereport"
+	"github.com/evcorehq/ocpp21messages/getcertificatechainstatus"
+	"github.com/evcorehq/ocpp21messages/getcertificatestatus"
+	"github.com/evcorehq/ocpp21messages/getchargingprofiles"
+	"github.com/evcorehq/ocpp21messages/getcompositeschedule"
+	"github.com/evcorehq/ocpp21messages/getdercontrol"
+	"github.com/evcorehq/ocpp21messages/getdisplaymessages"
+	"github.com/evcorehq/ocpp21messages/getinstalledcertificateids"
+	"github.com/evcorehq/ocpp21messages/getlocallistversion"
+	"github.com/evcorehq/ocpp21messages/getlog"
+	"github.com/evcorehq/ocpp21messages/getmonitoringreport"
+	"github.com/evcorehq/ocpp21messages/getperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/getreport"
+	"github.com/evcorehq/ocpp21messages/gettariffs"
+	"github.com/evcorehq/ocpp21messages/gettransactionstatus"
+	"github.com/evcorehq/ocpp21messages/getvariables"
+	"github.com/evcorehq/ocpp21messages/heartbeat"
+	"github.com/evcorehq/ocpp21messages/installcertificate"
+	"github.com/evcorehq/ocpp21messages/logstatusnotification"
+	"github.com/evcorehq/ocpp21messages/metervalues"
+	"github.com/evcorehq/ocpp21messages/notifyallowedenergytransfer"
+	"github.com/evcorehq/ocpp21messages/notifycharginglimit"
+	"github.com/evcorehq/ocpp21messages/notifycustomerinformation"
+	"github.com/evcorehq/ocpp21messages/notifyderalarm"
+	"github.com/evcorehq/ocpp21messages/notifyderstartstop"
+	"github.com/evcorehq/ocpp21messages/notifydisplaymessages"
+	"github.com/evcorehq/ocpp21messages/notifyevchargingneeds"
+	"github.com/evcorehq/ocpp21messages/notifyevchargingschedule"
+	"github.com/evcorehq/ocpp21messages/notifyevent"
+	"github.com/evcorehq/ocpp21messages/notifymonitoringreport"
+	"github.com/evcorehq/ocpp21messages/notifyperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/notifyprioritycharging"
+	"github.com/evcorehq/ocpp21messages/notifyreport"
+	"github.com/evcorehq/ocpp21messages/notifysettlement"
+	"github.com/evcorehq/ocpp21messages/notifywebpaymentstarted"
+	"github.com/evcorehq/ocpp21messages/openperiodiceventstream"
+	"github.com/evcorehq/ocpp21messages/publishfirmware"
+	"github.com/evcorehq/ocpp21messages/publishfirmwarestatusnotification"
+	"github.com/evcorehq/ocpp21messages/pulldynamicscheduleupdate"
+	"github.com/evcorehq/ocpp21messages/reportchargingprofiles"
+	"github.com/evcorehq/ocpp21messages/reportdercontrol"
+	"github.com/evcorehq/ocpp21messages/requestbatteryswap"
+	"github.com/evcorehq/ocpp21messages/requeststarttransaction"
+	"github.com/evcorehq/ocpp21messages/requeststoptransaction"
+	"github.com/evcorehq/ocpp21messages/reservationstatusupdate"
+	"github.com/evcorehq/ocpp21messages/reservenow"
+	"github.com/evcorehq/ocpp21messages/reset"
+	"github.com/evcorehq/ocpp21messages/securityeventnotification"
+	"github.com/evcorehq/ocpp21messages/sendlocallist"
+	"github.com/evcorehq/ocpp21messages/setchargingprofile"
+	"github.com/evcorehq/ocpp21messages/setdefaulttariff"
+	"github.com/evcorehq/ocpp21messages/setdercontrol"
+	"github.com/evcorehq/ocpp21messages/setdisplaymessage"
+	"github.com/evcorehq/ocpp21messages/setmonitoringbase"
+	"github.com/evcorehq/ocpp21messages/setmonitoringlevel"
+	"github.com/evcorehq/ocpp21messages/setnetworkprofile"
+	"github.com/evcorehq/ocpp21messages/setvariablemonitoring"
+	"github.com/evcorehq/ocpp21messages/setvariables"
+	"github.com/evcorehq/ocpp21messages/signcertificate"
+	"github.com/evcorehq/ocpp21messages/statusnotification"
+	"github.com/evcorehq/ocpp21messages/transactionevent"
+	"github.com/evcorehq/ocpp21messages/triggermessage"
+	"github.com/evcorehq/ocpp21messages/unlockconnector"
+	"github.com/evcorehq/ocpp21messages/unpublishfirmware"
+	"github.com/evcorehq/ocpp21messages/updatedynamicschedule"
+	"github.com/evcorehq/ocpp21messages/updatefirmware"
+	"github.com/evcorehq/ocpp21messages/useprioritycharging"
+	"github.com/evcorehq/ocpp21messages/vatnumbervalidation"
 )
 
 // payloadCodecs returns, by message name, a function that decodes the
 // Payload of the message and encodes it again.
 func payloadCodecs() map[string]codec {
 	return map[string]codec{
-		"AFRRSignalRequest": codecRequest[afrrsignal.Request],
-		"AFRRSignalResponse": codecResponse[afrrsignal.Response],
-		"AdjustPeriodicEventStreamRequest": codecRequest[adjustperiodiceventstream.Request],
-		"AdjustPeriodicEventStreamResponse": codecResponse[adjustperiodiceventstream.Response],
-		"AuthorizeRequest": codecRequest[authorize.Request],
-		"AuthorizeResponse": codecResponse[authorize.Response],
-		"BatterySwapRequest": codecRequest[batteryswap.Request],
-		"BatterySwapResponse": codecResponse[batteryswap.Response],
-		"BootNotificationRequest": codecRequest[bootnotification.Request],
-		"BootNotificationResponse": codecResponse[bootnotification.Response],
-		"CancelReservationRequest": codecRequest[cancelreservation.Request],
-		"CancelReservationResponse": codecResponse[cancelreservation.Response],
-		"CertificateSignedRequest": codecRequest[certificatesigned.Request],
-		"CertificateSignedResponse": codecResponse[certificatesigned.Response],
-		"ChangeAvailabilityRequest": codecRequest[changeavailability.Request],
-		"ChangeAvailabilityResponse": codecResponse[changeavailability.Response],
-		"ChangeTransactionTariffRequest": codecRequest[changetransactiontariff.Request],
-		"ChangeTransactionTariffResponse": codecResponse[changetransactiontariff.Response],
-		"ClearCacheRequest": codecRequest[clearcache.Request],
-		"ClearCacheResponse": codecResponse[clearcache.Response],
-		"ClearChargingProfileRequest": codecRequest[clearchargingprofile.Request],
-		"ClearChargingProfileResponse": codecResponse[clearchargingprofile.Response],
-		"ClearDERControlRequest": codecRequest[cleardercontrol.Request],
-		"ClearDERControlResponse": codecResponse[cleardercontrol.Response],
-		"ClearDisplayMessageRequest": codecRequest[cleardisplaymessage.Request],
-		"ClearDisplayMessageResponse": codecResponse[cleardisplaymessage.Response],
-		"ClearTariffsRequest": codecRequest[cleartariffs.Request],
-		"ClearTariffsResponse": codecResponse[cleartariffs.Response],
-		"ClearVariableMonitoringRequest": codecRequest[clearvariablemonitoring.Request],
-		"ClearVariableMonitoringResponse": codecResponse[clearvariablemonitoring.Response],
-		"ClearedChargingLimitRequest": codecRequest[clearedcharginglimit.Request],
-		"ClearedChargingLimitResponse": codecResponse[clearedcharginglimit.Response],
-		"ClosePeriodicEventStreamRequest": codecRequest[closeperiodiceventstream.Request],
-		"ClosePeriodicEventStreamResponse": codecResponse[closeperiodiceventstream.Response],
-		"CostUpdatedRequest": codecRequest[costupdated.Request],
-		"CostUpdatedResponse": codecResponse[costupdated.Response],
-		"CustomerInformationRequest": codecRequest[customerinformation.Request],
-		"CustomerInformationResponse": codecResponse[customerinformation.Response],
-		"DataTransferRequest": codecRequest[datatransfer.Request],
-		"DataTransferResponse": codecResponse[datatransfer.Response],
-		"DeleteCertificateRequest": codecRequest[deletecertificate.Request],
-		"DeleteCertificateResponse": codecResponse[deletecertificate.Response],
-		"FirmwareStatusNotificationRequest": codecRequest[firmwarestatusnotification.Request],
-		"FirmwareStatusNotificationResponse": codecResponse[firmwarestatusnotification.Response],
-		"Get15118EVCertificateRequest": codecRequest[get15118evcertificate.Request],
-		"Get15118EVCertificateResponse": codecResponse[get15118evcertificate.Response],
-		"GetBaseReportRequest": codecRequest[getbasereport.Request],
-		"GetBaseReportResponse": codecResponse[getbasereport.Response],
-		"GetCertificateChainStatusRequest": codecRequest[getcertificatechainstatus.Request],
-		"GetCertificateChainStatusResponse": codecResponse[getcertificatechainstatus.Response],
-		"GetCertificateStatusRequest": codecRequest[getcertificatestatus.Request],
-		"GetCertificateStatusResponse": codecResponse[getcertificatestatus.Response],
-		"GetChargingProfilesRequest": codecRequest[getchargingprofiles.Request],
-		"GetChargingProfilesResponse": codecResponse[getchargingprofiles.Response],
-		"GetCompositeScheduleRequest": codecRequest[getcompositeschedule.Request],
-		"GetCompositeScheduleResponse": codecResponse[getcompositeschedule.Response],
-		"GetDERControlRequest": codecRequest[getdercontrol.Request],
-		"GetDERControlResponse": codecResponse[getdercontrol.Response],
-		"GetDisplayMessagesRequest": codecRequest[getdisplaymessages.Request],
-		"GetDisplayMessagesResponse": codecResponse[getdisplaymessages.Response],
-		"GetInstalledCertificateIdsRequest": codecRequest[getinstalledcertificateids.Request],
-		"GetInstalledCertificateIdsResponse": codecResponse[getinstalledcertificateids.Response],
-		"GetLocalListVersionRequest": codecRequest[getlocallistversion.Request],
-		"GetLocalListVersionResponse": codecResponse[getlocallistversion.Response],
-		"GetLogRequest": codecRequest[getlog.Request],
-		"GetLogResponse": codecResponse[getlog.Response],
-		"GetMonitoringReportRequest": codecRequest[getmonitoringreport.Request],
-		"GetMonitoringReportResponse": codecResponse[getmonitoringreport.Response],
-		"GetPeriodicEventStreamRequest": codecRequest[getperiodiceventstream.Request],
-		"GetPeriodicEventStreamResponse": codecResponse[getperiodiceventstream.Response],
-		"GetReportRequest": codecRequest[getreport.Request],
-		"GetReportResponse": codecResponse[getreport.Response],
-		"GetTariffsRequest": codecRequest[gettariffs.Request],
-		"GetTariffsResponse": codecResponse[gettariffs.Response],
-		"GetTransactionStatusRequest": codecRequest[gettransactionstatus.Request],
-		"GetTransactionStatusResponse": codecResponse[gettransactionstatus.Response],
-		"GetVariablesRequest": codecRequest[getvariables.Request],
-		"GetVariablesResponse": codecResponse[getvariables.Response],
-		"HeartbeatRequest": codecRequest[heartbeat.Request],
-		"HeartbeatResponse": codecResponse[heartbeat.Response],
-		"InstallCertificateRequest": codecRequest[installcertificate.Request],
-		"InstallCertificateResponse": codecResponse[installcertificate.Response],
-		"LogStatusNotificationRequest": codecRequest[logstatusnotification.Request],
-		"LogStatusNotificationResponse": codecResponse[logstatusnotification.Response],
-		"MeterValuesRequest": codecRequest[metervalues.Request],
-		"MeterValuesResponse": codecResponse[metervalues.Response],
-		"NotifyAllowedEnergyTransferRequest": codecRequest[notifyallowedenergytransfer.Request],
-		"NotifyAllowedEnergyTransferResponse": codecResponse[notifyallowedenergytransfer.Response],
-		"NotifyChargingLimitRequest": codecRequest[notifycharginglimit.Request],
-		"NotifyChargingLimitResponse": codecResponse[notifycharginglimit.Response],
-		"NotifyCustomerInformationRequest": codecRequest[notifycustomerinformation.Request],
-		"NotifyCustomerInformationResponse": codecResponse[notifycustomerinformation.Response],
-		"NotifyDERAlarmRequest": codecRequest[notifyderalarm.Request],
-		"NotifyDERAlarmResponse": codecResponse[notifyderalarm.Response],
-		"NotifyDERStartStopRequest": codecRequest[notifyderstartstop.Request],
-		"NotifyDERStartStopResponse": codecResponse[notifyderstartstop.Response],
-		"NotifyDisplayMessagesRequest": codecRequest[notifydisplaymessages.Request],
-		"NotifyDisplayMessagesResponse": codecResponse[notifydisplaymessages.Response],
-		"NotifyEVChargingNeedsRequest": codecRequest[notifyevchargingneeds.Request],
-		"NotifyEVChargingNeedsResponse": codecResponse[notifyevchargingneeds.Response],
-		"NotifyEVChargingScheduleRequest": codecRequest[notifyevchargingschedule.Request],
-		"NotifyEVChargingScheduleResponse": codecResponse[notifyevchargingschedule.Response],
-		"NotifyEventRequest": codecRequest[notifyevent.Request],
-		"NotifyEventResponse": codecResponse[notifyevent.Response],
-		"NotifyMonitoringReportRequest": codecRequest[notifymonitoringreport.Request],
-		"NotifyMonitoringReportResponse": codecResponse[notifymonitoringreport.Response],
-		"NotifyPeriodicEventStream": codecRequest[notifyperiodiceventstream.Request],
-		"NotifyPriorityChargingRequest": codecRequest[notifyprioritycharging.Request],
-		"NotifyPriorityChargingResponse": codecResponse[notifyprioritycharging.Response],
-		"NotifyReportRequest": codecRequest[notifyreport.Request],
-		"NotifyReportResponse": codecResponse[notifyreport.Response],
-		"NotifySettlementRequest": codecRequest[notifysettlement.Request],
-		"NotifySettlementResponse": codecResponse[notifysettlement.Response],
-		"NotifyWebPaymentStartedRequest": codecRequest[notifywebpaymentstarted.Request],
-		"NotifyWebPaymentStartedResponse": codecResponse[notifywebpaymentstarted.Response],
-		"OpenPeriodicEventStreamRequest": codecRequest[openperiodiceventstream.Request],
-		"OpenPeriodicEventStreamResponse": codecResponse[openperiodiceventstream.Response],
-		"PublishFirmwareRequest": codecRequest[publishfirmware.Request],
-		"PublishFirmwareResponse": codecResponse[publishfirmware.Response],
-		"PublishFirmwareStatusNotificationRequest": codecRequest[publishfirmwarestatusnotification.Request],
+		"AFRRSignalRequest":                         codecRequest[afrrsignal.Request],
+		"AFRRSignalResponse":                        codecResponse[afrrsignal.Response],
+		"AdjustPeriodicEventStreamRequest":          codecRequest[adjustperiodiceventstream.Request],
+		"AdjustPeriodicEventStreamResponse":         codecResponse[adjustperiodiceventstream.Response],
+		"AuthorizeRequest":                          codecRequest[authorize.Request],
+		"AuthorizeResponse":                         codecResponse[authorize.Response],
+		"BatterySwapRequest":                        codecRequest[batteryswap.Request],
+		"BatterySwapResponse":                       codecResponse[batteryswap.Response],
+		"BootNotificationRequest":                   codecRequest[bootnotification.Request],
+		"BootNotificationResponse":                  codecResponse[bootnotification.Response],
+		"CancelReservationRequest":                  codecRequest[cancelreservation.Request],
+		"CancelReservationResponse":                 codecResponse[cancelreservation.Response],
+		"CertificateSignedRequest":                  codecRequest[certificatesigned.Request],
+		"CertificateSignedResponse":                 codecResponse[certificatesigned.Response],
+		"ChangeAvailabilityRequest":                 codecRequest[changeavailability.Request],
+		"ChangeAvailabilityResponse":                codecResponse[changeavailability.Response],
+		"ChangeTransactionTariffRequest":            codecRequest[changetransactiontariff.Request],
+		"ChangeTransactionTariffResponse":           codecResponse[changetransactiontariff.Response],
+		"ClearCacheRequest":                         codecRequest[clearcache.Request],
+		"ClearCacheResponse":                        codecResponse[clearcache.Response],
+		"ClearChargingProfileRequest":               codecRequest[clearchargingprofile.Request],
+		"ClearChargingProfileResponse":              codecResponse[clearchargingprofile.Response],
+		"ClearDERControlRequest":                    codecRequest[cleardercontrol.Request],
+		"ClearDERControlResponse":                   codecResponse[cleardercontrol.Response],
+		"ClearDisplayMessageRequest":                codecRequest[cleardisplaymessage.Request],
+		"ClearDisplayMessageResponse":               codecResponse[cleardisplaymessage.Response],
+		"ClearTariffsRequest":                       codecRequest[cleartariffs.Request],
+		"ClearTariffsResponse":                      codecResponse[cleartariffs.Response],
+		"ClearVariableMonitoringRequest":            codecRequest[clearvariablemonitoring.Request],
+		"ClearVariableMonitoringResponse":           codecResponse[clearvariablemonitoring.Response],
+		"ClearedChargingLimitRequest":               codecRequest[clearedcharginglimit.Request],
+		"ClearedChargingLimitResponse":              codecResponse[clearedcharginglimit.Response],
+		"ClosePeriodicEventStreamRequest":           codecRequest[closeperiodiceventstream.Request],
+		"ClosePeriodicEventStreamResponse":          codecResponse[closeperiodiceventstream.Response],
+		"CostUpdatedRequest":                        codecRequest[costupdated.Request],
+		"CostUpdatedResponse":                       codecResponse[costupdated.Response],
+		"CustomerInformationRequest":                codecRequest[customerinformation.Request],
+		"CustomerInformationResponse":               codecResponse[customerinformation.Response],
+		"DataTransferRequest":                       codecRequest[datatransfer.Request],
+		"DataTransferResponse":                      codecResponse[datatransfer.Response],
+		"DeleteCertificateRequest":                  codecRequest[deletecertificate.Request],
+		"DeleteCertificateResponse":                 codecResponse[deletecertificate.Response],
+		"FirmwareStatusNotificationRequest":         codecRequest[firmwarestatusnotification.Request],
+		"FirmwareStatusNotificationResponse":        codecResponse[firmwarestatusnotification.Response],
+		"Get15118EVCertificateRequest":              codecRequest[get15118evcertificate.Request],
+		"Get15118EVCertificateResponse":             codecResponse[get15118evcertificate.Response],
+		"GetBaseReportRequest":                      codecRequest[getbasereport.Request],
+		"GetBaseReportResponse":                     codecResponse[getbasereport.Response],
+		"GetCertificateChainStatusRequest":          codecRequest[getcertificatechainstatus.Request],
+		"GetCertificateChainStatusResponse":         codecResponse[getcertificatechainstatus.Response],
+		"GetCertificateStatusRequest":               codecRequest[getcertificatestatus.Request],
+		"GetCertificateStatusResponse":              codecResponse[getcertificatestatus.Response],
+		"GetChargingProfilesRequest":                codecRequest[getchargingprofiles.Request],
+		"GetChargingProfilesResponse":               codecResponse[getchargingprofiles.Response],
+		"GetCompositeScheduleRequest":               codecRequest[getcompositeschedule.Request],
+		"GetCompositeScheduleResponse":              codecResponse[getcompositeschedule.Response],
+		"GetDERControlRequest":                      codecRequest[getdercontrol.Request],
+		"GetDERControlResponse":                     codecResponse[getdercontrol.Response],
+		"GetDisplayMessagesRequest":                 codecRequest[getdisplaymessages.Request],
+		"GetDisplayMessagesResponse":                codecResponse[getdisplaymessages.Response],
+		"GetInstalledCertificateIdsRequest":         codecRequest[getinstalledcertificateids.Request],
+		"GetInstalledCertificateIdsResponse":        codecResponse[getinstalledcertificateids.Response],
+		"GetLocalListVersionRequest":                codecRequest[getlocallistversion.Request],
+		"GetLocalListVersionResponse":               codecResponse[getlocallistversion.Response],
+		"GetLogRequest":                             codecRequest[getlog.Request],
+		"GetLogResponse":                            codecResponse[getlog.Response],
+		"GetMonitoringReportRequest":                codecRequest[getmonitoringreport.Request],
+		"GetMonitoringReportResponse":               codecResponse[getmonitoringreport.Response],
+		"GetPeriodicEventStreamRequest":             codecRequest[getperiodiceventstream.Request],
+		"GetPeriodicEventStreamResponse":            codecResponse[getperiodiceventstream.Response],
+		"GetReportRequest":                          codecRequest[getreport.Request],
+		"GetReportResponse":                         codecResponse[getreport.Response],
+		"GetTariffsRequest":                         codecRequest[gettariffs.Request],
+		"GetTariffsResponse":                        codecResponse[gettariffs.Response],
+		"GetTransactionStatusRequest":               codecRequest[gettransactionstatus.Request],
+		"GetTransactionStatusResponse":              codecResponse[gettransactionstatus.Response],
+		"GetVariablesRequest":                       codecRequest[getvariables.Request],
+		"GetVariablesResponse":                      codecResponse[getvariables.Response],
+		"HeartbeatRequest":                          codecRequest[heartbeat.Request],
+		"HeartbeatResponse":                         codecResponse[heartbeat.Response],
+		"InstallCertificateRequest":                 codecRequest[installcertificate.Request],
+		"InstallCertificateResponse":                codecResponse[installcertificate.Response],
+		"LogStatusNotificationRequest":              codecRequest[logstatusnotification.Request],
+		"LogStatusNotificationResponse":             codecResponse[logstatusnotification.Response],
+		"MeterValuesRequest":                        codecRequest[metervalues.Request],
+		"MeterValuesResponse":                       codecResponse[metervalues.Response],
+		"NotifyAllowedEnergyTransferRequest":        codecRequest[notifyallowedenergytransfer.Request],
+		"NotifyAllowedEnergyTransferResponse":       codecResponse[notifyallowedenergytransfer.Response],
+		"NotifyChargingLimitRequest":                codecRequest[notifycharginglimit.Request],
+		"NotifyChargingLimitResponse":               codecResponse[notifycharginglimit.Response],
+		"NotifyCustomerInformationRequest":          codecRequest[notifycustomerinformation.Request],
+		"NotifyCustomerInformationResponse":         codecResponse[notifycustomerinformation.Response],
+		"NotifyDERAlarmRequest":                     codecRequest[notifyderalarm.Request],
+		"NotifyDERAlarmResponse":                    codecResponse[notifyderalarm.Response],
+		"NotifyDERStartStopRequest":                 codecRequest[notifyderstartstop.Request],
+		"NotifyDERStartStopResponse":                codecResponse[notifyderstartstop.Response],
+		"NotifyDisplayMessagesRequest":              codecRequest[notifydisplaymessages.Request],
+		"NotifyDisplayMessagesResponse":             codecResponse[notifydisplaymessages.Response],
+		"NotifyEVChargingNeedsRequest":              codecRequest[notifyevchargingneeds.Request],
+		"NotifyEVChargingNeedsResponse":             codecResponse[notifyevchargingneeds.Response],
+		"NotifyEVChargingScheduleRequest":           codecRequest[notifyevchargingschedule.Request],
+		"NotifyEVChargingScheduleResponse":          codecResponse[notifyevchargingschedule.Response],
+		"NotifyEventRequest":                        codecRequest[notifyevent.Request],
+		"NotifyEventResponse":                       codecResponse[notifyevent.Response],
+		"NotifyMonitoringReportRequest":             codecRequest[notifymonitoringreport.Request],
+		"NotifyMonitoringReportResponse":            codecResponse[notifymonitoringreport.Response],
+		"NotifyPeriodicEventStream":                 codecRequest[notifyperiodiceventstream.Request],
+		"NotifyPriorityChargingRequest":             codecRequest[notifyprioritycharging.Request],
+		"NotifyPriorityChargingResponse":            codecResponse[notifyprioritycharging.Response],
+		"NotifyReportRequest":                       codecRequest[notifyreport.Request],
+		"NotifyReportResponse":                      codecResponse[notifyreport.Response],
+		"NotifySettlementRequest":                   codecRequest[notifysettlement.Request],
+		"NotifySettlementResponse":                  codecResponse[notifysettlement.Response],
+		"NotifyWebPaymentStartedRequest":            codecRequest[notifywebpaymentstarted.Request],
+		"NotifyWebPaymentStartedResponse":           codecResponse[notifywebpaymentstarted.Response],
+		"OpenPeriodicEventStreamRequest":            codecRequest[openperiodiceventstream.Request],
+		"OpenPeriodicEventStreamResponse":           codecResponse[openperiodiceventstream.Response],
+		"PublishFirmwareRequest":                    codecRequest[publishfirmware.Request],
+		"PublishFirmwareResponse":                   codecResponse[publishfirmware.Response],
+		"PublishFirmwareStatusNotificationRequest":  codecRequest[publishfirmwarestatusnotification.Request],
 		"PublishFirmwareStatusNotificationResponse": codecResponse[publishfirmwarestatusnotification.Response],
-		"PullDynamicScheduleUpdateRequest": codecRequest[pulldynamicscheduleupdate.Request],
-		"PullDynamicScheduleUpdateResponse": codecResponse[pulldynamicscheduleupdate.Response],
-		"ReportChargingProfilesRequest": codecRequest[reportchargingprofiles.Request],
-		"ReportChargingProfilesResponse": codecResponse[reportchargingprofiles.Response],
-		"ReportDERControlRequest": codecRequest[reportdercontrol.Request],
-		"ReportDERControlResponse": codecResponse[reportdercontrol.Response],
-		"RequestBatterySwapRequest": codecRequest[requestbatteryswap.Request],
-		"RequestBatterySwapResponse": codecResponse[requestbatteryswap.Response],
-		"RequestStartTransactionRequest": codecRequest[requeststarttransaction.Request],
-		"RequestStartTransactionResponse": codecResponse[requeststarttransaction.Response],
-		"RequestStopTransactionRequest": codecRequest[requeststoptransaction.Request],
-		"RequestStopTransactionResponse": codecResponse[requeststoptransaction.Response],
-		"ReservationStatusUpdateRequest": codecRequest[reservationstatusupdate.Request],
-		"ReservationStatusUpdateResponse": codecResponse[reservationstatusupdate.Response],
-		"ReserveNowRequest": codecRequest[reservenow.Request],
-		"ReserveNowResponse": codecResponse[reservenow.Response],
-		"ResetRequest": codecRequest[reset.Request],
-		"ResetResponse": codecResponse[reset.Response],
-		"SecurityEventNotificationRequest": codecRequest[securityeventnotification.Request],
-		"SecurityEventNotificationResponse": codecResponse[securityeventnotification.Response],
-		"SendLocalListRequest": codecRequest[sendlocallist.Request],
-		"SendLocalListResponse": codecResponse[sendlocallist.Response],
-		"SetChargingProfileRequest": codecRequest[setchargingprofile.Request],
-		"SetChargingProfileResponse": codecResponse[setchargingprofile.Response],
-		"SetDERControlRequest": codecRequest[setdercontrol.Request],
-		"SetDERControlResponse": codecResponse[setdercontrol.Response],
-		"SetDefaultTariffRequest": codecRequest[setdefaulttariff.Request],
-		"SetDefaultTariffResponse": codecResponse[setdefaulttariff.Response],
-		"SetDisplayMessageRequest": codecRequest[setdisplaymessage.Request],
-		"SetDisplayMessageResponse": codecResponse[setdisplaymessage.Response],
-		"SetMonitoringBaseRequest": codecRequest[setmonitoringbase.Request],
-		"SetMonitoringBaseResponse": codecResponse[setmonitoringbase.Response],
-		"SetMonitoringLevelRequest": codecRequest[setmonitoringlevel.Request],
-		"SetMonitoringLevelResponse": codecResponse[setmonitoringlevel.Response],
-		"SetNetworkProfileRequest": codecRequest[setnetworkprofile.Request],
-		"SetNetworkProfileResponse": codecResponse[setnetworkprofile.Response],
-		"SetVariableMonitoringRequest": codecRequest[setvariablemonitoring.Request],
-		"SetVariableMonitoringResponse": codecResponse[setvariablemonitoring.Response],
-		"SetVariablesRequest": codecRequest[setvariables.Request],
-		"SetVariablesResponse": codecResponse[setvariables.Response],
-		"SignCertificateRequest": codecRequest[signcertificate.Request],
-		"SignCertificateResponse": codecResponse[signcertificate.Response],
-		"StatusNotificationRequest": codecRequest[statusnotification.Request],
-		"StatusNotificationResponse": codecResponse[statusnotification.Response],
-		"TransactionEventRequest": codecRequest[transactionevent.Request],
-		"TransactionEventResponse": codecResponse[transactionevent.Response],
-		"TriggerMessageRequest": codecRequest[triggermessage.Request],
-		"TriggerMessageResponse": codecResponse[triggermessage.Response],
-		"UnlockConnectorRequest": codecRequest[unlockconnector.Request],
-		"UnlockConnectorResponse": codecResponse[unlockconnector.Response],
-		"UnpublishFirmwareRequest": codecRequest[unpublishfirmware.Request],
-		"UnpublishFirmwareResponse": codecResponse[unpublishfirmware.Response],
-		"UpdateDynamicScheduleRequest": codecRequest[updatedynamicschedule.Request],
-		"UpdateDynamicScheduleResponse": codecResponse[updatedynamicschedule.Response],
-		"UpdateFirmwareRequest": codecRequest[updatefirmware.Request],
-		"UpdateFirmwareResponse": codecResponse[updatefirmware.Response],
-		"UsePriorityChargingRequest": codecRequest[useprioritycharging.Request],
-		"UsePriorityChargingResponse": codecResponse[useprioritycharging.Response],
-		"VatNumberValidationRequest": codecRequest[vatnumbervalidation.Request],
-		"VatNumberValidationResponse": codecResponse[vatnumbervalidation.Response],
+		"PullDynamicScheduleUpdateRequest":          codecRequest[pulldynamicscheduleupdate.Request],
+		"PullDynamicScheduleUpdateResponse":         codecResponse[pulldynamicscheduleupdate.Response],
+		"ReportChargingProfilesRequest":             codecRequest[reportchargingprofiles.Request],
+		"ReportChargingProfilesResponse":            codecResponse[reportchargingprofiles.Response],
+		"ReportDERControlRequest":                   codecRequest[reportdercontrol.Request],
+		"ReportDERControlResponse":                  codecResponse[reportdercontrol.Response],
+		"RequestBatterySwapRequest":                 codecRequest[requestbatteryswap.Request],
+		"RequestBatterySwapResponse":                codecResponse[requestbatteryswap.Response],
+		"RequestStartTransactionRequest":            codecRequest[requeststarttransaction.Request],
+		"RequestStartTransactionResponse":           codecResponse[requeststarttransaction.Response],
+		"RequestStopTransactionRequest":             codecRequest[requeststoptransaction.Request],
+		"RequestStopTransactionResponse":            codecResponse[requeststoptransaction.Response],
+		"ReservationStatusUpdateRequest":            codecRequest[reservationstatusupdate.Request],
+		"ReservationStatusUpdateResponse":           codecResponse[reservationstatusupdate.Response],
+		"ReserveNowRequest":                         codecRequest[reservenow.Request],
+		"ReserveNowResponse":                        codecResponse[reservenow.Response],
+		"ResetRequest":                              codecRequest[reset.Request],
+		"ResetResponse":                             codecResponse[reset.Response],
+		"SecurityEventNotificationRequest":          codecRequest[securityeventnotification.Request],
+		"SecurityEventNotificationResponse":         codecResponse[securityeventnotification.Response],
+		"SendLocalListRequest":                      codecRequest[sendlocallist.Request],
+		"SendLocalListResponse":                     codecResponse[sendlocallist.Response],
+		"SetChargingProfileRequest":                 codecRequest[setchargingprofile.Request],
+		"SetChargingProfileResponse":                codecResponse[setchargingprofile.Response],
+		"SetDERControlRequest":                      codecRequest[setdercontrol.Request],
+		"SetDERControlResponse":                     codecResponse[setdercontrol.Response],
+		"SetDefaultTariffRequest":                   codecRequest[setdefaulttariff.Request],
+		"SetDefaultTariffResponse":                  codecResponse[setdefaulttariff.Response],
+		"SetDisplayMessageRequest":                  codecRequest[setdisplaymessage.Request],
+		"SetDisplayMessageResponse":                 codecResponse[setdisplaymessage.Response],
+		"SetMonitoringBaseRequest":                  codecRequest[setmonitoringbase.Request],
+		"SetMonitoringBaseResponse":                 codecResponse[setmonitoringbase.Response],
+		"SetMonitoringLevelRequest":                 codecRequest[setmonitoringlevel.Request],
+		"SetMonitoringLevelResponse":                codecResponse[setmonitoringlevel.Response],
+		"SetNetworkProfileRequest":                  codecRequest[setnetworkprofile.Request],
+		"SetNetworkProfileResponse":                 codecResponse[setnetworkprofile.Response],
+		"SetVariableMonitoringRequest":              codecRequest[setvariablemonitoring.Request],
+		"SetVariableMonitoringResponse":             codecResponse[setvariablemonitoring.Response],
+		"SetVariablesRequest":                       codecRequest[setvariables.Request],
+		"SetVariablesResponse":                      codecResponse[setvariables.Response],
+		"SignCertificateRequest":                    codecRequest[signcertificate.Request],
+		"SignCertificateResponse":                   codecResponse[signcertificate.Response],
+		"StatusNotificationRequest":                 codecRequest[statusnotification.Request],
+		"StatusNotificationResponse":                codecResponse[statusnotification.Response],
+		"TransactionEventRequest":                   codecRequest[transactionevent.Request],
+		"TransactionEventResponse":                  codecResponse[transactionevent.Response],
+		"TriggerMessageRequest":                     codecRequest[triggermessage.Request],
+		"TriggerMessageResponse":                    codecResponse[triggermessage.Response],
+		"UnlockConnectorRequest":                    codecRequest[unlockconnector.Request],
+		"UnlockConnectorResponse":                   codecResponse[unlockconnector.Response],
+		"UnpublishFirmwareRequest":                  codecRequest[unpublishfirmware.Request],
+		"UnpublishFirmwareResponse":                 codecResponse[unpublishfirmware.Response],
+		"UpdateDynamicScheduleRequest":              codecRequest[updatedynamicschedule.Request],
+		"UpdateDynamicScheduleResponse":             codecResponse[updatedynamicschedule.Response],
+		"UpdateFirmwareRequest":                     codecRequest[updatefirmware.Request],
+		"UpdateFirmwareResponse":                    codecResponse[updatefirmware.Response],
+		"UsePriorityChargingRequest":                codecRequest[useprioritycharging.Request],
+		"UsePriorityChargingResponse":               codecResponse[useprioritycharging.Response],
+		"VatNumberValidationRequest":                codecRequest[vatnumbervalidation.Request],
+		"VatNumberValidationResponse":               codecResponse[vatnumbervalidation.Response],
 	}
 }

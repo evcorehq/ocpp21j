@@ -8,7 +8,7 @@ package ocpp21j
 import (
 	"encoding/json"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readACChargingParametersType reads a field of type ACChargingParametersType (Part 2, Datatypes 2.2).

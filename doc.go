@@ -27,7 +27,7 @@
 // # Payloads
 //
 // [DecodeRequest] reads the Payload of a [Call] or a [Send] into the Request
-// of a package of github.com/aasanchez/ocpp21messages, and [DecodeResponse]
+// of a package of github.com/evcorehq/ocpp21messages, and [DecodeResponse]
 // reads the Payload of a [CallResult] into a Response. The application picks
 // the message type from the Action. Both check the JSON schema of the
 // message (Part 3) and the rules of Part 2, and return one [*PayloadError]
@@ -69,8 +69,8 @@
 // # Scope
 //
 // The package holds the rules of Part 4 only. The datatypes and their rules
-// belong to github.com/aasanchez/ocpp21types, and the messages and the rules
-// of their fields to github.com/aasanchez/ocpp21messages. WebSocket
+// belong to github.com/evcorehq/ocpp21types, and the messages and the rules
+// of their fields to github.com/evcorehq/ocpp21messages. WebSocket
 // connections, timeouts and matching a response to its request belong to
 // the application.
 //

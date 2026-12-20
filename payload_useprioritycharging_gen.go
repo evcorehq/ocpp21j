@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/useprioritycharging"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/useprioritycharging"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readUsePriorityChargingRequest reads the fields of UsePriorityChargingRequest (Part 2, Messages 1.90.1).

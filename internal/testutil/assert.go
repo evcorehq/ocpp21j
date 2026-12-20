@@ -6,7 +6,7 @@ import (
 	"strings"
 	"testing"
 
-	types "github.com/aasanchez/ocpp21types"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // RequireFieldError fails the test unless err holds at least one

@@ -1,6 +1,6 @@
 package testutil
 
-import types "github.com/aasanchez/ocpp21types"
+import types "github.com/evcorehq/ocpp21types"
 
 // TxProfile returns a valid ChargingProfileType whose ChargingProfilePurpose
 // is TxProfile, as RequestStartTransactionRequest needs (section 1.66.1).

@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/setnetworkprofile"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readSetNetworkProfileRequest reads the fields of SetNetworkProfileRequest (Part 2, Messages 1.79.1).

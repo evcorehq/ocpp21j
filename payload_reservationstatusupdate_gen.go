@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/reservationstatusupdate"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/reservationstatusupdate"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readReservationStatusUpdateRequest reads the fields of ReservationStatusUpdateRequest (Part 2, Messages 1.68.1).

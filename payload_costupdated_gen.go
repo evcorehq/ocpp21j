@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/costupdated"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/costupdated"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readCostUpdatedRequest reads the fields of CostUpdatedRequest (Part 2, Messages 1.18.1).

@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/notifywebpaymentstarted"
+	"github.com/evcorehq/ocpp21messages/notifywebpaymentstarted"
 )
 
 // readNotifyWebPaymentStartedRequest reads the fields of NotifyWebPaymentStartedRequest (Part 2, Messages 1.58.1).

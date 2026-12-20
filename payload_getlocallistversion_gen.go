@@ -6,7 +6,7 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/getlocallistversion"
+	"github.com/evcorehq/ocpp21messages/getlocallistversion"
 )
 
 // readGetLocalListVersionRequest reads the fields of GetLocalListVersionRequest (Part 2, Messages 1.32.1).

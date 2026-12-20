@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/setmonitoringbase"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readSetMonitoringBaseRequest reads the fields of SetMonitoringBaseRequest (Part 2, Messages 1.77.1).

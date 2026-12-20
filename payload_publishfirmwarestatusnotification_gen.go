@@ -6,8 +6,8 @@
 package ocpp21j
 
 import (
-	"github.com/aasanchez/ocpp21messages/publishfirmwarestatusnotification"
-	types "github.com/aasanchez/ocpp21types"
+	"github.com/evcorehq/ocpp21messages/publishfirmwarestatusnotification"
+	types "github.com/evcorehq/ocpp21types"
 )
 
 // readPublishFirmwareStatusNotificationRequest reads the fields of PublishFirmwareStatusNotificationRequest (Part 2, Messages 1.61.1).

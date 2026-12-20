@@ -27,6 +27,8 @@ const (
 	rsaBits = 2048
 	// smallRSABits is an RSA key size below that minimum.
 	smallRSABits = 1024
+	// rsaExponent is the usual RSA public exponent, F4.
+	rsaExponent = 65537
 	// Fields and sections of the signed messages.
 	fieldAlgorithm     = "alg"
 	fieldHash          = "x5t#S256"
@@ -55,8 +57,9 @@ const (
 
 // testKeys holds the keys of the tests, made once.
 type testKeys struct {
-	ec256, ec384  *ecdsa.PrivateKey
-	rsa, smallRSA *rsa.PrivateKey
+	ec256, ec384 *ecdsa.PrivateKey
+	rsa          *rsa.PrivateKey
+	smallRSA     publicKeySigner
 }
 
 // keys returns the keys of the tests. It makes them once, because RSA
@@ -67,10 +70,46 @@ var keys = sync.OnceValue(func() testKeys {
 	ec256, _ := ecdsa.GenerateKey(elliptic.P256(), rand.Reader)
 	ec384, _ := ecdsa.GenerateKey(elliptic.P384(), rand.Reader)
 	rsaKey, _ := rsa.GenerateKey(rand.Reader, rsaBits)
-	smallKey, _ := rsa.GenerateKey(rand.Reader, smallRSABits)
 
-	return testKeys{ec256: ec256, ec384: ec384, rsa: rsaKey, smallRSA: smallKey}
+	return testKeys{
+		ec256: ec256, ec384: ec384, rsa: rsaKey, smallRSA: smallRSAKey(),
+	}
 })
+
+// smallRSAKey returns a signer whose public key is an RSA key of 1024
+// bits, below the minimum of RFC 7518, section 3.3. Sign and Verify reject
+// it before they use it, so it needs no private key.
+func smallRSAKey() publicKeySigner {
+	const (
+		// topBit and lowBit make an odd number of smallRSABits bits.
+		topBit = smallRSABits - 1
+		lowBit = 0
+		set    = 1
+	)
+
+	modulus := new(big.Int).SetBit(new(big.Int), topBit, set)
+	modulus.SetBit(modulus, lowBit, set)
+
+	return publicKeySigner{
+		public: &rsa.PublicKey{N: modulus, E: rsaExponent},
+	}
+}
+
+// publicKeySigner is a crypto.Signer that has only a public key. Its Sign
+// always fails.
+type publicKeySigner struct {
+	public *rsa.PublicKey
+}
+
+func (s publicKeySigner) Public() crypto.PublicKey {
+	return s.public
+}
+
+func (publicKeySigner) Sign(
+	io.Reader, []byte, crypto.SignerOpts,
+) ([]byte, error) {
+	return nil, io.ErrUnexpectedEOF
+}
 
 // encode returns text in base64url with no padding.
 func encode(text string) string {
@@ -558,7 +597,7 @@ func TestSignature_Verify_errors(t *testing.T) {
 	otherEC := &other.PublicKey
 	privateEC := keys().ec256
 	rsaKey := &keys().rsa.PublicKey
-	smallRSA := &keys().smallRSA.PublicKey
+	smallRSA := keys().smallRSA.public
 	otherRSA := &mustRSA(t).PublicKey
 
 	var zero ocpp21j.Signature

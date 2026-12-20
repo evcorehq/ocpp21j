@@ -16,6 +16,8 @@ import (
 	"github.com/aasanchez/ocpp21messages/changeavailability"
 	"github.com/aasanchez/ocpp21messages/changetransactiontariff"
 	"github.com/aasanchez/ocpp21messages/clearcache"
+	"github.com/aasanchez/ocpp21messages/clearchargingprofile"
+	"github.com/aasanchez/ocpp21messages/clearedcharginglimit"
 	"github.com/aasanchez/ocpp21messages/cleartariffs"
 	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
 	"github.com/aasanchez/ocpp21messages/costupdated"
@@ -26,6 +28,8 @@ import (
 	"github.com/aasanchez/ocpp21messages/getbasereport"
 	"github.com/aasanchez/ocpp21messages/getcertificatechainstatus"
 	"github.com/aasanchez/ocpp21messages/getcertificatestatus"
+	"github.com/aasanchez/ocpp21messages/getchargingprofiles"
+	"github.com/aasanchez/ocpp21messages/getcompositeschedule"
 	"github.com/aasanchez/ocpp21messages/getinstalledcertificateids"
 	"github.com/aasanchez/ocpp21messages/getlocallistversion"
 	"github.com/aasanchez/ocpp21messages/getlog"
@@ -38,12 +42,19 @@ import (
 	"github.com/aasanchez/ocpp21messages/installcertificate"
 	"github.com/aasanchez/ocpp21messages/logstatusnotification"
 	"github.com/aasanchez/ocpp21messages/metervalues"
+	"github.com/aasanchez/ocpp21messages/notifyallowedenergytransfer"
+	"github.com/aasanchez/ocpp21messages/notifycharginglimit"
 	"github.com/aasanchez/ocpp21messages/notifycustomerinformation"
+	"github.com/aasanchez/ocpp21messages/notifyevchargingneeds"
+	"github.com/aasanchez/ocpp21messages/notifyevchargingschedule"
 	"github.com/aasanchez/ocpp21messages/notifyevent"
 	"github.com/aasanchez/ocpp21messages/notifymonitoringreport"
+	"github.com/aasanchez/ocpp21messages/notifyprioritycharging"
 	"github.com/aasanchez/ocpp21messages/notifyreport"
 	"github.com/aasanchez/ocpp21messages/notifysettlement"
 	"github.com/aasanchez/ocpp21messages/notifywebpaymentstarted"
+	"github.com/aasanchez/ocpp21messages/pulldynamicscheduleupdate"
+	"github.com/aasanchez/ocpp21messages/reportchargingprofiles"
 	"github.com/aasanchez/ocpp21messages/requeststarttransaction"
 	"github.com/aasanchez/ocpp21messages/requeststoptransaction"
 	"github.com/aasanchez/ocpp21messages/reservationstatusupdate"
@@ -51,6 +62,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/reset"
 	"github.com/aasanchez/ocpp21messages/securityeventnotification"
 	"github.com/aasanchez/ocpp21messages/sendlocallist"
+	"github.com/aasanchez/ocpp21messages/setchargingprofile"
 	"github.com/aasanchez/ocpp21messages/setdefaulttariff"
 	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
@@ -62,6 +74,8 @@ import (
 	"github.com/aasanchez/ocpp21messages/transactionevent"
 	"github.com/aasanchez/ocpp21messages/triggermessage"
 	"github.com/aasanchez/ocpp21messages/unlockconnector"
+	"github.com/aasanchez/ocpp21messages/updatedynamicschedule"
+	"github.com/aasanchez/ocpp21messages/useprioritycharging"
 	"github.com/aasanchez/ocpp21messages/vatnumbervalidation"
 	"github.com/evcorehq/ocpp21j/internal/testutil/sample"
 )
@@ -79,6 +93,8 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"ChangeAvailabilityRequest", requestRoundTrip(sample.ChangeAvailabilityRequest, changeavailability.NewRequest)},
 		{"ChangeTransactionTariffRequest", requestRoundTrip(sample.ChangeTransactionTariffRequest, noError(changetransactiontariff.NewRequest))},
 		{"ClearCacheRequest", requestRoundTrip(sample.ClearCacheRequest, noError(clearcache.NewRequest))},
+		{"ClearChargingProfileRequest", requestRoundTrip(sample.ClearChargingProfileRequest, noError(clearchargingprofile.NewRequest))},
+		{"ClearedChargingLimitRequest", requestRoundTrip(sample.ClearedChargingLimitRequest, clearedcharginglimit.NewRequest)},
 		{"ClearTariffsRequest", requestRoundTrip(sample.ClearTariffsRequest, cleartariffs.NewRequest)},
 		{"ClearVariableMonitoringRequest", requestRoundTrip(sample.ClearVariableMonitoringRequest, clearvariablemonitoring.NewRequest)},
 		{"CostUpdatedRequest", requestRoundTrip(sample.CostUpdatedRequest, noError(costupdated.NewRequest))},
@@ -89,6 +105,8 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"GetBaseReportRequest", requestRoundTrip(sample.GetBaseReportRequest, getbasereport.NewRequest)},
 		{"GetCertificateChainStatusRequest", requestRoundTrip(sample.GetCertificateChainStatusRequest, getcertificatechainstatus.NewRequest)},
 		{"GetCertificateStatusRequest", requestRoundTrip(sample.GetCertificateStatusRequest, getcertificatestatus.NewRequest)},
+		{"GetChargingProfilesRequest", requestRoundTrip(sample.GetChargingProfilesRequest, getchargingprofiles.NewRequest)},
+		{"GetCompositeScheduleRequest", requestRoundTrip(sample.GetCompositeScheduleRequest, getcompositeschedule.NewRequest)},
 		{"GetInstalledCertificateIdsRequest", requestRoundTrip(sample.GetInstalledCertificateIDsRequest, getinstalledcertificateids.NewRequest)},
 		{"GetLocalListVersionRequest", requestRoundTrip(sample.GetLocalListVersionRequest, noError(getlocallistversion.NewRequest))},
 		{"GetLogRequest", requestRoundTrip(sample.GetLogRequest, getlog.NewRequest)},
@@ -101,12 +119,19 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"InstallCertificateRequest", requestRoundTrip(sample.InstallCertificateRequest, installcertificate.NewRequest)},
 		{"LogStatusNotificationRequest", requestRoundTrip(sample.LogStatusNotificationRequest, logstatusnotification.NewRequest)},
 		{"MeterValuesRequest", requestRoundTrip(sample.MeterValuesRequest, metervalues.NewRequest)},
+		{"NotifyAllowedEnergyTransferRequest", requestRoundTrip(sample.NotifyAllowedEnergyTransferRequest, notifyallowedenergytransfer.NewRequest)},
+		{"NotifyChargingLimitRequest", requestRoundTrip(sample.NotifyChargingLimitRequest, notifycharginglimit.NewRequest)},
 		{"NotifyCustomerInformationRequest", requestRoundTrip(sample.NotifyCustomerInformationRequest, notifycustomerinformation.NewRequest)},
+		{"NotifyEVChargingNeedsRequest", requestRoundTrip(sample.NotifyEVChargingNeedsRequest, notifyevchargingneeds.NewRequest)},
+		{"NotifyEVChargingScheduleRequest", requestRoundTrip(sample.NotifyEVChargingScheduleRequest, notifyevchargingschedule.NewRequest)},
 		{"NotifyEventRequest", requestRoundTrip(sample.NotifyEventRequest, notifyevent.NewRequest)},
 		{"NotifyMonitoringReportRequest", requestRoundTrip(sample.NotifyMonitoringReportRequest, notifymonitoringreport.NewRequest)},
+		{"NotifyPriorityChargingRequest", requestRoundTrip(sample.NotifyPriorityChargingRequest, noError(notifyprioritycharging.NewRequest))},
 		{"NotifyReportRequest", requestRoundTrip(sample.NotifyReportRequest, notifyreport.NewRequest)},
 		{"NotifySettlementRequest", requestRoundTrip(sample.NotifySettlementRequest, notifysettlement.NewRequest)},
 		{"NotifyWebPaymentStartedRequest", requestRoundTrip(sample.NotifyWebPaymentStartedRequest, notifywebpaymentstarted.NewRequest)},
+		{"PullDynamicScheduleUpdateRequest", requestRoundTrip(sample.PullDynamicScheduleUpdateRequest, noError(pulldynamicscheduleupdate.NewRequest))},
+		{"ReportChargingProfilesRequest", requestRoundTrip(sample.ReportChargingProfilesRequest, reportchargingprofiles.NewRequest)},
 		{"RequestStartTransactionRequest", requestRoundTrip(sample.RequestStartTransactionRequest, requeststarttransaction.NewRequest)},
 		{"RequestStopTransactionRequest", requestRoundTrip(sample.RequestStopTransactionRequest, noError(requeststoptransaction.NewRequest))},
 		{"ReservationStatusUpdateRequest", requestRoundTrip(sample.ReservationStatusUpdateRequest, reservationstatusupdate.NewRequest)},
@@ -114,6 +139,7 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"ResetRequest", requestRoundTrip(sample.ResetRequest, reset.NewRequest)},
 		{"SecurityEventNotificationRequest", requestRoundTrip(sample.SecurityEventNotificationRequest, noError(securityeventnotification.NewRequest))},
 		{"SendLocalListRequest", requestRoundTrip(sample.SendLocalListRequest, sendlocallist.NewRequest)},
+		{"SetChargingProfileRequest", requestRoundTrip(sample.SetChargingProfileRequest, setchargingprofile.NewRequest)},
 		{"SetDefaultTariffRequest", requestRoundTrip(sample.SetDefaultTariffRequest, setdefaulttariff.NewRequest)},
 		{"SetMonitoringBaseRequest", requestRoundTrip(sample.SetMonitoringBaseRequest, setmonitoringbase.NewRequest)},
 		{"SetMonitoringLevelRequest", requestRoundTrip(sample.SetMonitoringLevelRequest, setmonitoringlevel.NewRequest)},
@@ -125,6 +151,8 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"TransactionEventRequest", requestRoundTrip(sample.TransactionEventRequest, transactionevent.NewRequest)},
 		{"TriggerMessageRequest", requestRoundTrip(sample.TriggerMessageRequest, triggermessage.NewRequest)},
 		{"UnlockConnectorRequest", requestRoundTrip(sample.UnlockConnectorRequest, unlockconnector.NewRequest)},
+		{"UpdateDynamicScheduleRequest", requestRoundTrip(sample.UpdateDynamicScheduleRequest, noError(updatedynamicschedule.NewRequest))},
+		{"UsePriorityChargingRequest", requestRoundTrip(sample.UsePriorityChargingRequest, noError(useprioritycharging.NewRequest))},
 		{"VatNumberValidationRequest", requestRoundTrip(sample.VatNumberValidationRequest, vatnumbervalidation.NewRequest)},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -147,6 +175,8 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"ChangeAvailabilityResponse", responseRoundTrip(sample.ChangeAvailabilityResponse, changeavailability.NewResponse)},
 		{"ChangeTransactionTariffResponse", responseRoundTrip(sample.ChangeTransactionTariffResponse, changetransactiontariff.NewResponse)},
 		{"ClearCacheResponse", responseRoundTrip(sample.ClearCacheResponse, clearcache.NewResponse)},
+		{"ClearChargingProfileResponse", responseRoundTrip(sample.ClearChargingProfileResponse, clearchargingprofile.NewResponse)},
+		{"ClearedChargingLimitResponse", responseRoundTrip(sample.ClearedChargingLimitResponse, noError(clearedcharginglimit.NewResponse))},
 		{"ClearTariffsResponse", responseRoundTrip(sample.ClearTariffsResponse, cleartariffs.NewResponse)},
 		{"ClearVariableMonitoringResponse", responseRoundTrip(sample.ClearVariableMonitoringResponse, clearvariablemonitoring.NewResponse)},
 		{"CostUpdatedResponse", responseRoundTrip(sample.CostUpdatedResponse, noError(costupdated.NewResponse))},
@@ -157,6 +187,8 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"GetBaseReportResponse", responseRoundTrip(sample.GetBaseReportResponse, getbasereport.NewResponse)},
 		{"GetCertificateChainStatusResponse", responseRoundTrip(sample.GetCertificateChainStatusResponse, getcertificatechainstatus.NewResponse)},
 		{"GetCertificateStatusResponse", responseRoundTrip(sample.GetCertificateStatusResponse, getcertificatestatus.NewResponse)},
+		{"GetChargingProfilesResponse", responseRoundTrip(sample.GetChargingProfilesResponse, getchargingprofiles.NewResponse)},
+		{"GetCompositeScheduleResponse", responseRoundTrip(sample.GetCompositeScheduleResponse, getcompositeschedule.NewResponse)},
 		{"GetInstalledCertificateIdsResponse", responseRoundTrip(sample.GetInstalledCertificateIDsResponse, getinstalledcertificateids.NewResponse)},
 		{"GetLocalListVersionResponse", responseRoundTrip(sample.GetLocalListVersionResponse, noError(getlocallistversion.NewResponse))},
 		{"GetLogResponse", responseRoundTrip(sample.GetLogResponse, getlog.NewResponse)},
@@ -169,12 +201,19 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"InstallCertificateResponse", responseRoundTrip(sample.InstallCertificateResponse, installcertificate.NewResponse)},
 		{"LogStatusNotificationResponse", responseRoundTrip(sample.LogStatusNotificationResponse, noError(logstatusnotification.NewResponse))},
 		{"MeterValuesResponse", responseRoundTrip(sample.MeterValuesResponse, noError(metervalues.NewResponse))},
+		{"NotifyAllowedEnergyTransferResponse", responseRoundTrip(sample.NotifyAllowedEnergyTransferResponse, notifyallowedenergytransfer.NewResponse)},
+		{"NotifyChargingLimitResponse", responseRoundTrip(sample.NotifyChargingLimitResponse, noError(notifycharginglimit.NewResponse))},
 		{"NotifyCustomerInformationResponse", responseRoundTrip(sample.NotifyCustomerInformationResponse, noError(notifycustomerinformation.NewResponse))},
+		{"NotifyEVChargingNeedsResponse", responseRoundTrip(sample.NotifyEVChargingNeedsResponse, notifyevchargingneeds.NewResponse)},
+		{"NotifyEVChargingScheduleResponse", responseRoundTrip(sample.NotifyEVChargingScheduleResponse, notifyevchargingschedule.NewResponse)},
 		{"NotifyEventResponse", responseRoundTrip(sample.NotifyEventResponse, noError(notifyevent.NewResponse))},
 		{"NotifyMonitoringReportResponse", responseRoundTrip(sample.NotifyMonitoringReportResponse, noError(notifymonitoringreport.NewResponse))},
+		{"NotifyPriorityChargingResponse", responseRoundTrip(sample.NotifyPriorityChargingResponse, noError(notifyprioritycharging.NewResponse))},
 		{"NotifyReportResponse", responseRoundTrip(sample.NotifyReportResponse, noError(notifyreport.NewResponse))},
 		{"NotifySettlementResponse", responseRoundTrip(sample.NotifySettlementResponse, noError(notifysettlement.NewResponse))},
 		{"NotifyWebPaymentStartedResponse", responseRoundTrip(sample.NotifyWebPaymentStartedResponse, noError(notifywebpaymentstarted.NewResponse))},
+		{"PullDynamicScheduleUpdateResponse", responseRoundTrip(sample.PullDynamicScheduleUpdateResponse, pulldynamicscheduleupdate.NewResponse)},
+		{"ReportChargingProfilesResponse", responseRoundTrip(sample.ReportChargingProfilesResponse, noError(reportchargingprofiles.NewResponse))},
 		{"RequestStartTransactionResponse", responseRoundTrip(sample.RequestStartTransactionResponse, requeststarttransaction.NewResponse)},
 		{"RequestStopTransactionResponse", responseRoundTrip(sample.RequestStopTransactionResponse, requeststoptransaction.NewResponse)},
 		{"ReservationStatusUpdateResponse", responseRoundTrip(sample.ReservationStatusUpdateResponse, noError(reservationstatusupdate.NewResponse))},
@@ -182,6 +221,7 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"ResetResponse", responseRoundTrip(sample.ResetResponse, reset.NewResponse)},
 		{"SecurityEventNotificationResponse", responseRoundTrip(sample.SecurityEventNotificationResponse, noError(securityeventnotification.NewResponse))},
 		{"SendLocalListResponse", responseRoundTrip(sample.SendLocalListResponse, sendlocallist.NewResponse)},
+		{"SetChargingProfileResponse", responseRoundTrip(sample.SetChargingProfileResponse, setchargingprofile.NewResponse)},
 		{"SetDefaultTariffResponse", responseRoundTrip(sample.SetDefaultTariffResponse, setdefaulttariff.NewResponse)},
 		{"SetMonitoringBaseResponse", responseRoundTrip(sample.SetMonitoringBaseResponse, setmonitoringbase.NewResponse)},
 		{"SetMonitoringLevelResponse", responseRoundTrip(sample.SetMonitoringLevelResponse, setmonitoringlevel.NewResponse)},
@@ -193,6 +233,8 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"TransactionEventResponse", responseRoundTrip(sample.TransactionEventResponse, transactionevent.NewResponse)},
 		{"TriggerMessageResponse", responseRoundTrip(sample.TriggerMessageResponse, triggermessage.NewResponse)},
 		{"UnlockConnectorResponse", responseRoundTrip(sample.UnlockConnectorResponse, unlockconnector.NewResponse)},
+		{"UpdateDynamicScheduleResponse", responseRoundTrip(sample.UpdateDynamicScheduleResponse, updatedynamicschedule.NewResponse)},
+		{"UsePriorityChargingResponse", responseRoundTrip(sample.UsePriorityChargingResponse, useprioritycharging.NewResponse)},
 		{"VatNumberValidationResponse", responseRoundTrip(sample.VatNumberValidationResponse, vatnumbervalidation.NewResponse)},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -215,6 +257,8 @@ func TestFullPayloads(t *testing.T) {
 		{"ChangeAvailabilityRequest", fullRequest[changeavailability.Request]},
 		{"ChangeTransactionTariffRequest", fullRequest[changetransactiontariff.Request]},
 		{"ClearCacheRequest", fullRequest[clearcache.Request]},
+		{"ClearChargingProfileRequest", fullRequest[clearchargingprofile.Request]},
+		{"ClearedChargingLimitRequest", fullRequest[clearedcharginglimit.Request]},
 		{"ClearTariffsRequest", fullRequest[cleartariffs.Request]},
 		{"ClearVariableMonitoringRequest", fullRequest[clearvariablemonitoring.Request]},
 		{"CostUpdatedRequest", fullRequest[costupdated.Request]},
@@ -225,6 +269,8 @@ func TestFullPayloads(t *testing.T) {
 		{"GetBaseReportRequest", fullRequest[getbasereport.Request]},
 		{"GetCertificateChainStatusRequest", fullRequest[getcertificatechainstatus.Request]},
 		{"GetCertificateStatusRequest", fullRequest[getcertificatestatus.Request]},
+		{"GetChargingProfilesRequest", fullRequest[getchargingprofiles.Request]},
+		{"GetCompositeScheduleRequest", fullRequest[getcompositeschedule.Request]},
 		{"GetInstalledCertificateIdsRequest", fullRequest[getinstalledcertificateids.Request]},
 		{"GetLocalListVersionRequest", fullRequest[getlocallistversion.Request]},
 		{"GetLogRequest", fullRequest[getlog.Request]},
@@ -237,12 +283,19 @@ func TestFullPayloads(t *testing.T) {
 		{"InstallCertificateRequest", fullRequest[installcertificate.Request]},
 		{"LogStatusNotificationRequest", fullRequest[logstatusnotification.Request]},
 		{"MeterValuesRequest", fullRequest[metervalues.Request]},
+		{"NotifyAllowedEnergyTransferRequest", fullRequest[notifyallowedenergytransfer.Request]},
+		{"NotifyChargingLimitRequest", fullRequest[notifycharginglimit.Request]},
 		{"NotifyCustomerInformationRequest", fullRequest[notifycustomerinformation.Request]},
+		{"NotifyEVChargingNeedsRequest", fullRequest[notifyevchargingneeds.Request]},
+		{"NotifyEVChargingScheduleRequest", fullRequest[notifyevchargingschedule.Request]},
 		{"NotifyEventRequest", fullRequest[notifyevent.Request]},
 		{"NotifyMonitoringReportRequest", fullRequest[notifymonitoringreport.Request]},
+		{"NotifyPriorityChargingRequest", fullRequest[notifyprioritycharging.Request]},
 		{"NotifyReportRequest", fullRequest[notifyreport.Request]},
 		{"NotifySettlementRequest", fullRequest[notifysettlement.Request]},
 		{"NotifyWebPaymentStartedRequest", fullRequest[notifywebpaymentstarted.Request]},
+		{"PullDynamicScheduleUpdateRequest", fullRequest[pulldynamicscheduleupdate.Request]},
+		{"ReportChargingProfilesRequest", fullRequest[reportchargingprofiles.Request]},
 		{"RequestStartTransactionRequest", fullRequest[requeststarttransaction.Request]},
 		{"RequestStartTransactionRequest.localFrequency", fullRequest[requeststarttransaction.Request]},
 		{"RequestStopTransactionRequest", fullRequest[requeststoptransaction.Request]},
@@ -251,6 +304,7 @@ func TestFullPayloads(t *testing.T) {
 		{"ResetRequest", fullRequest[reset.Request]},
 		{"SecurityEventNotificationRequest", fullRequest[securityeventnotification.Request]},
 		{"SendLocalListRequest", fullRequest[sendlocallist.Request]},
+		{"SetChargingProfileRequest", fullRequest[setchargingprofile.Request]},
 		{"SetDefaultTariffRequest", fullRequest[setdefaulttariff.Request]},
 		{"SetMonitoringBaseRequest", fullRequest[setmonitoringbase.Request]},
 		{"SetMonitoringLevelRequest", fullRequest[setmonitoringlevel.Request]},
@@ -262,6 +316,8 @@ func TestFullPayloads(t *testing.T) {
 		{"TransactionEventRequest", fullRequest[transactionevent.Request]},
 		{"TriggerMessageRequest", fullRequest[triggermessage.Request]},
 		{"UnlockConnectorRequest", fullRequest[unlockconnector.Request]},
+		{"UpdateDynamicScheduleRequest", fullRequest[updatedynamicschedule.Request]},
+		{"UsePriorityChargingRequest", fullRequest[useprioritycharging.Request]},
 		{"VatNumberValidationRequest", fullRequest[vatnumbervalidation.Request]},
 		{"AuthorizeResponse", fullResponse[authorize.Response]},
 		{"BootNotificationResponse", fullResponse[bootnotification.Response]},
@@ -270,6 +326,8 @@ func TestFullPayloads(t *testing.T) {
 		{"ChangeAvailabilityResponse", fullResponse[changeavailability.Response]},
 		{"ChangeTransactionTariffResponse", fullResponse[changetransactiontariff.Response]},
 		{"ClearCacheResponse", fullResponse[clearcache.Response]},
+		{"ClearChargingProfileResponse", fullResponse[clearchargingprofile.Response]},
+		{"ClearedChargingLimitResponse", fullResponse[clearedcharginglimit.Response]},
 		{"ClearTariffsResponse", fullResponse[cleartariffs.Response]},
 		{"ClearVariableMonitoringResponse", fullResponse[clearvariablemonitoring.Response]},
 		{"CostUpdatedResponse", fullResponse[costupdated.Response]},
@@ -280,6 +338,8 @@ func TestFullPayloads(t *testing.T) {
 		{"GetBaseReportResponse", fullResponse[getbasereport.Response]},
 		{"GetCertificateChainStatusResponse", fullResponse[getcertificatechainstatus.Response]},
 		{"GetCertificateStatusResponse", fullResponse[getcertificatestatus.Response]},
+		{"GetChargingProfilesResponse", fullResponse[getchargingprofiles.Response]},
+		{"GetCompositeScheduleResponse", fullResponse[getcompositeschedule.Response]},
 		{"GetInstalledCertificateIdsResponse", fullResponse[getinstalledcertificateids.Response]},
 		{"GetLocalListVersionResponse", fullResponse[getlocallistversion.Response]},
 		{"GetLogResponse", fullResponse[getlog.Response]},
@@ -292,12 +352,19 @@ func TestFullPayloads(t *testing.T) {
 		{"InstallCertificateResponse", fullResponse[installcertificate.Response]},
 		{"LogStatusNotificationResponse", fullResponse[logstatusnotification.Response]},
 		{"MeterValuesResponse", fullResponse[metervalues.Response]},
+		{"NotifyAllowedEnergyTransferResponse", fullResponse[notifyallowedenergytransfer.Response]},
+		{"NotifyChargingLimitResponse", fullResponse[notifycharginglimit.Response]},
 		{"NotifyCustomerInformationResponse", fullResponse[notifycustomerinformation.Response]},
+		{"NotifyEVChargingNeedsResponse", fullResponse[notifyevchargingneeds.Response]},
+		{"NotifyEVChargingScheduleResponse", fullResponse[notifyevchargingschedule.Response]},
 		{"NotifyEventResponse", fullResponse[notifyevent.Response]},
 		{"NotifyMonitoringReportResponse", fullResponse[notifymonitoringreport.Response]},
+		{"NotifyPriorityChargingResponse", fullResponse[notifyprioritycharging.Response]},
 		{"NotifyReportResponse", fullResponse[notifyreport.Response]},
 		{"NotifySettlementResponse", fullResponse[notifysettlement.Response]},
 		{"NotifyWebPaymentStartedResponse", fullResponse[notifywebpaymentstarted.Response]},
+		{"PullDynamicScheduleUpdateResponse", fullResponse[pulldynamicscheduleupdate.Response]},
+		{"ReportChargingProfilesResponse", fullResponse[reportchargingprofiles.Response]},
 		{"RequestStartTransactionResponse", fullResponse[requeststarttransaction.Response]},
 		{"RequestStopTransactionResponse", fullResponse[requeststoptransaction.Response]},
 		{"ReservationStatusUpdateResponse", fullResponse[reservationstatusupdate.Response]},
@@ -305,6 +372,7 @@ func TestFullPayloads(t *testing.T) {
 		{"ResetResponse", fullResponse[reset.Response]},
 		{"SecurityEventNotificationResponse", fullResponse[securityeventnotification.Response]},
 		{"SendLocalListResponse", fullResponse[sendlocallist.Response]},
+		{"SetChargingProfileResponse", fullResponse[setchargingprofile.Response]},
 		{"SetDefaultTariffResponse", fullResponse[setdefaulttariff.Response]},
 		{"SetMonitoringBaseResponse", fullResponse[setmonitoringbase.Response]},
 		{"SetMonitoringLevelResponse", fullResponse[setmonitoringlevel.Response]},
@@ -316,6 +384,8 @@ func TestFullPayloads(t *testing.T) {
 		{"TransactionEventResponse", fullResponse[transactionevent.Response]},
 		{"TriggerMessageResponse", fullResponse[triggermessage.Response]},
 		{"UnlockConnectorResponse", fullResponse[unlockconnector.Response]},
+		{"UpdateDynamicScheduleResponse", fullResponse[updatedynamicschedule.Response]},
+		{"UsePriorityChargingResponse", fullResponse[useprioritycharging.Response]},
 		{"VatNumberValidationResponse", fullResponse[vatnumbervalidation.Response]},
 	} {
 		t.Run(test.name, func(t *testing.T) {
@@ -336,6 +406,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"ChangeAvailabilityRequest":                     decoderRequest[changeavailability.Request],
 		"ChangeTransactionTariffRequest":                decoderRequest[changetransactiontariff.Request],
 		"ClearCacheRequest":                             decoderRequest[clearcache.Request],
+		"ClearChargingProfileRequest":                   decoderRequest[clearchargingprofile.Request],
+		"ClearedChargingLimitRequest":                   decoderRequest[clearedcharginglimit.Request],
 		"ClearTariffsRequest":                           decoderRequest[cleartariffs.Request],
 		"ClearVariableMonitoringRequest":                decoderRequest[clearvariablemonitoring.Request],
 		"CostUpdatedRequest":                            decoderRequest[costupdated.Request],
@@ -346,6 +418,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"GetBaseReportRequest":                          decoderRequest[getbasereport.Request],
 		"GetCertificateChainStatusRequest":              decoderRequest[getcertificatechainstatus.Request],
 		"GetCertificateStatusRequest":                   decoderRequest[getcertificatestatus.Request],
+		"GetChargingProfilesRequest":                    decoderRequest[getchargingprofiles.Request],
+		"GetCompositeScheduleRequest":                   decoderRequest[getcompositeschedule.Request],
 		"GetInstalledCertificateIdsRequest":             decoderRequest[getinstalledcertificateids.Request],
 		"GetLocalListVersionRequest":                    decoderRequest[getlocallistversion.Request],
 		"GetLogRequest":                                 decoderRequest[getlog.Request],
@@ -358,12 +432,19 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"InstallCertificateRequest":                     decoderRequest[installcertificate.Request],
 		"LogStatusNotificationRequest":                  decoderRequest[logstatusnotification.Request],
 		"MeterValuesRequest":                            decoderRequest[metervalues.Request],
+		"NotifyAllowedEnergyTransferRequest":            decoderRequest[notifyallowedenergytransfer.Request],
+		"NotifyChargingLimitRequest":                    decoderRequest[notifycharginglimit.Request],
 		"NotifyCustomerInformationRequest":              decoderRequest[notifycustomerinformation.Request],
+		"NotifyEVChargingNeedsRequest":                  decoderRequest[notifyevchargingneeds.Request],
+		"NotifyEVChargingScheduleRequest":               decoderRequest[notifyevchargingschedule.Request],
 		"NotifyEventRequest":                            decoderRequest[notifyevent.Request],
 		"NotifyMonitoringReportRequest":                 decoderRequest[notifymonitoringreport.Request],
+		"NotifyPriorityChargingRequest":                 decoderRequest[notifyprioritycharging.Request],
 		"NotifyReportRequest":                           decoderRequest[notifyreport.Request],
 		"NotifySettlementRequest":                       decoderRequest[notifysettlement.Request],
 		"NotifyWebPaymentStartedRequest":                decoderRequest[notifywebpaymentstarted.Request],
+		"PullDynamicScheduleUpdateRequest":              decoderRequest[pulldynamicscheduleupdate.Request],
+		"ReportChargingProfilesRequest":                 decoderRequest[reportchargingprofiles.Request],
 		"RequestStartTransactionRequest":                decoderRequest[requeststarttransaction.Request],
 		"RequestStartTransactionRequest.localFrequency": decoderRequest[requeststarttransaction.Request],
 		"RequestStopTransactionRequest":                 decoderRequest[requeststoptransaction.Request],
@@ -372,6 +453,7 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"ResetRequest":                                  decoderRequest[reset.Request],
 		"SecurityEventNotificationRequest":              decoderRequest[securityeventnotification.Request],
 		"SendLocalListRequest":                          decoderRequest[sendlocallist.Request],
+		"SetChargingProfileRequest":                     decoderRequest[setchargingprofile.Request],
 		"SetDefaultTariffRequest":                       decoderRequest[setdefaulttariff.Request],
 		"SetMonitoringBaseRequest":                      decoderRequest[setmonitoringbase.Request],
 		"SetMonitoringLevelRequest":                     decoderRequest[setmonitoringlevel.Request],
@@ -383,6 +465,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"TransactionEventRequest":                       decoderRequest[transactionevent.Request],
 		"TriggerMessageRequest":                         decoderRequest[triggermessage.Request],
 		"UnlockConnectorRequest":                        decoderRequest[unlockconnector.Request],
+		"UpdateDynamicScheduleRequest":                  decoderRequest[updatedynamicschedule.Request],
+		"UsePriorityChargingRequest":                    decoderRequest[useprioritycharging.Request],
 		"VatNumberValidationRequest":                    decoderRequest[vatnumbervalidation.Request],
 		"AuthorizeResponse":                             decoderResponse[authorize.Response],
 		"BootNotificationResponse":                      decoderResponse[bootnotification.Response],
@@ -391,6 +475,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"ChangeAvailabilityResponse":                    decoderResponse[changeavailability.Response],
 		"ChangeTransactionTariffResponse":               decoderResponse[changetransactiontariff.Response],
 		"ClearCacheResponse":                            decoderResponse[clearcache.Response],
+		"ClearChargingProfileResponse":                  decoderResponse[clearchargingprofile.Response],
+		"ClearedChargingLimitResponse":                  decoderResponse[clearedcharginglimit.Response],
 		"ClearTariffsResponse":                          decoderResponse[cleartariffs.Response],
 		"ClearVariableMonitoringResponse":               decoderResponse[clearvariablemonitoring.Response],
 		"CostUpdatedResponse":                           decoderResponse[costupdated.Response],
@@ -401,6 +487,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"GetBaseReportResponse":                         decoderResponse[getbasereport.Response],
 		"GetCertificateChainStatusResponse":             decoderResponse[getcertificatechainstatus.Response],
 		"GetCertificateStatusResponse":                  decoderResponse[getcertificatestatus.Response],
+		"GetChargingProfilesResponse":                   decoderResponse[getchargingprofiles.Response],
+		"GetCompositeScheduleResponse":                  decoderResponse[getcompositeschedule.Response],
 		"GetInstalledCertificateIdsResponse":            decoderResponse[getinstalledcertificateids.Response],
 		"GetLocalListVersionResponse":                   decoderResponse[getlocallistversion.Response],
 		"GetLogResponse":                                decoderResponse[getlog.Response],
@@ -413,12 +501,19 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"InstallCertificateResponse":                    decoderResponse[installcertificate.Response],
 		"LogStatusNotificationResponse":                 decoderResponse[logstatusnotification.Response],
 		"MeterValuesResponse":                           decoderResponse[metervalues.Response],
+		"NotifyAllowedEnergyTransferResponse":           decoderResponse[notifyallowedenergytransfer.Response],
+		"NotifyChargingLimitResponse":                   decoderResponse[notifycharginglimit.Response],
 		"NotifyCustomerInformationResponse":             decoderResponse[notifycustomerinformation.Response],
+		"NotifyEVChargingNeedsResponse":                 decoderResponse[notifyevchargingneeds.Response],
+		"NotifyEVChargingScheduleResponse":              decoderResponse[notifyevchargingschedule.Response],
 		"NotifyEventResponse":                           decoderResponse[notifyevent.Response],
 		"NotifyMonitoringReportResponse":                decoderResponse[notifymonitoringreport.Response],
+		"NotifyPriorityChargingResponse":                decoderResponse[notifyprioritycharging.Response],
 		"NotifyReportResponse":                          decoderResponse[notifyreport.Response],
 		"NotifySettlementResponse":                      decoderResponse[notifysettlement.Response],
 		"NotifyWebPaymentStartedResponse":               decoderResponse[notifywebpaymentstarted.Response],
+		"PullDynamicScheduleUpdateResponse":             decoderResponse[pulldynamicscheduleupdate.Response],
+		"ReportChargingProfilesResponse":                decoderResponse[reportchargingprofiles.Response],
 		"RequestStartTransactionResponse":               decoderResponse[requeststarttransaction.Response],
 		"RequestStopTransactionResponse":                decoderResponse[requeststoptransaction.Response],
 		"ReservationStatusUpdateResponse":               decoderResponse[reservationstatusupdate.Response],
@@ -426,6 +521,7 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"ResetResponse":                                 decoderResponse[reset.Response],
 		"SecurityEventNotificationResponse":             decoderResponse[securityeventnotification.Response],
 		"SendLocalListResponse":                         decoderResponse[sendlocallist.Response],
+		"SetChargingProfileResponse":                    decoderResponse[setchargingprofile.Response],
 		"SetDefaultTariffResponse":                      decoderResponse[setdefaulttariff.Response],
 		"SetMonitoringBaseResponse":                     decoderResponse[setmonitoringbase.Response],
 		"SetMonitoringLevelResponse":                    decoderResponse[setmonitoringlevel.Response],
@@ -437,6 +533,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"TransactionEventResponse":                      decoderResponse[transactionevent.Response],
 		"TriggerMessageResponse":                        decoderResponse[triggermessage.Response],
 		"UnlockConnectorResponse":                       decoderResponse[unlockconnector.Response],
+		"UpdateDynamicScheduleResponse":                 decoderResponse[updatedynamicschedule.Response],
+		"UsePriorityChargingResponse":                   decoderResponse[useprioritycharging.Response],
 		"VatNumberValidationResponse":                   decoderResponse[vatnumbervalidation.Response],
 	}
 }

@@ -11,6 +11,37 @@ import (
 	types "github.com/aasanchez/ocpp21types"
 )
 
+// readACChargingParametersType reads a field of type ACChargingParametersType (Part 2, Datatypes 2.2).
+func readACChargingParametersType(parent *object, path string, raw json.RawMessage) (types.ACChargingParametersType, bool) {
+	obj, isObject := parent.child(path, raw, "ACChargingParametersType", "Datatypes 2.2")
+	if !isObject {
+		return types.ACChargingParametersType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ACChargingParametersTypeFields{
+		EnergyAmount: required(obj, "energyAmount", decimal),
+		EvMinCurrent: required(obj, "evMinCurrent", decimal),
+		EvMaxCurrent: required(obj, "evMaxCurrent", decimal),
+		EvMaxVoltage: required(obj, "evMaxVoltage", decimal),
+		CustomData:   optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewACChargingParametersType))
+}
+
+// writeACChargingParametersType writes value, a ACChargingParametersType (Part 2, Datatypes 2.2).
+func writeACChargingParametersType(out *jsonWriter, path string, value types.ACChargingParametersType) {
+	obj := out.object(path)
+	writeField(obj, "energyAmount", value.EnergyAmount(), writeDecimal)
+	writeField(obj, "evMinCurrent", value.EvMinCurrent(), writeDecimal)
+	writeField(obj, "evMaxCurrent", value.EvMaxCurrent(), writeDecimal)
+	writeField(obj, "evMaxVoltage", value.EvMaxVoltage(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readAPNType reads a field of type APNType (Part 2, Datatypes 2.6).
 func readAPNType(parent *object, path string, raw json.RawMessage) (types.APNType, bool) {
 	obj, isObject := parent.child(path, raw, "APNType", "Datatypes 2.6")
@@ -331,6 +362,78 @@ func writeCertificateStatusType(out *jsonWriter, path string, value types.Certif
 	obj.end()
 }
 
+// readChargingLimitType reads a field of type ChargingLimitType (Part 2, Datatypes 2.13).
+func readChargingLimitType(parent *object, path string, raw json.RawMessage) (types.ChargingLimitType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingLimitType", "Datatypes 2.13")
+	if !isObject {
+		return types.ChargingLimitType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingLimitTypeFields{
+		ChargingLimitSource: required(obj, "chargingLimitSource", fromText("string[0..20]", types.NewString20)),
+		IsLocalGeneration:   optional(obj, "isLocalGeneration", boolean),
+		IsGridCritical:      optional(obj, "isGridCritical", boolean),
+		CustomData:          optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewChargingLimitType))
+}
+
+// writeChargingLimitType writes value, a ChargingLimitType (Part 2, Datatypes 2.13).
+func writeChargingLimitType(out *jsonWriter, path string, value types.ChargingLimitType) {
+	obj := out.object(path)
+	writeField(obj, "chargingLimitSource", value.ChargingLimitSource(), writeString[types.String20])
+	writeOptional(obj, "isLocalGeneration", value.IsLocalGeneration(), writeBoolean)
+	writeOptional(obj, "isGridCritical", value.IsGridCritical(), writeBoolean)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readChargingNeedsType reads a field of type ChargingNeedsType (Part 2, Datatypes 2.14).
+func readChargingNeedsType(parent *object, path string, raw json.RawMessage) (types.ChargingNeedsType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingNeedsType", "Datatypes 2.14")
+	if !isObject {
+		return types.ChargingNeedsType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingNeedsTypeFields{
+		RequestedEnergyTransfer: required(obj, "requestedEnergyTransfer", fromText("EnergyTransferModeEnumType", types.ParseEnergyTransferModeEnumType)),
+		AvailableEnergyTransfer: optionalList(obj, "availableEnergyTransfer", list("EnergyTransferModeEnumType", "0..*", 1, 0, fromText("EnergyTransferModeEnumType", types.ParseEnergyTransferModeEnumType))),
+		ControlMode:             optional(obj, "controlMode", fromText("ControlModeEnumType", types.ParseControlModeEnumType)),
+		MobilityNeedsMode:       optional(obj, "mobilityNeedsMode", fromText("MobilityNeedsModeEnumType", types.ParseMobilityNeedsModeEnumType)),
+		DepartureTime:           optional(obj, "departureTime", dateTime()),
+		V2xChargingParameters:   optional(obj, "v2xChargingParameters", readV2XChargingParametersType),
+		DcChargingParameters:    optional(obj, "dcChargingParameters", readDCChargingParametersType),
+		AcChargingParameters:    optional(obj, "acChargingParameters", readACChargingParametersType),
+		EvEnergyOffer:           optional(obj, "evEnergyOffer", readEVEnergyOfferType),
+		DerChargingParameters:   optional(obj, "derChargingParameters", readDERChargingParametersType),
+		CustomData:              optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewChargingNeedsType)
+}
+
+// writeChargingNeedsType writes value, a ChargingNeedsType (Part 2, Datatypes 2.14).
+func writeChargingNeedsType(out *jsonWriter, path string, value types.ChargingNeedsType) {
+	obj := out.object(path)
+	writeField(obj, "requestedEnergyTransfer", value.RequestedEnergyTransfer(), writeEnum[types.EnergyTransferModeEnumType])
+	writeOptionalList(obj, "availableEnergyTransfer", value.AvailableEnergyTransfer(), writeEnum[types.EnergyTransferModeEnumType])
+	writeOptional(obj, "controlMode", value.ControlMode(), writeEnum[types.ControlModeEnumType])
+	writeOptional(obj, "mobilityNeedsMode", value.MobilityNeedsMode(), writeEnum[types.MobilityNeedsModeEnumType])
+	writeOptional(obj, "departureTime", value.DepartureTime(), writeString[types.DateTime])
+	writeOptional(obj, "v2xChargingParameters", value.V2xChargingParameters(), writeV2XChargingParametersType)
+	writeOptional(obj, "dcChargingParameters", value.DcChargingParameters(), writeDCChargingParametersType)
+	writeOptional(obj, "acChargingParameters", value.AcChargingParameters(), writeACChargingParametersType)
+	writeOptional(obj, "evEnergyOffer", value.EvEnergyOffer(), writeEVEnergyOfferType)
+	writeOptional(obj, "derChargingParameters", value.DerChargingParameters(), writeDERChargingParametersType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readChargingPeriodType reads a field of type ChargingPeriodType (Part 2, Datatypes 2.15).
 func readChargingPeriodType(parent *object, path string, raw json.RawMessage) (types.ChargingPeriodType, bool) {
 	obj, isObject := parent.child(path, raw, "ChargingPeriodType", "Datatypes 2.15")
@@ -356,6 +459,37 @@ func writeChargingPeriodType(out *jsonWriter, path string, value types.ChargingP
 	writeOptional(obj, "tariffId", value.TariffId(), writeString[types.String60])
 	writeField(obj, "startPeriod", value.StartPeriod(), writeString[types.DateTime])
 	writeOptionalList(obj, "dimensions", value.Dimensions(), writeCostDimensionType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readChargingProfileCriterionType reads a field of type ChargingProfileCriterionType (Part 2, Datatypes 2.16).
+func readChargingProfileCriterionType(parent *object, path string, raw json.RawMessage) (types.ChargingProfileCriterionType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingProfileCriterionType", "Datatypes 2.16")
+	if !isObject {
+		return types.ChargingProfileCriterionType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingProfileCriterionTypeFields{
+		ChargingProfilePurpose: optional(obj, "chargingProfilePurpose", fromText("ChargingProfilePurposeEnumType", types.ParseChargingProfilePurposeEnumType)),
+		StackLevel:             optional(obj, "stackLevel", integer),
+		ChargingProfileId:      optionalList(obj, "chargingProfileId", list("integer", "0..*", 1, 0, integer)),
+		ChargingLimitSource:    optionalList(obj, "chargingLimitSource", list("string[0..20]", "0..4", 1, 4, fromText("string[0..20]", types.NewString20))),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewChargingProfileCriterionType)
+}
+
+// writeChargingProfileCriterionType writes value, a ChargingProfileCriterionType (Part 2, Datatypes 2.16).
+func writeChargingProfileCriterionType(out *jsonWriter, path string, value types.ChargingProfileCriterionType) {
+	obj := out.object(path)
+	writeOptional(obj, "chargingProfilePurpose", value.ChargingProfilePurpose(), writeEnum[types.ChargingProfilePurposeEnumType])
+	writeOptional(obj, "stackLevel", value.StackLevel(), writeInteger)
+	writeOptionalList(obj, "chargingProfileId", value.ChargingProfileId(), writeInteger)
+	writeOptionalList(obj, "chargingLimitSource", value.ChargingLimitSource(), writeString[types.String20])
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -529,6 +663,53 @@ func writeChargingScheduleType(out *jsonWriter, path string, value types.Chargin
 	obj.end()
 }
 
+// readChargingScheduleUpdateType reads a field of type ChargingScheduleUpdateType (Part 2, Datatypes 2.20).
+func readChargingScheduleUpdateType(parent *object, path string, raw json.RawMessage) (types.ChargingScheduleUpdateType, bool) {
+	obj, isObject := parent.child(path, raw, "ChargingScheduleUpdateType", "Datatypes 2.20")
+	if !isObject {
+		return types.ChargingScheduleUpdateType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ChargingScheduleUpdateTypeFields{
+		Limit:              optional(obj, "limit", decimal),
+		LimitL2:            optional(obj, "limit_L2", decimal),
+		LimitL3:            optional(obj, "limit_L3", decimal),
+		DischargeLimit:     optional(obj, "dischargeLimit", decimal),
+		DischargeLimitL2:   optional(obj, "dischargeLimit_L2", decimal),
+		DischargeLimitL3:   optional(obj, "dischargeLimit_L3", decimal),
+		Setpoint:           optional(obj, "setpoint", decimal),
+		SetpointL2:         optional(obj, "setpoint_L2", decimal),
+		SetpointL3:         optional(obj, "setpoint_L3", decimal),
+		SetpointReactive:   optional(obj, "setpointReactive", decimal),
+		SetpointReactiveL2: optional(obj, "setpointReactive_L2", decimal),
+		SetpointReactiveL3: optional(obj, "setpointReactive_L3", decimal),
+		CustomData:         optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewChargingScheduleUpdateType)
+}
+
+// writeChargingScheduleUpdateType writes value, a ChargingScheduleUpdateType (Part 2, Datatypes 2.20).
+func writeChargingScheduleUpdateType(out *jsonWriter, path string, value types.ChargingScheduleUpdateType) {
+	obj := out.object(path)
+	writeOptional(obj, "limit", value.Limit(), writeDecimal)
+	writeOptional(obj, "limit_L2", value.LimitL2(), writeDecimal)
+	writeOptional(obj, "limit_L3", value.LimitL3(), writeDecimal)
+	writeOptional(obj, "dischargeLimit", value.DischargeLimit(), writeDecimal)
+	writeOptional(obj, "dischargeLimit_L2", value.DischargeLimitL2(), writeDecimal)
+	writeOptional(obj, "dischargeLimit_L3", value.DischargeLimitL3(), writeDecimal)
+	writeOptional(obj, "setpoint", value.Setpoint(), writeDecimal)
+	writeOptional(obj, "setpoint_L2", value.SetpointL2(), writeDecimal)
+	writeOptional(obj, "setpoint_L3", value.SetpointL3(), writeDecimal)
+	writeOptional(obj, "setpointReactive", value.SetpointReactive(), writeDecimal)
+	writeOptional(obj, "setpointReactive_L2", value.SetpointReactiveL2(), writeDecimal)
+	writeOptional(obj, "setpointReactive_L3", value.SetpointReactiveL3(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readChargingStationType reads a field of type ChargingStationType (Part 2, Datatypes 2.21).
 func readChargingStationType(parent *object, path string, raw json.RawMessage) (types.ChargingStationType, bool) {
 	obj, isObject := parent.child(path, raw, "ChargingStationType", "Datatypes 2.21")
@@ -558,6 +739,35 @@ func writeChargingStationType(out *jsonWriter, path string, value types.Charging
 	writeField(obj, "vendorName", value.VendorName(), writeString[types.String50])
 	writeOptional(obj, "firmwareVersion", value.FirmwareVersion(), writeString[types.String50])
 	writeOptional(obj, "modem", value.Modem(), writeModemType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readClearChargingProfileType reads a field of type ClearChargingProfileType (Part 2, Datatypes 2.22).
+func readClearChargingProfileType(parent *object, path string, raw json.RawMessage) (types.ClearChargingProfileType, bool) {
+	obj, isObject := parent.child(path, raw, "ClearChargingProfileType", "Datatypes 2.22")
+	if !isObject {
+		return types.ClearChargingProfileType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.ClearChargingProfileTypeFields{
+		EvseId:                 optional(obj, "evseId", integer),
+		ChargingProfilePurpose: optional(obj, "chargingProfilePurpose", fromText("ChargingProfilePurposeEnumType", types.ParseChargingProfilePurposeEnumType)),
+		StackLevel:             optional(obj, "stackLevel", integer),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewClearChargingProfileType)
+}
+
+// writeClearChargingProfileType writes value, a ClearChargingProfileType (Part 2, Datatypes 2.22).
+func writeClearChargingProfileType(out *jsonWriter, path string, value types.ClearChargingProfileType) {
+	obj := out.object(path)
+	writeOptional(obj, "evseId", value.EvseId(), writeInteger)
+	writeOptional(obj, "chargingProfilePurpose", value.ChargingProfilePurpose(), writeEnum[types.ChargingProfilePurposeEnumType])
+	writeOptional(obj, "stackLevel", value.StackLevel(), writeInteger)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -676,6 +886,39 @@ func writeComponentVariableType(out *jsonWriter, path string, value types.Compon
 	obj.end()
 }
 
+// readCompositeScheduleType reads a field of type CompositeScheduleType (Part 2, Datatypes 2.27).
+func readCompositeScheduleType(parent *object, path string, raw json.RawMessage) (types.CompositeScheduleType, bool) {
+	obj, isObject := parent.child(path, raw, "CompositeScheduleType", "Datatypes 2.27")
+	if !isObject {
+		return types.CompositeScheduleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.CompositeScheduleTypeFields{
+		EvseId:                 required(obj, "evseId", integer),
+		Duration:               required(obj, "duration", integer),
+		ScheduleStart:          required(obj, "scheduleStart", dateTime()),
+		ChargingRateUnit:       required(obj, "chargingRateUnit", fromText("ChargingRateUnitEnumType", types.ParseChargingRateUnitEnumType)),
+		ChargingSchedulePeriod: required(obj, "chargingSchedulePeriod", list("ChargingSchedulePeriodType", "1..*", 1, 0, readChargingSchedulePeriodType)),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewCompositeScheduleType)
+}
+
+// writeCompositeScheduleType writes value, a CompositeScheduleType (Part 2, Datatypes 2.27).
+func writeCompositeScheduleType(out *jsonWriter, path string, value types.CompositeScheduleType) {
+	obj := out.object(path)
+	writeField(obj, "evseId", value.EvseId(), writeInteger)
+	writeField(obj, "duration", value.Duration(), writeInteger)
+	writeField(obj, "scheduleStart", value.ScheduleStart(), writeString[types.DateTime])
+	writeField(obj, "chargingRateUnit", value.ChargingRateUnit(), writeEnum[types.ChargingRateUnitEnumType])
+	writeList(obj, "chargingSchedulePeriod", value.ChargingSchedulePeriod(), writeChargingSchedulePeriodType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
 // readConsumptionCostType reads a field of type ConsumptionCostType (Part 2, Datatypes 2.29).
 func readConsumptionCostType(parent *object, path string, raw json.RawMessage) (types.ConsumptionCostType, bool) {
 	obj, isObject := parent.child(path, raw, "ConsumptionCostType", "Datatypes 2.29")
@@ -788,6 +1031,316 @@ func writeCostType(out *jsonWriter, path string, value types.CostType) {
 	writeField(obj, "costKind", value.CostKind(), writeEnum[types.CostKindEnumType])
 	writeField(obj, "amount", value.Amount(), writeInteger)
 	writeOptional(obj, "amountMultiplier", value.AmountMultiplier(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readDCChargingParametersType reads a field of type DCChargingParametersType (Part 2, Datatypes 2.33).
+func readDCChargingParametersType(parent *object, path string, raw json.RawMessage) (types.DCChargingParametersType, bool) {
+	obj, isObject := parent.child(path, raw, "DCChargingParametersType", "Datatypes 2.33")
+	if !isObject {
+		return types.DCChargingParametersType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.DCChargingParametersTypeFields{
+		EvMaxCurrent:     required(obj, "evMaxCurrent", decimal),
+		EvMaxVoltage:     required(obj, "evMaxVoltage", decimal),
+		EvMaxPower:       optional(obj, "evMaxPower", decimal),
+		EvEnergyCapacity: optional(obj, "evEnergyCapacity", decimal),
+		EnergyAmount:     optional(obj, "energyAmount", decimal),
+		StateOfCharge:    optional(obj, "stateOfCharge", integer),
+		FullSoC:          optional(obj, "fullSoC", integer),
+		BulkSoC:          optional(obj, "bulkSoC", integer),
+		CustomData:       optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewDCChargingParametersType)
+}
+
+// writeDCChargingParametersType writes value, a DCChargingParametersType (Part 2, Datatypes 2.33).
+func writeDCChargingParametersType(out *jsonWriter, path string, value types.DCChargingParametersType) {
+	obj := out.object(path)
+	writeField(obj, "evMaxCurrent", value.EvMaxCurrent(), writeDecimal)
+	writeField(obj, "evMaxVoltage", value.EvMaxVoltage(), writeDecimal)
+	writeOptional(obj, "evMaxPower", value.EvMaxPower(), writeDecimal)
+	writeOptional(obj, "evEnergyCapacity", value.EvEnergyCapacity(), writeDecimal)
+	writeOptional(obj, "energyAmount", value.EnergyAmount(), writeDecimal)
+	writeOptional(obj, "stateOfCharge", value.StateOfCharge(), writeInteger)
+	writeOptional(obj, "fullSoC", value.FullSoC(), writeInteger)
+	writeOptional(obj, "bulkSoC", value.BulkSoC(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readDERChargingParametersType reads a field of type DERChargingParametersType (Part 2, Datatypes 2.34).
+func readDERChargingParametersType(parent *object, path string, raw json.RawMessage) (types.DERChargingParametersType, bool) {
+	obj, isObject := parent.child(path, raw, "DERChargingParametersType", "Datatypes 2.34")
+	if !isObject {
+		return types.DERChargingParametersType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.DERChargingParametersTypeFields{
+		EvSupportedDERControl:                  optionalList(obj, "evSupportedDERControl", list("DERControlEnumType", "0..*", 1, 0, fromText("DERControlEnumType", types.ParseDERControlEnumType))),
+		EvOverExcitedMaxDischargePower:         optional(obj, "evOverExcitedMaxDischargePower", decimal),
+		EvOverExcitedPowerFactor:               optional(obj, "evOverExcitedPowerFactor", decimal),
+		EvUnderExcitedMaxDischargePower:        optional(obj, "evUnderExcitedMaxDischargePower", decimal),
+		EvUnderExcitedPowerFactor:              optional(obj, "evUnderExcitedPowerFactor", decimal),
+		MaxApparentPower:                       optional(obj, "maxApparentPower", decimal),
+		MaxChargeApparentPower:                 optional(obj, "maxChargeApparentPower", decimal),
+		MaxChargeApparentPowerL2:               optional(obj, "maxChargeApparentPower_L2", decimal),
+		MaxChargeApparentPowerL3:               optional(obj, "maxChargeApparentPower_L3", decimal),
+		MaxDischargeApparentPower:              optional(obj, "maxDischargeApparentPower", decimal),
+		MaxDischargeApparentPowerL2:            optional(obj, "maxDischargeApparentPower_L2", decimal),
+		MaxDischargeApparentPowerL3:            optional(obj, "maxDischargeApparentPower_L3", decimal),
+		MaxChargeReactivePower:                 optional(obj, "maxChargeReactivePower", decimal),
+		MaxChargeReactivePowerL2:               optional(obj, "maxChargeReactivePower_L2", decimal),
+		MaxChargeReactivePowerL3:               optional(obj, "maxChargeReactivePower_L3", decimal),
+		MinChargeReactivePower:                 optional(obj, "minChargeReactivePower", decimal),
+		MinChargeReactivePowerL2:               optional(obj, "minChargeReactivePower_L2", decimal),
+		MinChargeReactivePowerL3:               optional(obj, "minChargeReactivePower_L3", decimal),
+		MaxDischargeReactivePower:              optional(obj, "maxDischargeReactivePower", decimal),
+		MaxDischargeReactivePowerL2:            optional(obj, "maxDischargeReactivePower_L2", decimal),
+		MaxDischargeReactivePowerL3:            optional(obj, "maxDischargeReactivePower_L3", decimal),
+		MinDischargeReactivePower:              optional(obj, "minDischargeReactivePower", decimal),
+		MinDischargeReactivePowerL2:            optional(obj, "minDischargeReactivePower_L2", decimal),
+		MinDischargeReactivePowerL3:            optional(obj, "minDischargeReactivePower_L3", decimal),
+		NominalVoltage:                         optional(obj, "nominalVoltage", decimal),
+		NominalVoltageOffset:                   optional(obj, "nominalVoltageOffset", decimal),
+		MaxNominalVoltage:                      optional(obj, "maxNominalVoltage", decimal),
+		MinNominalVoltage:                      optional(obj, "minNominalVoltage", decimal),
+		EvInverterManufacturer:                 optional(obj, "evInverterManufacturer", fromText("string[0..50]", types.NewString50)),
+		EvInverterModel:                        optional(obj, "evInverterModel", fromText("string[0..50]", types.NewString50)),
+		EvInverterSerialNumber:                 optional(obj, "evInverterSerialNumber", fromText("string[0..50]", types.NewString50)),
+		EvInverterSwVersion:                    optional(obj, "evInverterSwVersion", fromText("string[0..50]", types.NewString50)),
+		EvInverterHwVersion:                    optional(obj, "evInverterHwVersion", fromText("string[0..50]", types.NewString50)),
+		EvIslandingDetectionMethod:             optionalList(obj, "evIslandingDetectionMethod", list("IslandingDetectionEnumType", "0..*", 1, 0, fromText("IslandingDetectionEnumType", types.ParseIslandingDetectionEnumType))),
+		EvIslandingTripTime:                    optional(obj, "evIslandingTripTime", decimal),
+		EvMaximumLevel1DCInjection:             optional(obj, "evMaximumLevel1DCInjection", decimal),
+		EvDurationLevel1DCInjection:            optional(obj, "evDurationLevel1DCInjection", decimal),
+		EvMaximumLevel2DCInjection:             optional(obj, "evMaximumLevel2DCInjection", decimal),
+		EvDurationLevel2DCInjection:            optional(obj, "evDurationLevel2DCInjection", decimal),
+		EvReactiveSusceptance:                  optional(obj, "evReactiveSusceptance", decimal),
+		EvSessionTotalDischargeEnergyAvailable: optional(obj, "evSessionTotalDischargeEnergyAvailable", decimal),
+		CustomData:                             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewDERChargingParametersType)
+}
+
+// writeDERChargingParametersType writes value, a DERChargingParametersType (Part 2, Datatypes 2.34).
+func writeDERChargingParametersType(out *jsonWriter, path string, value types.DERChargingParametersType) {
+	obj := out.object(path)
+	writeOptionalList(obj, "evSupportedDERControl", value.EvSupportedDERControl(), writeEnum[types.DERControlEnumType])
+	writeOptional(obj, "evOverExcitedMaxDischargePower", value.EvOverExcitedMaxDischargePower(), writeDecimal)
+	writeOptional(obj, "evOverExcitedPowerFactor", value.EvOverExcitedPowerFactor(), writeDecimal)
+	writeOptional(obj, "evUnderExcitedMaxDischargePower", value.EvUnderExcitedMaxDischargePower(), writeDecimal)
+	writeOptional(obj, "evUnderExcitedPowerFactor", value.EvUnderExcitedPowerFactor(), writeDecimal)
+	writeOptional(obj, "maxApparentPower", value.MaxApparentPower(), writeDecimal)
+	writeOptional(obj, "maxChargeApparentPower", value.MaxChargeApparentPower(), writeDecimal)
+	writeOptional(obj, "maxChargeApparentPower_L2", value.MaxChargeApparentPowerL2(), writeDecimal)
+	writeOptional(obj, "maxChargeApparentPower_L3", value.MaxChargeApparentPowerL3(), writeDecimal)
+	writeOptional(obj, "maxDischargeApparentPower", value.MaxDischargeApparentPower(), writeDecimal)
+	writeOptional(obj, "maxDischargeApparentPower_L2", value.MaxDischargeApparentPowerL2(), writeDecimal)
+	writeOptional(obj, "maxDischargeApparentPower_L3", value.MaxDischargeApparentPowerL3(), writeDecimal)
+	writeOptional(obj, "maxChargeReactivePower", value.MaxChargeReactivePower(), writeDecimal)
+	writeOptional(obj, "maxChargeReactivePower_L2", value.MaxChargeReactivePowerL2(), writeDecimal)
+	writeOptional(obj, "maxChargeReactivePower_L3", value.MaxChargeReactivePowerL3(), writeDecimal)
+	writeOptional(obj, "minChargeReactivePower", value.MinChargeReactivePower(), writeDecimal)
+	writeOptional(obj, "minChargeReactivePower_L2", value.MinChargeReactivePowerL2(), writeDecimal)
+	writeOptional(obj, "minChargeReactivePower_L3", value.MinChargeReactivePowerL3(), writeDecimal)
+	writeOptional(obj, "maxDischargeReactivePower", value.MaxDischargeReactivePower(), writeDecimal)
+	writeOptional(obj, "maxDischargeReactivePower_L2", value.MaxDischargeReactivePowerL2(), writeDecimal)
+	writeOptional(obj, "maxDischargeReactivePower_L3", value.MaxDischargeReactivePowerL3(), writeDecimal)
+	writeOptional(obj, "minDischargeReactivePower", value.MinDischargeReactivePower(), writeDecimal)
+	writeOptional(obj, "minDischargeReactivePower_L2", value.MinDischargeReactivePowerL2(), writeDecimal)
+	writeOptional(obj, "minDischargeReactivePower_L3", value.MinDischargeReactivePowerL3(), writeDecimal)
+	writeOptional(obj, "nominalVoltage", value.NominalVoltage(), writeDecimal)
+	writeOptional(obj, "nominalVoltageOffset", value.NominalVoltageOffset(), writeDecimal)
+	writeOptional(obj, "maxNominalVoltage", value.MaxNominalVoltage(), writeDecimal)
+	writeOptional(obj, "minNominalVoltage", value.MinNominalVoltage(), writeDecimal)
+	writeOptional(obj, "evInverterManufacturer", value.EvInverterManufacturer(), writeString[types.String50])
+	writeOptional(obj, "evInverterModel", value.EvInverterModel(), writeString[types.String50])
+	writeOptional(obj, "evInverterSerialNumber", value.EvInverterSerialNumber(), writeString[types.String50])
+	writeOptional(obj, "evInverterSwVersion", value.EvInverterSwVersion(), writeString[types.String50])
+	writeOptional(obj, "evInverterHwVersion", value.EvInverterHwVersion(), writeString[types.String50])
+	writeOptionalList(obj, "evIslandingDetectionMethod", value.EvIslandingDetectionMethod(), writeEnum[types.IslandingDetectionEnumType])
+	writeOptional(obj, "evIslandingTripTime", value.EvIslandingTripTime(), writeDecimal)
+	writeOptional(obj, "evMaximumLevel1DCInjection", value.EvMaximumLevel1DCInjection(), writeDecimal)
+	writeOptional(obj, "evDurationLevel1DCInjection", value.EvDurationLevel1DCInjection(), writeDecimal)
+	writeOptional(obj, "evMaximumLevel2DCInjection", value.EvMaximumLevel2DCInjection(), writeDecimal)
+	writeOptional(obj, "evDurationLevel2DCInjection", value.EvDurationLevel2DCInjection(), writeDecimal)
+	writeOptional(obj, "evReactiveSusceptance", value.EvReactiveSusceptance(), writeDecimal)
+	writeOptional(obj, "evSessionTotalDischargeEnergyAvailable", value.EvSessionTotalDischargeEnergyAvailable(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEVAbsolutePriceScheduleEntryType reads a field of type EVAbsolutePriceScheduleEntryType (Part 2, Datatypes 2.40).
+func readEVAbsolutePriceScheduleEntryType(parent *object, path string, raw json.RawMessage) (types.EVAbsolutePriceScheduleEntryType, bool) {
+	obj, isObject := parent.child(path, raw, "EVAbsolutePriceScheduleEntryType", "Datatypes 2.40")
+	if !isObject {
+		return types.EVAbsolutePriceScheduleEntryType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EVAbsolutePriceScheduleEntryTypeFields{
+		Duration:    required(obj, "duration", integer),
+		EvPriceRule: required(obj, "evPriceRule", list("EVPriceRuleType", "1..8", 1, 8, readEVPriceRuleType)),
+		CustomData:  optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEVAbsolutePriceScheduleEntryType)
+}
+
+// writeEVAbsolutePriceScheduleEntryType writes value, a EVAbsolutePriceScheduleEntryType (Part 2, Datatypes 2.40).
+func writeEVAbsolutePriceScheduleEntryType(out *jsonWriter, path string, value types.EVAbsolutePriceScheduleEntryType) {
+	obj := out.object(path)
+	writeField(obj, "duration", value.Duration(), writeInteger)
+	writeList(obj, "evPriceRule", value.EvPriceRule(), writeEVPriceRuleType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEVAbsolutePriceScheduleType reads a field of type EVAbsolutePriceScheduleType (Part 2, Datatypes 2.41).
+func readEVAbsolutePriceScheduleType(parent *object, path string, raw json.RawMessage) (types.EVAbsolutePriceScheduleType, bool) {
+	obj, isObject := parent.child(path, raw, "EVAbsolutePriceScheduleType", "Datatypes 2.41")
+	if !isObject {
+		return types.EVAbsolutePriceScheduleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EVAbsolutePriceScheduleTypeFields{
+		TimeAnchor:                     required(obj, "timeAnchor", dateTime()),
+		Currency:                       required(obj, "currency", fromText("string[0..3]", types.NewString3)),
+		PriceAlgorithm:                 required(obj, "priceAlgorithm", fromText("string[0..2000]", types.NewString2000)),
+		EvAbsolutePriceScheduleEntries: required(obj, "evAbsolutePriceScheduleEntries", list("EVAbsolutePriceScheduleEntryType", "1..1024", 1, 1024, readEVAbsolutePriceScheduleEntryType)),
+		CustomData:                     optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEVAbsolutePriceScheduleType)
+}
+
+// writeEVAbsolutePriceScheduleType writes value, a EVAbsolutePriceScheduleType (Part 2, Datatypes 2.41).
+func writeEVAbsolutePriceScheduleType(out *jsonWriter, path string, value types.EVAbsolutePriceScheduleType) {
+	obj := out.object(path)
+	writeField(obj, "timeAnchor", value.TimeAnchor(), writeString[types.DateTime])
+	writeField(obj, "currency", value.Currency(), writeString[types.String3])
+	writeField(obj, "priceAlgorithm", value.PriceAlgorithm(), writeString[types.String2000])
+	writeList(obj, "evAbsolutePriceScheduleEntries", value.EvAbsolutePriceScheduleEntries(), writeEVAbsolutePriceScheduleEntryType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEVEnergyOfferType reads a field of type EVEnergyOfferType (Part 2, Datatypes 2.42).
+func readEVEnergyOfferType(parent *object, path string, raw json.RawMessage) (types.EVEnergyOfferType, bool) {
+	obj, isObject := parent.child(path, raw, "EVEnergyOfferType", "Datatypes 2.42")
+	if !isObject {
+		return types.EVEnergyOfferType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EVEnergyOfferTypeFields{
+		EvPowerSchedule:         required(obj, "evPowerSchedule", readEVPowerScheduleType),
+		EvAbsolutePriceSchedule: optional(obj, "evAbsolutePriceSchedule", readEVAbsolutePriceScheduleType),
+		CustomData:              optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEVEnergyOfferType)
+}
+
+// writeEVEnergyOfferType writes value, a EVEnergyOfferType (Part 2, Datatypes 2.42).
+func writeEVEnergyOfferType(out *jsonWriter, path string, value types.EVEnergyOfferType) {
+	obj := out.object(path)
+	writeField(obj, "evPowerSchedule", value.EvPowerSchedule(), writeEVPowerScheduleType)
+	writeOptional(obj, "evAbsolutePriceSchedule", value.EvAbsolutePriceSchedule(), writeEVAbsolutePriceScheduleType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEVPowerScheduleEntryType reads a field of type EVPowerScheduleEntryType (Part 2, Datatypes 2.44).
+func readEVPowerScheduleEntryType(parent *object, path string, raw json.RawMessage) (types.EVPowerScheduleEntryType, bool) {
+	obj, isObject := parent.child(path, raw, "EVPowerScheduleEntryType", "Datatypes 2.44")
+	if !isObject {
+		return types.EVPowerScheduleEntryType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EVPowerScheduleEntryTypeFields{
+		Duration:   required(obj, "duration", integer),
+		Power:      required(obj, "power", decimal),
+		CustomData: optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewEVPowerScheduleEntryType))
+}
+
+// writeEVPowerScheduleEntryType writes value, a EVPowerScheduleEntryType (Part 2, Datatypes 2.44).
+func writeEVPowerScheduleEntryType(out *jsonWriter, path string, value types.EVPowerScheduleEntryType) {
+	obj := out.object(path)
+	writeField(obj, "duration", value.Duration(), writeInteger)
+	writeField(obj, "power", value.Power(), writeDecimal)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEVPowerScheduleType reads a field of type EVPowerScheduleType (Part 2, Datatypes 2.45).
+func readEVPowerScheduleType(parent *object, path string, raw json.RawMessage) (types.EVPowerScheduleType, bool) {
+	obj, isObject := parent.child(path, raw, "EVPowerScheduleType", "Datatypes 2.45")
+	if !isObject {
+		return types.EVPowerScheduleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EVPowerScheduleTypeFields{
+		TimeAnchor:             required(obj, "timeAnchor", dateTime()),
+		EvPowerScheduleEntries: required(obj, "evPowerScheduleEntries", list("EVPowerScheduleEntryType", "1..1024", 1, 1024, readEVPowerScheduleEntryType)),
+		CustomData:             optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewEVPowerScheduleType)
+}
+
+// writeEVPowerScheduleType writes value, a EVPowerScheduleType (Part 2, Datatypes 2.45).
+func writeEVPowerScheduleType(out *jsonWriter, path string, value types.EVPowerScheduleType) {
+	obj := out.object(path)
+	writeField(obj, "timeAnchor", value.TimeAnchor(), writeString[types.DateTime])
+	writeList(obj, "evPowerScheduleEntries", value.EvPowerScheduleEntries(), writeEVPowerScheduleEntryType)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readEVPriceRuleType reads a field of type EVPriceRuleType (Part 2, Datatypes 2.46).
+func readEVPriceRuleType(parent *object, path string, raw json.RawMessage) (types.EVPriceRuleType, bool) {
+	obj, isObject := parent.child(path, raw, "EVPriceRuleType", "Datatypes 2.46")
+	if !isObject {
+		return types.EVPriceRuleType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.EVPriceRuleTypeFields{
+		EnergyFee:       required(obj, "energyFee", decimal),
+		PowerRangeStart: required(obj, "powerRangeStart", decimal),
+		CustomData:      optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, alwaysValid(types.NewEVPriceRuleType))
+}
+
+// writeEVPriceRuleType writes value, a EVPriceRuleType (Part 2, Datatypes 2.46).
+func writeEVPriceRuleType(out *jsonWriter, path string, value types.EVPriceRuleType) {
+	obj := out.object(path)
+	writeField(obj, "energyFee", value.EnergyFee(), writeDecimal)
+	writeField(obj, "powerRangeStart", value.PowerRangeStart(), writeDecimal)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }
@@ -2464,6 +3017,77 @@ func writeUnitOfMeasureType(out *jsonWriter, path string, value types.UnitOfMeas
 	obj := out.object(path)
 	writeOptional(obj, "unit", value.Unit(), writeString[types.String20])
 	writeOptional(obj, "multiplier", value.Multiplier(), writeInteger)
+	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
+	obj.end()
+}
+
+// readV2XChargingParametersType reads a field of type V2XChargingParametersType (Part 2, Datatypes 2.113).
+func readV2XChargingParametersType(parent *object, path string, raw json.RawMessage) (types.V2XChargingParametersType, bool) {
+	obj, isObject := parent.child(path, raw, "V2XChargingParametersType", "Datatypes 2.113")
+	if !isObject {
+		return types.V2XChargingParametersType{}, false
+	}
+
+	before := obj.dec.count()
+	fields := types.V2XChargingParametersTypeFields{
+		MinChargePower:        optional(obj, "minChargePower", decimal),
+		MinChargePowerL2:      optional(obj, "minChargePower_L2", decimal),
+		MinChargePowerL3:      optional(obj, "minChargePower_L3", decimal),
+		MaxChargePower:        optional(obj, "maxChargePower", decimal),
+		MaxChargePowerL2:      optional(obj, "maxChargePower_L2", decimal),
+		MaxChargePowerL3:      optional(obj, "maxChargePower_L3", decimal),
+		MinDischargePower:     optional(obj, "minDischargePower", decimal),
+		MinDischargePowerL2:   optional(obj, "minDischargePower_L2", decimal),
+		MinDischargePowerL3:   optional(obj, "minDischargePower_L3", decimal),
+		MaxDischargePower:     optional(obj, "maxDischargePower", decimal),
+		MaxDischargePowerL2:   optional(obj, "maxDischargePower_L2", decimal),
+		MaxDischargePowerL3:   optional(obj, "maxDischargePower_L3", decimal),
+		MinChargeCurrent:      optional(obj, "minChargeCurrent", decimal),
+		MaxChargeCurrent:      optional(obj, "maxChargeCurrent", decimal),
+		MinDischargeCurrent:   optional(obj, "minDischargeCurrent", decimal),
+		MaxDischargeCurrent:   optional(obj, "maxDischargeCurrent", decimal),
+		MinVoltage:            optional(obj, "minVoltage", decimal),
+		MaxVoltage:            optional(obj, "maxVoltage", decimal),
+		EvTargetEnergyRequest: optional(obj, "evTargetEnergyRequest", decimal),
+		EvMinEnergyRequest:    optional(obj, "evMinEnergyRequest", decimal),
+		EvMaxEnergyRequest:    optional(obj, "evMaxEnergyRequest", decimal),
+		EvMinV2XEnergyRequest: optional(obj, "evMinV2XEnergyRequest", decimal),
+		EvMaxV2XEnergyRequest: optional(obj, "evMaxV2XEnergyRequest", decimal),
+		TargetSoC:             optional(obj, "targetSoC", integer),
+		CustomData:            optional(obj, "customData", customData),
+	}
+	obj.finish()
+
+	return buildClass(obj, before, fields, types.NewV2XChargingParametersType)
+}
+
+// writeV2XChargingParametersType writes value, a V2XChargingParametersType (Part 2, Datatypes 2.113).
+func writeV2XChargingParametersType(out *jsonWriter, path string, value types.V2XChargingParametersType) {
+	obj := out.object(path)
+	writeOptional(obj, "minChargePower", value.MinChargePower(), writeDecimal)
+	writeOptional(obj, "minChargePower_L2", value.MinChargePowerL2(), writeDecimal)
+	writeOptional(obj, "minChargePower_L3", value.MinChargePowerL3(), writeDecimal)
+	writeOptional(obj, "maxChargePower", value.MaxChargePower(), writeDecimal)
+	writeOptional(obj, "maxChargePower_L2", value.MaxChargePowerL2(), writeDecimal)
+	writeOptional(obj, "maxChargePower_L3", value.MaxChargePowerL3(), writeDecimal)
+	writeOptional(obj, "minDischargePower", value.MinDischargePower(), writeDecimal)
+	writeOptional(obj, "minDischargePower_L2", value.MinDischargePowerL2(), writeDecimal)
+	writeOptional(obj, "minDischargePower_L3", value.MinDischargePowerL3(), writeDecimal)
+	writeOptional(obj, "maxDischargePower", value.MaxDischargePower(), writeDecimal)
+	writeOptional(obj, "maxDischargePower_L2", value.MaxDischargePowerL2(), writeDecimal)
+	writeOptional(obj, "maxDischargePower_L3", value.MaxDischargePowerL3(), writeDecimal)
+	writeOptional(obj, "minChargeCurrent", value.MinChargeCurrent(), writeDecimal)
+	writeOptional(obj, "maxChargeCurrent", value.MaxChargeCurrent(), writeDecimal)
+	writeOptional(obj, "minDischargeCurrent", value.MinDischargeCurrent(), writeDecimal)
+	writeOptional(obj, "maxDischargeCurrent", value.MaxDischargeCurrent(), writeDecimal)
+	writeOptional(obj, "minVoltage", value.MinVoltage(), writeDecimal)
+	writeOptional(obj, "maxVoltage", value.MaxVoltage(), writeDecimal)
+	writeOptional(obj, "evTargetEnergyRequest", value.EvTargetEnergyRequest(), writeDecimal)
+	writeOptional(obj, "evMinEnergyRequest", value.EvMinEnergyRequest(), writeDecimal)
+	writeOptional(obj, "evMaxEnergyRequest", value.EvMaxEnergyRequest(), writeDecimal)
+	writeOptional(obj, "evMinV2XEnergyRequest", value.EvMinV2XEnergyRequest(), writeDecimal)
+	writeOptional(obj, "evMaxV2XEnergyRequest", value.EvMaxV2XEnergyRequest(), writeDecimal)
+	writeOptional(obj, "targetSoC", value.TargetSoC(), writeInteger)
 	writeOptional(obj, "customData", value.CustomData(), writeCustomData)
 	obj.end()
 }

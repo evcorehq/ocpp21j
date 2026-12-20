@@ -75,6 +75,15 @@ with the section names of Conventional Changelog. The project follows
   GetPeriodicEventStream, NotifyDERAlarm, NotifyDERStartStop,
   NotifyPeriodicEventStream, OpenPeriodicEventStream, ReportDERControl,
   RequestBatterySwap and SetDERControl. ([#12])
+- Signed messages (section 7): `Sign` wraps a `Call` or a `Send` in a
+  signed message with the Action `<Action>-Signed` and a Flattened JWS
+  JSON Serialization as its Payload, signed with ES256, RS256 or RS384
+  (`SignatureAlgorithm`, section 7.3) and with the optional `x5t#S256`
+  header (section 7.4). `ExtractSigned` returns the encapsulated message and
+  its `Signature`, and `Signature.Verify` checks it; a bad signature wraps
+  `ErrInvalidSignature`. `Action.IsSigned` reports a signed Action. Only a
+  CALL and a SEND can be signed, because the spec gives no format for a
+  signed CALLRESULT. ([#13])
 
 ### Documentation
 
@@ -102,3 +111,4 @@ with the section names of Conventional Changelog. The project follows
 [#10]: https://github.com/evcorehq/ocpp21j/pull/10
 [#11]: https://github.com/evcorehq/ocpp21j/pull/11
 [#12]: https://github.com/evcorehq/ocpp21j/pull/12
+[#13]: https://github.com/evcorehq/ocpp21j/pull/13

@@ -166,6 +166,37 @@ each fault to an ErrorCode of Table 9:
 
 `customData` takes any field next to `vendorId` (section 9).
 
+### Sign and verify a message
+
+```go
+// key is a crypto.Signer: a P-256 ECDSA key for ES256, or an RSA key of
+// 2048 bits or more for RS256 and RS384 (section 7.3). certificate holds
+// its public key and gives the "x5t#S256" header (section 7.4); nil
+// leaves it out.
+signed, err := ocpp21j.Sign(call, ocpp21j.SignatureAlgorithmES256, key, certificate)
+if err != nil {
+    return err
+}
+// [2,"19223201","BootNotification-Signed",{"protected":"...","payload":"...","signature":"..."}]
+
+// On receipt: Action().IsSigned() tells a signed CALL or SEND apart.
+normal, signature, err := ocpp21j.ExtractSigned(message)
+if err != nil {
+    return err
+}
+// Section 7.2: checking the signature is optional.
+if err := signature.Verify(publicKey); err != nil {
+    // errors.Is(err, ocpp21j.ErrInvalidSignature)
+}
+```
+
+Section 7 leaves three points open. The signed message keeps the 4 elements
+of section 4.2 (no `{<Extension>}` element). Only a `CALL` and a `SEND` can
+be signed, because a `CALLRESULT` has no Action to append "-Signed" to. The
+header field keeps the spelling `OCPPMessageTypedId` of section 7.1: `Sign`
+writes the Message Type Number, and `ExtractSigned` accepts the Message Type
+Number or the MessageId. The package doc lists the details.
+
 ### Check the Charging Station identity
 
 ```go

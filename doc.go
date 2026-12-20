@@ -38,6 +38,26 @@
 // [RequestPayload] and [ResponsePayload] list the messages that the
 // functions accept, so the compiler rejects any other type.
 //
+// # Signed messages
+//
+// [Sign] wraps a [Call] or a [Send] in the signed message of section 7.1:
+// the Action gets "-Signed" appended, and the Payload becomes a JWS in the
+// Flattened JWS JSON Serialization (RFC 7515), signed with ES256, RS256 or
+// RS384 (section 7.3). [ExtractSigned] returns the encapsulated normal
+// message and its [Signature]; [Signature.Verify] checks the signature with
+// the public key of the signer. Section 7.2 makes that check optional.
+//
+// Section 7 leaves three points open, and the package reads them this way:
+//   - The signed message keeps the 4 elements of section 4.2. The
+//     "{<Extension>}" element of the format in section 7.1 appears nowhere
+//     else in Part 4, so the package does not add it.
+//   - A CALLRESULT, CALLERROR or CALLRESULTERROR has no Action to append
+//     "-Signed" to, so only a CALL and a SEND can be signed. Section 7.2
+//     asks for "a signed reply", but gives no format for it.
+//   - The header field "OCPPMessageTypedId" contains "the message ID
+//     (<MessageTypeId>)". Sign writes the Message Type Number, and
+//     ExtractSigned accepts the Message Type Number or the MessageId.
+//
 // # Connection
 //
 // [ChargingStationIdentity] checks the identity that a Charging Station
@@ -54,7 +74,7 @@
 // connections, timeouts and matching a response to its request belong to
 // the application.
 //
-// The package uses only the Go standard library, ocpp21types and
-// ocpp21messages. It never panics, logs or exits: every broken rule is a
-// returned error.
+// The package uses only the Go standard library (also for the signatures),
+// ocpp21types and ocpp21messages. It never panics, logs or exits: every
+// broken rule is a returned error.
 package ocpp21j

@@ -1,1 +1,84 @@
 # ocpp21j
+
+[![CI](https://github.com/evcorehq/ocpp21j/actions/workflows/ci.yml/badge.svg)](https://github.com/evcorehq/ocpp21j/actions/workflows/ci.yml)
+[![Go Reference](https://pkg.go.dev/badge/github.com/evcorehq/ocpp21j.svg)](https://pkg.go.dev/github.com/evcorehq/ocpp21j)
+[![Go Report Card](https://goreportcard.com/badge/github.com/evcorehq/ocpp21j)](https://goreportcard.com/report/github.com/evcorehq/ocpp21j)
+[![codecov](https://codecov.io/gh/evcorehq/ocpp21j/branch/main/graph/badge.svg)](https://codecov.io/gh/evcorehq/ocpp21j)
+[![Go version](https://img.shields.io/github/go-mod/go-version/evcorehq/ocpp21j?logo=go)](#requirements)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
+A Go implementation of OCPP-J 2.1, the JSON over WebSockets implementation
+guide of the Open Charge Point Protocol 2.1 (Edition 2, Part 4), with the
+errata sheet 2026-09. It parses, builds and validates the messages that a
+Charging Station and a CSMS exchange.
+
+> **Status:** In development, not released yet. Each pull request adds one
+> part of the plan below; [CHANGELOG.md](CHANGELOG.md) lists each change.
+
+## Overview
+
+`ocpp21j` holds the RPC framework of OCPP-J 2.1 (Part 4, section 4): the
+five message structures, the message type numbers, the message ID, the error
+codes of `CALLERROR` and `CALLRESULTERROR`, and the JSON form of the payload
+of each message (Part 3, the JSON schemas). It also holds the Charging
+Station identity of section 3.1.1, the signed messages of section 7 and the
+configuration variable names of section 8. It is transport agnostic: the JSON
+can come from a WebSocket, a message broker or a file.
+
+The OCPP 2.1 libraries split the spec by part. A rule belongs only to the
+library of the part that states it:
+
+| Library | Part of OCPP 2.1 |
+|---|---|
+| [`ocpp21types`](https://github.com/aasanchez/ocpp21types) | Part 2, datatypes and enumerations, and their rules |
+| [`ocpp21messages`](https://github.com/aasanchez/ocpp21messages) | Part 2, section 1 Messages, and the rules of their fields |
+| [`ocpp21j`](https://github.com/evcorehq/ocpp21j) | Part 4, OCPP-J: JSON encoding, message structures, schemas, `CALLERROR` and `CALLRESULTERROR` |
+
+Every library follows its spec with the published errata. Where the
+libraries and the spec disagree, the spec wins: open an issue.
+
+## The message structures
+
+The OCPP-J 2.1 message structures (Part 4, section 4.2, Table 3):
+
+```text
+CALL            (2): [<MessageTypeId>, "<MessageId>", "<Action>", {<Payload>}]
+CALLRESULT      (3): [<MessageTypeId>, "<MessageId>", {<Payload>}]
+CALLERROR       (4): [<MessageTypeId>, "<MessageId>", "<errorCode>",
+                      "<errorDescription>", {<errorDetails>}]
+CALLRESULTERROR (5): [<MessageTypeId>, "<MessageId>", "<errorCode>",
+                      "<errorDescription>", {<errorDetails>}]
+SEND            (6): [<MessageTypeId>, "<MessageId>", "<Action>", {<Payload>}]
+```
+
+OCPP 2.1 adds `CALLRESULTERROR` (the answer to a `CALLRESULT` that the
+receiver cannot process) and `SEND` (a message that gets no answer). A
+message with any other type number is ignored as a whole (errata 2026-09,
+item 4.1).
+
+## Requirements
+
+- Go **1.26** or later (the minimum in `go.mod`; CI also tests the latest
+  Go release).
+
+## Installation
+
+```bash
+go get github.com/evcorehq/ocpp21j
+```
+
+## Versioning
+
+The exported API follows [Semantic Versioning](https://semver.org/). The
+module path has no major-version suffix. [CHANGELOG.md](CHANGELOG.md) lists
+each change and how to upgrade.
+
+## Development
+
+[AGENTS.md](AGENTS.md) lists the tools and commands, and
+[CONTRIBUTING.md](CONTRIBUTING.md) the rules and the pull request process.
+
+## License
+
+MIT, see [LICENSE](LICENSE). Contributions are accepted under the
+[Contributor License Agreement](CLA.md).

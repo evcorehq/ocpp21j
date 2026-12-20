@@ -128,6 +128,48 @@ data, err := json.Marshal(callError)
 `NewCall`, `NewCallResult`, `NewCallResultError` and `NewSend` build the
 other message types in the same way.
 
+### Decode and encode a payload
+
+```go
+call, _ := message.(ocpp21j.Call)
+if call.Action() == ocpp21j.ActionBootNotification {
+    request, err := ocpp21j.DecodeRequest[bootnotification.Request](
+        call.Payload(),
+    )
+    if payloadErr, ok := errors.AsType[*ocpp21j.PayloadError](err); ok {
+        // payloadErr.ErrorCode is the ErrorCode of Table 9 for the
+        // CALLERROR, for example TypeConstraintViolation.
+        return answerWithCallError(call.MessageId(), payloadErr.ErrorCode)
+    }
+    fmt.Println(request.Reason()) // PowerUp
+}
+
+payload, err := ocpp21j.EncodeResponse(response) // a bootnotification.Response
+if err != nil {
+    return err
+}
+
+callResult, err := ocpp21j.NewCallResult(call.MessageId(), payload)
+```
+
+The decoder reads every field with the constructors of `ocpp21types` and
+`ocpp21messages`, so a decoded message meets every rule of Part 2. It maps
+each fault to an ErrorCode of Table 9:
+
+| Fault | ErrorCode |
+|---|---|
+| Not valid JSON, or not a JSON object or null | `FormatViolation` |
+| A field that the JSON schema does not define (section 9) | `ProtocolError` |
+| A required field is missing, or a list has too few or too many items | `OccurrenceConstraintViolation` |
+| A field has the wrong JSON type, or an optional field is `null`, `{}` or `[]` (section 4.1.5) | `TypeConstraintViolation` |
+| A value that its type or message does not allow | `PropertyConstraintViolation` |
+
+`customData` takes any field next to `vendorId` (section 9).
+
+> The codec covers the core messages so far: Authorize, BootNotification,
+> ClearCache, DataTransfer, GetLocalListVersion, Heartbeat, SendLocalList and
+> StatusNotification. The next pull requests add the other groups.
+
 ### Check the Charging Station identity
 
 ```go

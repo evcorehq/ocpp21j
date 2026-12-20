@@ -24,6 +24,20 @@
 // (errata 2026-09, item 4.1). Every other broken rule is a
 // [*ValidationError] that wraps [ErrInvalidMessage].
 //
+// # Payloads
+//
+// [DecodeRequest] reads the Payload of a [Call] or a [Send] into the Request
+// of a package of github.com/aasanchez/ocpp21messages, and [DecodeResponse]
+// reads the Payload of a [CallResult] into a Response. The application picks
+// the message type from the Action. Both check the JSON schema of the
+// message (Part 3) and the rules of Part 2, and return one [*PayloadError]
+// for each field that breaks a rule. Each one names the ErrorCode of Table 9
+// for a [CallError]. [EncodeRequest] and [EncodeResponse] write the JSON
+// text of a message, with the fields in the order of Part 2.
+//
+// [RequestPayload] and [ResponsePayload] list the messages that the
+// functions accept, so the compiler rejects any other type.
+//
 // # Connection
 //
 // [ChargingStationIdentity] checks the identity that a Charging Station

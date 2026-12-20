@@ -55,6 +55,10 @@ with the section names of Conventional Changelog. The project follows
   ChangeAvailability, GetTransactionStatus, MeterValues,
   RequestStartTransaction, RequestStopTransaction, ReservationStatusUpdate,
   ReserveNow, TransactionEvent, TriggerMessage and UnlockConnector. ([#8])
+- The payload codec for the tariff and cost messages:
+  ChangeTransactionTariff, ClearTariffs, CostUpdated, GetTariffs,
+  NotifySettlement, NotifyWebPaymentStarted, SetDefaultTariff and
+  VatNumberValidation. ([#9])
 
 ### Documentation
 
@@ -78,3 +82,4 @@ with the section names of Conventional Changelog. The project follows
 [#6]: https://github.com/evcorehq/ocpp21j/pull/6
 [#7]: https://github.com/evcorehq/ocpp21j/pull/7
 [#8]: https://github.com/evcorehq/ocpp21j/pull/8
+[#9]: https://github.com/evcorehq/ocpp21j/pull/9

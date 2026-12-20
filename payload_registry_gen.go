@@ -13,8 +13,11 @@ import (
 	"github.com/aasanchez/ocpp21messages/cancelreservation"
 	"github.com/aasanchez/ocpp21messages/certificatesigned"
 	"github.com/aasanchez/ocpp21messages/changeavailability"
+	"github.com/aasanchez/ocpp21messages/changetransactiontariff"
 	"github.com/aasanchez/ocpp21messages/clearcache"
+	"github.com/aasanchez/ocpp21messages/cleartariffs"
 	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
+	"github.com/aasanchez/ocpp21messages/costupdated"
 	"github.com/aasanchez/ocpp21messages/customerinformation"
 	"github.com/aasanchez/ocpp21messages/datatransfer"
 	"github.com/aasanchez/ocpp21messages/deletecertificate"
@@ -27,6 +30,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/getlog"
 	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
 	"github.com/aasanchez/ocpp21messages/getreport"
+	"github.com/aasanchez/ocpp21messages/gettariffs"
 	"github.com/aasanchez/ocpp21messages/gettransactionstatus"
 	"github.com/aasanchez/ocpp21messages/getvariables"
 	"github.com/aasanchez/ocpp21messages/heartbeat"
@@ -37,6 +41,8 @@ import (
 	"github.com/aasanchez/ocpp21messages/notifyevent"
 	"github.com/aasanchez/ocpp21messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp21messages/notifyreport"
+	"github.com/aasanchez/ocpp21messages/notifysettlement"
+	"github.com/aasanchez/ocpp21messages/notifywebpaymentstarted"
 	"github.com/aasanchez/ocpp21messages/requeststarttransaction"
 	"github.com/aasanchez/ocpp21messages/requeststoptransaction"
 	"github.com/aasanchez/ocpp21messages/reservationstatusupdate"
@@ -44,6 +50,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/reset"
 	"github.com/aasanchez/ocpp21messages/securityeventnotification"
 	"github.com/aasanchez/ocpp21messages/sendlocallist"
+	"github.com/aasanchez/ocpp21messages/setdefaulttariff"
 	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
@@ -54,6 +61,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/transactionevent"
 	"github.com/aasanchez/ocpp21messages/triggermessage"
 	"github.com/aasanchez/ocpp21messages/unlockconnector"
+	"github.com/aasanchez/ocpp21messages/vatnumbervalidation"
 )
 
 // RequestPayload is the set of OCPP 2.1 messages that [DecodeRequest] and
@@ -65,8 +73,11 @@ type RequestPayload interface {
 		cancelreservation.Request |
 		certificatesigned.Request |
 		changeavailability.Request |
+		changetransactiontariff.Request |
 		clearcache.Request |
+		cleartariffs.Request |
 		clearvariablemonitoring.Request |
+		costupdated.Request |
 		customerinformation.Request |
 		datatransfer.Request |
 		deletecertificate.Request |
@@ -79,6 +90,7 @@ type RequestPayload interface {
 		getlog.Request |
 		getmonitoringreport.Request |
 		getreport.Request |
+		gettariffs.Request |
 		gettransactionstatus.Request |
 		getvariables.Request |
 		heartbeat.Request |
@@ -89,6 +101,8 @@ type RequestPayload interface {
 		notifyevent.Request |
 		notifymonitoringreport.Request |
 		notifyreport.Request |
+		notifysettlement.Request |
+		notifywebpaymentstarted.Request |
 		requeststarttransaction.Request |
 		requeststoptransaction.Request |
 		reservationstatusupdate.Request |
@@ -96,6 +110,7 @@ type RequestPayload interface {
 		reset.Request |
 		securityeventnotification.Request |
 		sendlocallist.Request |
+		setdefaulttariff.Request |
 		setmonitoringbase.Request |
 		setmonitoringlevel.Request |
 		setnetworkprofile.Request |
@@ -105,7 +120,8 @@ type RequestPayload interface {
 		statusnotification.Request |
 		transactionevent.Request |
 		triggermessage.Request |
-		unlockconnector.Request
+		unlockconnector.Request |
+		vatnumbervalidation.Request
 }
 
 // ResponsePayload is the set of OCPP 2.1 messages that [DecodeResponse] and
@@ -117,8 +133,11 @@ type ResponsePayload interface {
 		cancelreservation.Response |
 		certificatesigned.Response |
 		changeavailability.Response |
+		changetransactiontariff.Response |
 		clearcache.Response |
+		cleartariffs.Response |
 		clearvariablemonitoring.Response |
+		costupdated.Response |
 		customerinformation.Response |
 		datatransfer.Response |
 		deletecertificate.Response |
@@ -131,6 +150,7 @@ type ResponsePayload interface {
 		getlog.Response |
 		getmonitoringreport.Response |
 		getreport.Response |
+		gettariffs.Response |
 		gettransactionstatus.Response |
 		getvariables.Response |
 		heartbeat.Response |
@@ -141,6 +161,8 @@ type ResponsePayload interface {
 		notifyevent.Response |
 		notifymonitoringreport.Response |
 		notifyreport.Response |
+		notifysettlement.Response |
+		notifywebpaymentstarted.Response |
 		requeststarttransaction.Response |
 		requeststoptransaction.Response |
 		reservationstatusupdate.Response |
@@ -148,6 +170,7 @@ type ResponsePayload interface {
 		reset.Response |
 		securityeventnotification.Response |
 		sendlocallist.Response |
+		setdefaulttariff.Response |
 		setmonitoringbase.Response |
 		setmonitoringlevel.Response |
 		setnetworkprofile.Response |
@@ -157,7 +180,8 @@ type ResponsePayload interface {
 		statusnotification.Response |
 		transactionevent.Response |
 		triggermessage.Response |
-		unlockconnector.Response
+		unlockconnector.Response |
+		vatnumbervalidation.Response
 }
 
 // decodeRequestTarget decodes payload into target, a pointer to a
@@ -174,10 +198,16 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.7.1", readCertificateSignedRequest, certificatesigned.NewRequest)
 	case *changeavailability.Request:
 		return decodeInto(target, payload, "Messages 1.8.1", readChangeAvailabilityRequest, changeavailability.NewRequest)
+	case *changetransactiontariff.Request:
+		return decodeInto(target, payload, "Messages 1.9.1", readChangeTransactionTariffRequest, alwaysValid(changetransactiontariff.NewRequest))
 	case *clearcache.Request:
 		return decodeInto(target, payload, "Messages 1.10.1", readClearCacheRequest, alwaysValid(clearcache.NewRequest))
+	case *cleartariffs.Request:
+		return decodeInto(target, payload, "Messages 1.15.1", readClearTariffsRequest, cleartariffs.NewRequest)
 	case *clearvariablemonitoring.Request:
 		return decodeInto(target, payload, "Messages 1.16.1", readClearVariableMonitoringRequest, clearvariablemonitoring.NewRequest)
+	case *costupdated.Request:
+		return decodeInto(target, payload, "Messages 1.18.1", readCostUpdatedRequest, alwaysValid(costupdated.NewRequest))
 	case *customerinformation.Request:
 		return decodeInto(target, payload, "Messages 1.19.1", readCustomerInformationRequest, customerinformation.NewRequest)
 	case *datatransfer.Request:
@@ -202,6 +232,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.34.1", readGetMonitoringReportRequest, getmonitoringreport.NewRequest)
 	case *getreport.Request:
 		return decodeInto(target, payload, "Messages 1.36.1", readGetReportRequest, getreport.NewRequest)
+	case *gettariffs.Request:
+		return decodeInto(target, payload, "Messages 1.37.1", readGetTariffsRequest, gettariffs.NewRequest)
 	case *gettransactionstatus.Request:
 		return decodeInto(target, payload, "Messages 1.38.1", readGetTransactionStatusRequest, alwaysValid(gettransactionstatus.NewRequest))
 	case *getvariables.Request:
@@ -222,6 +254,10 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.53.1", readNotifyMonitoringReportRequest, notifymonitoringreport.NewRequest)
 	case *notifyreport.Request:
 		return decodeInto(target, payload, "Messages 1.56.1", readNotifyReportRequest, notifyreport.NewRequest)
+	case *notifysettlement.Request:
+		return decodeInto(target, payload, "Messages 1.57.1", readNotifySettlementRequest, notifysettlement.NewRequest)
+	case *notifywebpaymentstarted.Request:
+		return decodeInto(target, payload, "Messages 1.58.1", readNotifyWebPaymentStartedRequest, notifywebpaymentstarted.NewRequest)
 	case *requeststarttransaction.Request:
 		return decodeInto(target, payload, "Messages 1.66.1", readRequestStartTransactionRequest, requeststarttransaction.NewRequest)
 	case *requeststoptransaction.Request:
@@ -236,6 +272,8 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.71.1", readSecurityEventNotificationRequest, alwaysValid(securityeventnotification.NewRequest))
 	case *sendlocallist.Request:
 		return decodeInto(target, payload, "Messages 1.72.1", readSendLocalListRequest, sendlocallist.NewRequest)
+	case *setdefaulttariff.Request:
+		return decodeInto(target, payload, "Messages 1.74.1", readSetDefaultTariffRequest, setdefaulttariff.NewRequest)
 	case *setmonitoringbase.Request:
 		return decodeInto(target, payload, "Messages 1.77.1", readSetMonitoringBaseRequest, setmonitoringbase.NewRequest)
 	case *setmonitoringlevel.Request:
@@ -254,11 +292,13 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.84.1", readTransactionEventRequest, transactionevent.NewRequest)
 	case *triggermessage.Request:
 		return decodeInto(target, payload, "Messages 1.85.1", readTriggerMessageRequest, triggermessage.NewRequest)
+	case *unlockconnector.Request:
+		return decodeInto(target, payload, "Messages 1.86.1", readUnlockConnectorRequest, unlockconnector.NewRequest)
 	default:
-		// The type set of RequestPayload leaves only unlockconnector.Request.
-		last, _ := target.(*unlockconnector.Request)
+		// The type set of RequestPayload leaves only vatnumbervalidation.Request.
+		last, _ := target.(*vatnumbervalidation.Request)
 
-		return decodeInto(last, payload, "Messages 1.86.1", readUnlockConnectorRequest, unlockconnector.NewRequest)
+		return decodeInto(last, payload, "Messages 1.91.1", readVatNumberValidationRequest, vatnumbervalidation.NewRequest)
 	}
 }
 
@@ -275,10 +315,16 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.7.1", fieldsCertificateSignedRequest, certificatesigned.NewRequest, writeCertificateSignedRequest)
 	case changeavailability.Request:
 		return encodeMessage(value, "Messages 1.8.1", fieldsChangeAvailabilityRequest, changeavailability.NewRequest, writeChangeAvailabilityRequest)
+	case changetransactiontariff.Request:
+		return encodeMessage(value, "Messages 1.9.1", fieldsChangeTransactionTariffRequest, alwaysValid(changetransactiontariff.NewRequest), writeChangeTransactionTariffRequest)
 	case clearcache.Request:
 		return encodeMessage(value, "Messages 1.10.1", fieldsClearCacheRequest, alwaysValid(clearcache.NewRequest), writeClearCacheRequest)
+	case cleartariffs.Request:
+		return encodeMessage(value, "Messages 1.15.1", fieldsClearTariffsRequest, cleartariffs.NewRequest, writeClearTariffsRequest)
 	case clearvariablemonitoring.Request:
 		return encodeMessage(value, "Messages 1.16.1", fieldsClearVariableMonitoringRequest, clearvariablemonitoring.NewRequest, writeClearVariableMonitoringRequest)
+	case costupdated.Request:
+		return encodeMessage(value, "Messages 1.18.1", fieldsCostUpdatedRequest, alwaysValid(costupdated.NewRequest), writeCostUpdatedRequest)
 	case customerinformation.Request:
 		return encodeMessage(value, "Messages 1.19.1", fieldsCustomerInformationRequest, customerinformation.NewRequest, writeCustomerInformationRequest)
 	case datatransfer.Request:
@@ -303,6 +349,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.34.1", fieldsGetMonitoringReportRequest, getmonitoringreport.NewRequest, writeGetMonitoringReportRequest)
 	case getreport.Request:
 		return encodeMessage(value, "Messages 1.36.1", fieldsGetReportRequest, getreport.NewRequest, writeGetReportRequest)
+	case gettariffs.Request:
+		return encodeMessage(value, "Messages 1.37.1", fieldsGetTariffsRequest, gettariffs.NewRequest, writeGetTariffsRequest)
 	case gettransactionstatus.Request:
 		return encodeMessage(value, "Messages 1.38.1", fieldsGetTransactionStatusRequest, alwaysValid(gettransactionstatus.NewRequest), writeGetTransactionStatusRequest)
 	case getvariables.Request:
@@ -323,6 +371,10 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.53.1", fieldsNotifyMonitoringReportRequest, notifymonitoringreport.NewRequest, writeNotifyMonitoringReportRequest)
 	case notifyreport.Request:
 		return encodeMessage(value, "Messages 1.56.1", fieldsNotifyReportRequest, notifyreport.NewRequest, writeNotifyReportRequest)
+	case notifysettlement.Request:
+		return encodeMessage(value, "Messages 1.57.1", fieldsNotifySettlementRequest, notifysettlement.NewRequest, writeNotifySettlementRequest)
+	case notifywebpaymentstarted.Request:
+		return encodeMessage(value, "Messages 1.58.1", fieldsNotifyWebPaymentStartedRequest, notifywebpaymentstarted.NewRequest, writeNotifyWebPaymentStartedRequest)
 	case requeststarttransaction.Request:
 		return encodeMessage(value, "Messages 1.66.1", fieldsRequestStartTransactionRequest, requeststarttransaction.NewRequest, writeRequestStartTransactionRequest)
 	case requeststoptransaction.Request:
@@ -337,6 +389,8 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.71.1", fieldsSecurityEventNotificationRequest, alwaysValid(securityeventnotification.NewRequest), writeSecurityEventNotificationRequest)
 	case sendlocallist.Request:
 		return encodeMessage(value, "Messages 1.72.1", fieldsSendLocalListRequest, sendlocallist.NewRequest, writeSendLocalListRequest)
+	case setdefaulttariff.Request:
+		return encodeMessage(value, "Messages 1.74.1", fieldsSetDefaultTariffRequest, setdefaulttariff.NewRequest, writeSetDefaultTariffRequest)
 	case setmonitoringbase.Request:
 		return encodeMessage(value, "Messages 1.77.1", fieldsSetMonitoringBaseRequest, setmonitoringbase.NewRequest, writeSetMonitoringBaseRequest)
 	case setmonitoringlevel.Request:
@@ -355,11 +409,13 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.84.1", fieldsTransactionEventRequest, transactionevent.NewRequest, writeTransactionEventRequest)
 	case triggermessage.Request:
 		return encodeMessage(value, "Messages 1.85.1", fieldsTriggerMessageRequest, triggermessage.NewRequest, writeTriggerMessageRequest)
+	case unlockconnector.Request:
+		return encodeMessage(value, "Messages 1.86.1", fieldsUnlockConnectorRequest, unlockconnector.NewRequest, writeUnlockConnectorRequest)
 	default:
-		// The type set of RequestPayload leaves only unlockconnector.Request.
-		last, _ := value.(unlockconnector.Request)
+		// The type set of RequestPayload leaves only vatnumbervalidation.Request.
+		last, _ := value.(vatnumbervalidation.Request)
 
-		return encodeMessage(last, "Messages 1.86.1", fieldsUnlockConnectorRequest, unlockconnector.NewRequest, writeUnlockConnectorRequest)
+		return encodeMessage(last, "Messages 1.91.1", fieldsVatNumberValidationRequest, vatnumbervalidation.NewRequest, writeVatNumberValidationRequest)
 	}
 }
 
@@ -377,10 +433,16 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.7.2", readCertificateSignedResponse, certificatesigned.NewResponse)
 	case *changeavailability.Response:
 		return decodeInto(target, payload, "Messages 1.8.2", readChangeAvailabilityResponse, changeavailability.NewResponse)
+	case *changetransactiontariff.Response:
+		return decodeInto(target, payload, "Messages 1.9.2", readChangeTransactionTariffResponse, changetransactiontariff.NewResponse)
 	case *clearcache.Response:
 		return decodeInto(target, payload, "Messages 1.10.2", readClearCacheResponse, clearcache.NewResponse)
+	case *cleartariffs.Response:
+		return decodeInto(target, payload, "Messages 1.15.2", readClearTariffsResponse, cleartariffs.NewResponse)
 	case *clearvariablemonitoring.Response:
 		return decodeInto(target, payload, "Messages 1.16.2", readClearVariableMonitoringResponse, clearvariablemonitoring.NewResponse)
+	case *costupdated.Response:
+		return decodeInto(target, payload, "Messages 1.18.2", readCostUpdatedResponse, alwaysValid(costupdated.NewResponse))
 	case *customerinformation.Response:
 		return decodeInto(target, payload, "Messages 1.19.2", readCustomerInformationResponse, customerinformation.NewResponse)
 	case *datatransfer.Response:
@@ -405,6 +467,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.34.2", readGetMonitoringReportResponse, getmonitoringreport.NewResponse)
 	case *getreport.Response:
 		return decodeInto(target, payload, "Messages 1.36.2", readGetReportResponse, getreport.NewResponse)
+	case *gettariffs.Response:
+		return decodeInto(target, payload, "Messages 1.37.2", readGetTariffsResponse, gettariffs.NewResponse)
 	case *gettransactionstatus.Response:
 		return decodeInto(target, payload, "Messages 1.38.2", readGetTransactionStatusResponse, alwaysValid(gettransactionstatus.NewResponse))
 	case *getvariables.Response:
@@ -425,6 +489,10 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.53.2", readNotifyMonitoringReportResponse, alwaysValid(notifymonitoringreport.NewResponse))
 	case *notifyreport.Response:
 		return decodeInto(target, payload, "Messages 1.56.2", readNotifyReportResponse, alwaysValid(notifyreport.NewResponse))
+	case *notifysettlement.Response:
+		return decodeInto(target, payload, "Messages 1.57.2", readNotifySettlementResponse, alwaysValid(notifysettlement.NewResponse))
+	case *notifywebpaymentstarted.Response:
+		return decodeInto(target, payload, "Messages 1.58.2", readNotifyWebPaymentStartedResponse, alwaysValid(notifywebpaymentstarted.NewResponse))
 	case *requeststarttransaction.Response:
 		return decodeInto(target, payload, "Messages 1.66.2", readRequestStartTransactionResponse, requeststarttransaction.NewResponse)
 	case *requeststoptransaction.Response:
@@ -439,6 +507,8 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.71.2", readSecurityEventNotificationResponse, alwaysValid(securityeventnotification.NewResponse))
 	case *sendlocallist.Response:
 		return decodeInto(target, payload, "Messages 1.72.2", readSendLocalListResponse, sendlocallist.NewResponse)
+	case *setdefaulttariff.Response:
+		return decodeInto(target, payload, "Messages 1.74.2", readSetDefaultTariffResponse, setdefaulttariff.NewResponse)
 	case *setmonitoringbase.Response:
 		return decodeInto(target, payload, "Messages 1.77.2", readSetMonitoringBaseResponse, setmonitoringbase.NewResponse)
 	case *setmonitoringlevel.Response:
@@ -457,11 +527,13 @@ func decodeResponseTarget(target any, payload json.RawMessage) error {
 		return decodeInto(target, payload, "Messages 1.84.2", readTransactionEventResponse, transactionevent.NewResponse)
 	case *triggermessage.Response:
 		return decodeInto(target, payload, "Messages 1.85.2", readTriggerMessageResponse, triggermessage.NewResponse)
+	case *unlockconnector.Response:
+		return decodeInto(target, payload, "Messages 1.86.2", readUnlockConnectorResponse, unlockconnector.NewResponse)
 	default:
-		// The type set of ResponsePayload leaves only unlockconnector.Response.
-		last, _ := target.(*unlockconnector.Response)
+		// The type set of ResponsePayload leaves only vatnumbervalidation.Response.
+		last, _ := target.(*vatnumbervalidation.Response)
 
-		return decodeInto(last, payload, "Messages 1.86.2", readUnlockConnectorResponse, unlockconnector.NewResponse)
+		return decodeInto(last, payload, "Messages 1.91.2", readVatNumberValidationResponse, vatnumbervalidation.NewResponse)
 	}
 }
 
@@ -478,10 +550,16 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.7.2", fieldsCertificateSignedResponse, certificatesigned.NewResponse, writeCertificateSignedResponse)
 	case changeavailability.Response:
 		return encodeMessage(value, "Messages 1.8.2", fieldsChangeAvailabilityResponse, changeavailability.NewResponse, writeChangeAvailabilityResponse)
+	case changetransactiontariff.Response:
+		return encodeMessage(value, "Messages 1.9.2", fieldsChangeTransactionTariffResponse, changetransactiontariff.NewResponse, writeChangeTransactionTariffResponse)
 	case clearcache.Response:
 		return encodeMessage(value, "Messages 1.10.2", fieldsClearCacheResponse, clearcache.NewResponse, writeClearCacheResponse)
+	case cleartariffs.Response:
+		return encodeMessage(value, "Messages 1.15.2", fieldsClearTariffsResponse, cleartariffs.NewResponse, writeClearTariffsResponse)
 	case clearvariablemonitoring.Response:
 		return encodeMessage(value, "Messages 1.16.2", fieldsClearVariableMonitoringResponse, clearvariablemonitoring.NewResponse, writeClearVariableMonitoringResponse)
+	case costupdated.Response:
+		return encodeMessage(value, "Messages 1.18.2", fieldsCostUpdatedResponse, alwaysValid(costupdated.NewResponse), writeCostUpdatedResponse)
 	case customerinformation.Response:
 		return encodeMessage(value, "Messages 1.19.2", fieldsCustomerInformationResponse, customerinformation.NewResponse, writeCustomerInformationResponse)
 	case datatransfer.Response:
@@ -506,6 +584,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.34.2", fieldsGetMonitoringReportResponse, getmonitoringreport.NewResponse, writeGetMonitoringReportResponse)
 	case getreport.Response:
 		return encodeMessage(value, "Messages 1.36.2", fieldsGetReportResponse, getreport.NewResponse, writeGetReportResponse)
+	case gettariffs.Response:
+		return encodeMessage(value, "Messages 1.37.2", fieldsGetTariffsResponse, gettariffs.NewResponse, writeGetTariffsResponse)
 	case gettransactionstatus.Response:
 		return encodeMessage(value, "Messages 1.38.2", fieldsGetTransactionStatusResponse, alwaysValid(gettransactionstatus.NewResponse), writeGetTransactionStatusResponse)
 	case getvariables.Response:
@@ -526,6 +606,10 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.53.2", fieldsNotifyMonitoringReportResponse, alwaysValid(notifymonitoringreport.NewResponse), writeNotifyMonitoringReportResponse)
 	case notifyreport.Response:
 		return encodeMessage(value, "Messages 1.56.2", fieldsNotifyReportResponse, alwaysValid(notifyreport.NewResponse), writeNotifyReportResponse)
+	case notifysettlement.Response:
+		return encodeMessage(value, "Messages 1.57.2", fieldsNotifySettlementResponse, alwaysValid(notifysettlement.NewResponse), writeNotifySettlementResponse)
+	case notifywebpaymentstarted.Response:
+		return encodeMessage(value, "Messages 1.58.2", fieldsNotifyWebPaymentStartedResponse, alwaysValid(notifywebpaymentstarted.NewResponse), writeNotifyWebPaymentStartedResponse)
 	case requeststarttransaction.Response:
 		return encodeMessage(value, "Messages 1.66.2", fieldsRequestStartTransactionResponse, requeststarttransaction.NewResponse, writeRequestStartTransactionResponse)
 	case requeststoptransaction.Response:
@@ -540,6 +624,8 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.71.2", fieldsSecurityEventNotificationResponse, alwaysValid(securityeventnotification.NewResponse), writeSecurityEventNotificationResponse)
 	case sendlocallist.Response:
 		return encodeMessage(value, "Messages 1.72.2", fieldsSendLocalListResponse, sendlocallist.NewResponse, writeSendLocalListResponse)
+	case setdefaulttariff.Response:
+		return encodeMessage(value, "Messages 1.74.2", fieldsSetDefaultTariffResponse, setdefaulttariff.NewResponse, writeSetDefaultTariffResponse)
 	case setmonitoringbase.Response:
 		return encodeMessage(value, "Messages 1.77.2", fieldsSetMonitoringBaseResponse, setmonitoringbase.NewResponse, writeSetMonitoringBaseResponse)
 	case setmonitoringlevel.Response:
@@ -558,10 +644,12 @@ func encodeResponseValue(value any) (json.RawMessage, error) {
 		return encodeMessage(value, "Messages 1.84.2", fieldsTransactionEventResponse, transactionevent.NewResponse, writeTransactionEventResponse)
 	case triggermessage.Response:
 		return encodeMessage(value, "Messages 1.85.2", fieldsTriggerMessageResponse, triggermessage.NewResponse, writeTriggerMessageResponse)
+	case unlockconnector.Response:
+		return encodeMessage(value, "Messages 1.86.2", fieldsUnlockConnectorResponse, unlockconnector.NewResponse, writeUnlockConnectorResponse)
 	default:
-		// The type set of ResponsePayload leaves only unlockconnector.Response.
-		last, _ := value.(unlockconnector.Response)
+		// The type set of ResponsePayload leaves only vatnumbervalidation.Response.
+		last, _ := value.(vatnumbervalidation.Response)
 
-		return encodeMessage(last, "Messages 1.86.2", fieldsUnlockConnectorResponse, unlockconnector.NewResponse, writeUnlockConnectorResponse)
+		return encodeMessage(last, "Messages 1.91.2", fieldsVatNumberValidationResponse, vatnumbervalidation.NewResponse, writeVatNumberValidationResponse)
 	}
 }

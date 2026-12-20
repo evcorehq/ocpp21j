@@ -14,8 +14,11 @@ import (
 	"github.com/aasanchez/ocpp21messages/cancelreservation"
 	"github.com/aasanchez/ocpp21messages/certificatesigned"
 	"github.com/aasanchez/ocpp21messages/changeavailability"
+	"github.com/aasanchez/ocpp21messages/changetransactiontariff"
 	"github.com/aasanchez/ocpp21messages/clearcache"
+	"github.com/aasanchez/ocpp21messages/cleartariffs"
 	"github.com/aasanchez/ocpp21messages/clearvariablemonitoring"
+	"github.com/aasanchez/ocpp21messages/costupdated"
 	"github.com/aasanchez/ocpp21messages/customerinformation"
 	"github.com/aasanchez/ocpp21messages/datatransfer"
 	"github.com/aasanchez/ocpp21messages/deletecertificate"
@@ -28,6 +31,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/getlog"
 	"github.com/aasanchez/ocpp21messages/getmonitoringreport"
 	"github.com/aasanchez/ocpp21messages/getreport"
+	"github.com/aasanchez/ocpp21messages/gettariffs"
 	"github.com/aasanchez/ocpp21messages/gettransactionstatus"
 	"github.com/aasanchez/ocpp21messages/getvariables"
 	"github.com/aasanchez/ocpp21messages/heartbeat"
@@ -38,6 +42,8 @@ import (
 	"github.com/aasanchez/ocpp21messages/notifyevent"
 	"github.com/aasanchez/ocpp21messages/notifymonitoringreport"
 	"github.com/aasanchez/ocpp21messages/notifyreport"
+	"github.com/aasanchez/ocpp21messages/notifysettlement"
+	"github.com/aasanchez/ocpp21messages/notifywebpaymentstarted"
 	"github.com/aasanchez/ocpp21messages/requeststarttransaction"
 	"github.com/aasanchez/ocpp21messages/requeststoptransaction"
 	"github.com/aasanchez/ocpp21messages/reservationstatusupdate"
@@ -45,6 +51,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/reset"
 	"github.com/aasanchez/ocpp21messages/securityeventnotification"
 	"github.com/aasanchez/ocpp21messages/sendlocallist"
+	"github.com/aasanchez/ocpp21messages/setdefaulttariff"
 	"github.com/aasanchez/ocpp21messages/setmonitoringbase"
 	"github.com/aasanchez/ocpp21messages/setmonitoringlevel"
 	"github.com/aasanchez/ocpp21messages/setnetworkprofile"
@@ -55,6 +62,7 @@ import (
 	"github.com/aasanchez/ocpp21messages/transactionevent"
 	"github.com/aasanchez/ocpp21messages/triggermessage"
 	"github.com/aasanchez/ocpp21messages/unlockconnector"
+	"github.com/aasanchez/ocpp21messages/vatnumbervalidation"
 	"github.com/evcorehq/ocpp21j/internal/testutil/sample"
 )
 
@@ -69,8 +77,11 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"CancelReservationRequest", requestRoundTrip(sample.CancelReservationRequest, cancelreservation.NewRequest)},
 		{"CertificateSignedRequest", requestRoundTrip(sample.CertificateSignedRequest, certificatesigned.NewRequest)},
 		{"ChangeAvailabilityRequest", requestRoundTrip(sample.ChangeAvailabilityRequest, changeavailability.NewRequest)},
+		{"ChangeTransactionTariffRequest", requestRoundTrip(sample.ChangeTransactionTariffRequest, noError(changetransactiontariff.NewRequest))},
 		{"ClearCacheRequest", requestRoundTrip(sample.ClearCacheRequest, noError(clearcache.NewRequest))},
+		{"ClearTariffsRequest", requestRoundTrip(sample.ClearTariffsRequest, cleartariffs.NewRequest)},
 		{"ClearVariableMonitoringRequest", requestRoundTrip(sample.ClearVariableMonitoringRequest, clearvariablemonitoring.NewRequest)},
+		{"CostUpdatedRequest", requestRoundTrip(sample.CostUpdatedRequest, noError(costupdated.NewRequest))},
 		{"CustomerInformationRequest", requestRoundTrip(sample.CustomerInformationRequest, customerinformation.NewRequest)},
 		{"DataTransferRequest", requestRoundTrip(sample.DataTransferRequest, noError(datatransfer.NewRequest))},
 		{"DeleteCertificateRequest", requestRoundTrip(sample.DeleteCertificateRequest, deletecertificate.NewRequest)},
@@ -83,6 +94,7 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"GetLogRequest", requestRoundTrip(sample.GetLogRequest, getlog.NewRequest)},
 		{"GetMonitoringReportRequest", requestRoundTrip(sample.GetMonitoringReportRequest, getmonitoringreport.NewRequest)},
 		{"GetReportRequest", requestRoundTrip(sample.GetReportRequest, getreport.NewRequest)},
+		{"GetTariffsRequest", requestRoundTrip(sample.GetTariffsRequest, gettariffs.NewRequest)},
 		{"GetTransactionStatusRequest", requestRoundTrip(sample.GetTransactionStatusRequest, noError(gettransactionstatus.NewRequest))},
 		{"GetVariablesRequest", requestRoundTrip(sample.GetVariablesRequest, getvariables.NewRequest)},
 		{"HeartbeatRequest", requestRoundTrip(sample.HeartbeatRequest, noError(heartbeat.NewRequest))},
@@ -93,6 +105,8 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"NotifyEventRequest", requestRoundTrip(sample.NotifyEventRequest, notifyevent.NewRequest)},
 		{"NotifyMonitoringReportRequest", requestRoundTrip(sample.NotifyMonitoringReportRequest, notifymonitoringreport.NewRequest)},
 		{"NotifyReportRequest", requestRoundTrip(sample.NotifyReportRequest, notifyreport.NewRequest)},
+		{"NotifySettlementRequest", requestRoundTrip(sample.NotifySettlementRequest, notifysettlement.NewRequest)},
+		{"NotifyWebPaymentStartedRequest", requestRoundTrip(sample.NotifyWebPaymentStartedRequest, notifywebpaymentstarted.NewRequest)},
 		{"RequestStartTransactionRequest", requestRoundTrip(sample.RequestStartTransactionRequest, requeststarttransaction.NewRequest)},
 		{"RequestStopTransactionRequest", requestRoundTrip(sample.RequestStopTransactionRequest, noError(requeststoptransaction.NewRequest))},
 		{"ReservationStatusUpdateRequest", requestRoundTrip(sample.ReservationStatusUpdateRequest, reservationstatusupdate.NewRequest)},
@@ -100,6 +114,7 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"ResetRequest", requestRoundTrip(sample.ResetRequest, reset.NewRequest)},
 		{"SecurityEventNotificationRequest", requestRoundTrip(sample.SecurityEventNotificationRequest, noError(securityeventnotification.NewRequest))},
 		{"SendLocalListRequest", requestRoundTrip(sample.SendLocalListRequest, sendlocallist.NewRequest)},
+		{"SetDefaultTariffRequest", requestRoundTrip(sample.SetDefaultTariffRequest, setdefaulttariff.NewRequest)},
 		{"SetMonitoringBaseRequest", requestRoundTrip(sample.SetMonitoringBaseRequest, setmonitoringbase.NewRequest)},
 		{"SetMonitoringLevelRequest", requestRoundTrip(sample.SetMonitoringLevelRequest, setmonitoringlevel.NewRequest)},
 		{"SetNetworkProfileRequest", requestRoundTrip(sample.SetNetworkProfileRequest, setnetworkprofile.NewRequest)},
@@ -110,6 +125,7 @@ func TestRequestRoundTrip(t *testing.T) {
 		{"TransactionEventRequest", requestRoundTrip(sample.TransactionEventRequest, transactionevent.NewRequest)},
 		{"TriggerMessageRequest", requestRoundTrip(sample.TriggerMessageRequest, triggermessage.NewRequest)},
 		{"UnlockConnectorRequest", requestRoundTrip(sample.UnlockConnectorRequest, unlockconnector.NewRequest)},
+		{"VatNumberValidationRequest", requestRoundTrip(sample.VatNumberValidationRequest, vatnumbervalidation.NewRequest)},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
@@ -129,8 +145,11 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"CancelReservationResponse", responseRoundTrip(sample.CancelReservationResponse, cancelreservation.NewResponse)},
 		{"CertificateSignedResponse", responseRoundTrip(sample.CertificateSignedResponse, certificatesigned.NewResponse)},
 		{"ChangeAvailabilityResponse", responseRoundTrip(sample.ChangeAvailabilityResponse, changeavailability.NewResponse)},
+		{"ChangeTransactionTariffResponse", responseRoundTrip(sample.ChangeTransactionTariffResponse, changetransactiontariff.NewResponse)},
 		{"ClearCacheResponse", responseRoundTrip(sample.ClearCacheResponse, clearcache.NewResponse)},
+		{"ClearTariffsResponse", responseRoundTrip(sample.ClearTariffsResponse, cleartariffs.NewResponse)},
 		{"ClearVariableMonitoringResponse", responseRoundTrip(sample.ClearVariableMonitoringResponse, clearvariablemonitoring.NewResponse)},
+		{"CostUpdatedResponse", responseRoundTrip(sample.CostUpdatedResponse, noError(costupdated.NewResponse))},
 		{"CustomerInformationResponse", responseRoundTrip(sample.CustomerInformationResponse, customerinformation.NewResponse)},
 		{"DataTransferResponse", responseRoundTrip(sample.DataTransferResponse, datatransfer.NewResponse)},
 		{"DeleteCertificateResponse", responseRoundTrip(sample.DeleteCertificateResponse, deletecertificate.NewResponse)},
@@ -143,6 +162,7 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"GetLogResponse", responseRoundTrip(sample.GetLogResponse, getlog.NewResponse)},
 		{"GetMonitoringReportResponse", responseRoundTrip(sample.GetMonitoringReportResponse, getmonitoringreport.NewResponse)},
 		{"GetReportResponse", responseRoundTrip(sample.GetReportResponse, getreport.NewResponse)},
+		{"GetTariffsResponse", responseRoundTrip(sample.GetTariffsResponse, gettariffs.NewResponse)},
 		{"GetTransactionStatusResponse", responseRoundTrip(sample.GetTransactionStatusResponse, noError(gettransactionstatus.NewResponse))},
 		{"GetVariablesResponse", responseRoundTrip(sample.GetVariablesResponse, getvariables.NewResponse)},
 		{"HeartbeatResponse", responseRoundTrip(sample.HeartbeatResponse, noError(heartbeat.NewResponse))},
@@ -153,6 +173,8 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"NotifyEventResponse", responseRoundTrip(sample.NotifyEventResponse, noError(notifyevent.NewResponse))},
 		{"NotifyMonitoringReportResponse", responseRoundTrip(sample.NotifyMonitoringReportResponse, noError(notifymonitoringreport.NewResponse))},
 		{"NotifyReportResponse", responseRoundTrip(sample.NotifyReportResponse, noError(notifyreport.NewResponse))},
+		{"NotifySettlementResponse", responseRoundTrip(sample.NotifySettlementResponse, noError(notifysettlement.NewResponse))},
+		{"NotifyWebPaymentStartedResponse", responseRoundTrip(sample.NotifyWebPaymentStartedResponse, noError(notifywebpaymentstarted.NewResponse))},
 		{"RequestStartTransactionResponse", responseRoundTrip(sample.RequestStartTransactionResponse, requeststarttransaction.NewResponse)},
 		{"RequestStopTransactionResponse", responseRoundTrip(sample.RequestStopTransactionResponse, requeststoptransaction.NewResponse)},
 		{"ReservationStatusUpdateResponse", responseRoundTrip(sample.ReservationStatusUpdateResponse, noError(reservationstatusupdate.NewResponse))},
@@ -160,6 +182,7 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"ResetResponse", responseRoundTrip(sample.ResetResponse, reset.NewResponse)},
 		{"SecurityEventNotificationResponse", responseRoundTrip(sample.SecurityEventNotificationResponse, noError(securityeventnotification.NewResponse))},
 		{"SendLocalListResponse", responseRoundTrip(sample.SendLocalListResponse, sendlocallist.NewResponse)},
+		{"SetDefaultTariffResponse", responseRoundTrip(sample.SetDefaultTariffResponse, setdefaulttariff.NewResponse)},
 		{"SetMonitoringBaseResponse", responseRoundTrip(sample.SetMonitoringBaseResponse, setmonitoringbase.NewResponse)},
 		{"SetMonitoringLevelResponse", responseRoundTrip(sample.SetMonitoringLevelResponse, setmonitoringlevel.NewResponse)},
 		{"SetNetworkProfileResponse", responseRoundTrip(sample.SetNetworkProfileResponse, setnetworkprofile.NewResponse)},
@@ -170,6 +193,7 @@ func TestResponseRoundTrip(t *testing.T) {
 		{"TransactionEventResponse", responseRoundTrip(sample.TransactionEventResponse, transactionevent.NewResponse)},
 		{"TriggerMessageResponse", responseRoundTrip(sample.TriggerMessageResponse, triggermessage.NewResponse)},
 		{"UnlockConnectorResponse", responseRoundTrip(sample.UnlockConnectorResponse, unlockconnector.NewResponse)},
+		{"VatNumberValidationResponse", responseRoundTrip(sample.VatNumberValidationResponse, vatnumbervalidation.NewResponse)},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
@@ -189,8 +213,11 @@ func TestFullPayloads(t *testing.T) {
 		{"CancelReservationRequest", fullRequest[cancelreservation.Request]},
 		{"CertificateSignedRequest", fullRequest[certificatesigned.Request]},
 		{"ChangeAvailabilityRequest", fullRequest[changeavailability.Request]},
+		{"ChangeTransactionTariffRequest", fullRequest[changetransactiontariff.Request]},
 		{"ClearCacheRequest", fullRequest[clearcache.Request]},
+		{"ClearTariffsRequest", fullRequest[cleartariffs.Request]},
 		{"ClearVariableMonitoringRequest", fullRequest[clearvariablemonitoring.Request]},
+		{"CostUpdatedRequest", fullRequest[costupdated.Request]},
 		{"CustomerInformationRequest", fullRequest[customerinformation.Request]},
 		{"DataTransferRequest", fullRequest[datatransfer.Request]},
 		{"DeleteCertificateRequest", fullRequest[deletecertificate.Request]},
@@ -203,6 +230,7 @@ func TestFullPayloads(t *testing.T) {
 		{"GetLogRequest", fullRequest[getlog.Request]},
 		{"GetMonitoringReportRequest", fullRequest[getmonitoringreport.Request]},
 		{"GetReportRequest", fullRequest[getreport.Request]},
+		{"GetTariffsRequest", fullRequest[gettariffs.Request]},
 		{"GetTransactionStatusRequest", fullRequest[gettransactionstatus.Request]},
 		{"GetVariablesRequest", fullRequest[getvariables.Request]},
 		{"HeartbeatRequest", fullRequest[heartbeat.Request]},
@@ -213,6 +241,8 @@ func TestFullPayloads(t *testing.T) {
 		{"NotifyEventRequest", fullRequest[notifyevent.Request]},
 		{"NotifyMonitoringReportRequest", fullRequest[notifymonitoringreport.Request]},
 		{"NotifyReportRequest", fullRequest[notifyreport.Request]},
+		{"NotifySettlementRequest", fullRequest[notifysettlement.Request]},
+		{"NotifyWebPaymentStartedRequest", fullRequest[notifywebpaymentstarted.Request]},
 		{"RequestStartTransactionRequest", fullRequest[requeststarttransaction.Request]},
 		{"RequestStartTransactionRequest.localFrequency", fullRequest[requeststarttransaction.Request]},
 		{"RequestStopTransactionRequest", fullRequest[requeststoptransaction.Request]},
@@ -221,6 +251,7 @@ func TestFullPayloads(t *testing.T) {
 		{"ResetRequest", fullRequest[reset.Request]},
 		{"SecurityEventNotificationRequest", fullRequest[securityeventnotification.Request]},
 		{"SendLocalListRequest", fullRequest[sendlocallist.Request]},
+		{"SetDefaultTariffRequest", fullRequest[setdefaulttariff.Request]},
 		{"SetMonitoringBaseRequest", fullRequest[setmonitoringbase.Request]},
 		{"SetMonitoringLevelRequest", fullRequest[setmonitoringlevel.Request]},
 		{"SetNetworkProfileRequest", fullRequest[setnetworkprofile.Request]},
@@ -231,13 +262,17 @@ func TestFullPayloads(t *testing.T) {
 		{"TransactionEventRequest", fullRequest[transactionevent.Request]},
 		{"TriggerMessageRequest", fullRequest[triggermessage.Request]},
 		{"UnlockConnectorRequest", fullRequest[unlockconnector.Request]},
+		{"VatNumberValidationRequest", fullRequest[vatnumbervalidation.Request]},
 		{"AuthorizeResponse", fullResponse[authorize.Response]},
 		{"BootNotificationResponse", fullResponse[bootnotification.Response]},
 		{"CancelReservationResponse", fullResponse[cancelreservation.Response]},
 		{"CertificateSignedResponse", fullResponse[certificatesigned.Response]},
 		{"ChangeAvailabilityResponse", fullResponse[changeavailability.Response]},
+		{"ChangeTransactionTariffResponse", fullResponse[changetransactiontariff.Response]},
 		{"ClearCacheResponse", fullResponse[clearcache.Response]},
+		{"ClearTariffsResponse", fullResponse[cleartariffs.Response]},
 		{"ClearVariableMonitoringResponse", fullResponse[clearvariablemonitoring.Response]},
+		{"CostUpdatedResponse", fullResponse[costupdated.Response]},
 		{"CustomerInformationResponse", fullResponse[customerinformation.Response]},
 		{"DataTransferResponse", fullResponse[datatransfer.Response]},
 		{"DeleteCertificateResponse", fullResponse[deletecertificate.Response]},
@@ -250,6 +285,7 @@ func TestFullPayloads(t *testing.T) {
 		{"GetLogResponse", fullResponse[getlog.Response]},
 		{"GetMonitoringReportResponse", fullResponse[getmonitoringreport.Response]},
 		{"GetReportResponse", fullResponse[getreport.Response]},
+		{"GetTariffsResponse", fullResponse[gettariffs.Response]},
 		{"GetTransactionStatusResponse", fullResponse[gettransactionstatus.Response]},
 		{"GetVariablesResponse", fullResponse[getvariables.Response]},
 		{"HeartbeatResponse", fullResponse[heartbeat.Response]},
@@ -260,6 +296,8 @@ func TestFullPayloads(t *testing.T) {
 		{"NotifyEventResponse", fullResponse[notifyevent.Response]},
 		{"NotifyMonitoringReportResponse", fullResponse[notifymonitoringreport.Response]},
 		{"NotifyReportResponse", fullResponse[notifyreport.Response]},
+		{"NotifySettlementResponse", fullResponse[notifysettlement.Response]},
+		{"NotifyWebPaymentStartedResponse", fullResponse[notifywebpaymentstarted.Response]},
 		{"RequestStartTransactionResponse", fullResponse[requeststarttransaction.Response]},
 		{"RequestStopTransactionResponse", fullResponse[requeststoptransaction.Response]},
 		{"ReservationStatusUpdateResponse", fullResponse[reservationstatusupdate.Response]},
@@ -267,6 +305,7 @@ func TestFullPayloads(t *testing.T) {
 		{"ResetResponse", fullResponse[reset.Response]},
 		{"SecurityEventNotificationResponse", fullResponse[securityeventnotification.Response]},
 		{"SendLocalListResponse", fullResponse[sendlocallist.Response]},
+		{"SetDefaultTariffResponse", fullResponse[setdefaulttariff.Response]},
 		{"SetMonitoringBaseResponse", fullResponse[setmonitoringbase.Response]},
 		{"SetMonitoringLevelResponse", fullResponse[setmonitoringlevel.Response]},
 		{"SetNetworkProfileResponse", fullResponse[setnetworkprofile.Response]},
@@ -277,6 +316,7 @@ func TestFullPayloads(t *testing.T) {
 		{"TransactionEventResponse", fullResponse[transactionevent.Response]},
 		{"TriggerMessageResponse", fullResponse[triggermessage.Response]},
 		{"UnlockConnectorResponse", fullResponse[unlockconnector.Response]},
+		{"VatNumberValidationResponse", fullResponse[vatnumbervalidation.Response]},
 	} {
 		t.Run(test.name, func(t *testing.T) {
 			t.Parallel()
@@ -294,8 +334,11 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"CancelReservationRequest":                      decoderRequest[cancelreservation.Request],
 		"CertificateSignedRequest":                      decoderRequest[certificatesigned.Request],
 		"ChangeAvailabilityRequest":                     decoderRequest[changeavailability.Request],
+		"ChangeTransactionTariffRequest":                decoderRequest[changetransactiontariff.Request],
 		"ClearCacheRequest":                             decoderRequest[clearcache.Request],
+		"ClearTariffsRequest":                           decoderRequest[cleartariffs.Request],
 		"ClearVariableMonitoringRequest":                decoderRequest[clearvariablemonitoring.Request],
+		"CostUpdatedRequest":                            decoderRequest[costupdated.Request],
 		"CustomerInformationRequest":                    decoderRequest[customerinformation.Request],
 		"DataTransferRequest":                           decoderRequest[datatransfer.Request],
 		"DeleteCertificateRequest":                      decoderRequest[deletecertificate.Request],
@@ -308,6 +351,7 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"GetLogRequest":                                 decoderRequest[getlog.Request],
 		"GetMonitoringReportRequest":                    decoderRequest[getmonitoringreport.Request],
 		"GetReportRequest":                              decoderRequest[getreport.Request],
+		"GetTariffsRequest":                             decoderRequest[gettariffs.Request],
 		"GetTransactionStatusRequest":                   decoderRequest[gettransactionstatus.Request],
 		"GetVariablesRequest":                           decoderRequest[getvariables.Request],
 		"HeartbeatRequest":                              decoderRequest[heartbeat.Request],
@@ -318,6 +362,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"NotifyEventRequest":                            decoderRequest[notifyevent.Request],
 		"NotifyMonitoringReportRequest":                 decoderRequest[notifymonitoringreport.Request],
 		"NotifyReportRequest":                           decoderRequest[notifyreport.Request],
+		"NotifySettlementRequest":                       decoderRequest[notifysettlement.Request],
+		"NotifyWebPaymentStartedRequest":                decoderRequest[notifywebpaymentstarted.Request],
 		"RequestStartTransactionRequest":                decoderRequest[requeststarttransaction.Request],
 		"RequestStartTransactionRequest.localFrequency": decoderRequest[requeststarttransaction.Request],
 		"RequestStopTransactionRequest":                 decoderRequest[requeststoptransaction.Request],
@@ -326,6 +372,7 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"ResetRequest":                                  decoderRequest[reset.Request],
 		"SecurityEventNotificationRequest":              decoderRequest[securityeventnotification.Request],
 		"SendLocalListRequest":                          decoderRequest[sendlocallist.Request],
+		"SetDefaultTariffRequest":                       decoderRequest[setdefaulttariff.Request],
 		"SetMonitoringBaseRequest":                      decoderRequest[setmonitoringbase.Request],
 		"SetMonitoringLevelRequest":                     decoderRequest[setmonitoringlevel.Request],
 		"SetNetworkProfileRequest":                      decoderRequest[setnetworkprofile.Request],
@@ -336,13 +383,17 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"TransactionEventRequest":                       decoderRequest[transactionevent.Request],
 		"TriggerMessageRequest":                         decoderRequest[triggermessage.Request],
 		"UnlockConnectorRequest":                        decoderRequest[unlockconnector.Request],
+		"VatNumberValidationRequest":                    decoderRequest[vatnumbervalidation.Request],
 		"AuthorizeResponse":                             decoderResponse[authorize.Response],
 		"BootNotificationResponse":                      decoderResponse[bootnotification.Response],
 		"CancelReservationResponse":                     decoderResponse[cancelreservation.Response],
 		"CertificateSignedResponse":                     decoderResponse[certificatesigned.Response],
 		"ChangeAvailabilityResponse":                    decoderResponse[changeavailability.Response],
+		"ChangeTransactionTariffResponse":               decoderResponse[changetransactiontariff.Response],
 		"ClearCacheResponse":                            decoderResponse[clearcache.Response],
+		"ClearTariffsResponse":                          decoderResponse[cleartariffs.Response],
 		"ClearVariableMonitoringResponse":               decoderResponse[clearvariablemonitoring.Response],
+		"CostUpdatedResponse":                           decoderResponse[costupdated.Response],
 		"CustomerInformationResponse":                   decoderResponse[customerinformation.Response],
 		"DataTransferResponse":                          decoderResponse[datatransfer.Response],
 		"DeleteCertificateResponse":                     decoderResponse[deletecertificate.Response],
@@ -355,6 +406,7 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"GetLogResponse":                                decoderResponse[getlog.Response],
 		"GetMonitoringReportResponse":                   decoderResponse[getmonitoringreport.Response],
 		"GetReportResponse":                             decoderResponse[getreport.Response],
+		"GetTariffsResponse":                            decoderResponse[gettariffs.Response],
 		"GetTransactionStatusResponse":                  decoderResponse[gettransactionstatus.Response],
 		"GetVariablesResponse":                          decoderResponse[getvariables.Response],
 		"HeartbeatResponse":                             decoderResponse[heartbeat.Response],
@@ -365,6 +417,8 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"NotifyEventResponse":                           decoderResponse[notifyevent.Response],
 		"NotifyMonitoringReportResponse":                decoderResponse[notifymonitoringreport.Response],
 		"NotifyReportResponse":                          decoderResponse[notifyreport.Response],
+		"NotifySettlementResponse":                      decoderResponse[notifysettlement.Response],
+		"NotifyWebPaymentStartedResponse":               decoderResponse[notifywebpaymentstarted.Response],
 		"RequestStartTransactionResponse":               decoderResponse[requeststarttransaction.Response],
 		"RequestStopTransactionResponse":                decoderResponse[requeststoptransaction.Response],
 		"ReservationStatusUpdateResponse":               decoderResponse[reservationstatusupdate.Response],
@@ -372,6 +426,7 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"ResetResponse":                                 decoderResponse[reset.Response],
 		"SecurityEventNotificationResponse":             decoderResponse[securityeventnotification.Response],
 		"SendLocalListResponse":                         decoderResponse[sendlocallist.Response],
+		"SetDefaultTariffResponse":                      decoderResponse[setdefaulttariff.Response],
 		"SetMonitoringBaseResponse":                     decoderResponse[setmonitoringbase.Response],
 		"SetMonitoringLevelResponse":                    decoderResponse[setmonitoringlevel.Response],
 		"SetNetworkProfileResponse":                     decoderResponse[setnetworkprofile.Response],
@@ -382,5 +437,6 @@ func payloadDecoders() map[string]func(json.RawMessage) error {
 		"TransactionEventResponse":                      decoderResponse[transactionevent.Response],
 		"TriggerMessageResponse":                        decoderResponse[triggermessage.Response],
 		"UnlockConnectorResponse":                       decoderResponse[unlockconnector.Response],
+		"VatNumberValidationResponse":                   decoderResponse[vatnumbervalidation.Response],
 	}
 }

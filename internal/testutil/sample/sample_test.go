@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package sample_test
 
 import (

@@ -1,3 +1,5 @@
+//go:build !functional && !integration
+
 package ocpp21j_test
 
 import (

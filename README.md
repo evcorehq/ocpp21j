@@ -220,6 +220,22 @@ if err != nil {
 [AGENTS.md](AGENTS.md) lists the tools and commands, and
 [CONTRIBUTING.md](CONTRIBUTING.md) the rules and the pull request process.
 
+[docs/testing.md](docs/testing.md) is the testing policy: the test levels,
+what a change owes, and how to run each level. The tests sit beside the
+code, in the root package, and the level of a file comes from its name and
+its build constraint:
+
+- Unit tests: `*_test.go`, with `//go:build !functional && !integration`.
+  Runnable examples and most fuzz targets are unit tests.
+- Functional tests: `*_functional_test.go`, with
+  `//go:build !unit && !integration`. Here they read the schemas and the
+  sample payloads in `testdata/`, or use fake signers.
+
+Plain `go test ./...` runs every level and each fuzz target over its seeds.
+`make check` runs what CI checks; `make test` runs every level once under
+the race detector, holds the package to 90% statement coverage, and then
+fuzzes each target for `FUZZ_TIME`.
+
 ## License
 
 MIT, see [LICENSE](LICENSE). Contributions are accepted under the

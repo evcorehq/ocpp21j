@@ -93,6 +93,9 @@ func (s Signature) Verify(key crypto.PublicKey) error {
 			Rule:    signatureRule,
 			Section: section72,
 			Err:     ErrInvalidSignature,
+
+			MessageType: unknownMessageType,
+			MessageId:   nil,
 		}
 	}
 

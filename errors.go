@@ -78,6 +78,20 @@ type ValidationError struct {
 	// Err is [ErrInvalidMessage], [ErrUnsupportedMessageType],
 	// [ErrInvalidChargingStationIdentity] or [ErrInvalidSignature].
 	Err error
+
+	// MessageType is the type of the message that [Parse] rejected. It is 0
+	// when Parse could not read it, and for an error of a constructor.
+	//
+	// It tells which answer the spec has for the fault (section 4.2.3): a
+	// [CallError] for a CALL and a [CallResultError] for a CALLRESULT. A
+	// CALLERROR, a CALLRESULTERROR and a SEND get no answer.
+	MessageType MessageType
+	// MessageId is the message ID of the message that [Parse] rejected, so
+	// that the application can answer with the same message ID (Table 7). It
+	// is nil when Parse could not read a valid message ID or a known
+	// MessageType, and for an error of a constructor. Then "the CALLERROR
+	// SHALL contain "-1" as MessageId" (section 4.2.3).
+	MessageId *MessageId
 }
 
 // Error returns the error in the form
@@ -169,5 +183,8 @@ func invalid(field, value, rule, section string) *ValidationError {
 		Rule:    rule,
 		Section: section,
 		Err:     ErrInvalidMessage,
+
+		MessageType: unknownMessageType,
+		MessageId:   nil,
 	}
 }

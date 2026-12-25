@@ -145,5 +145,8 @@ func invalidIdentity(value, rule string) *ValidationError {
 		Rule:    rule,
 		Section: section311,
 		Err:     ErrInvalidChargingStationIdentity,
+
+		MessageType: unknownMessageType,
+		MessageId:   nil,
 	}
 }

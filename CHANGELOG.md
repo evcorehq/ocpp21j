@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.1.0] - 2026-12-26
+
 ### Features
 
 - `ValidationError` has the new fields `MessageType` and `MessageId`: the
@@ -151,7 +153,8 @@ and benchmark suites cover the codec.
   `github.com/evcorehq/ocpp21types` v1.1.0, the module paths of the two
   libraries in the evcorehq organization. ([#17])
 
-[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.1.0...HEAD
+[1.1.0]: https://github.com/evcorehq/ocpp21j/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/evcorehq/ocpp21j/releases/tag/v1.0.0
 [#1]: https://github.com/evcorehq/ocpp21j/pull/1
 [#2]: https://github.com/evcorehq/ocpp21j/pull/2

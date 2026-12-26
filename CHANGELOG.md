@@ -20,6 +20,8 @@ with the section names of Conventional Changelog. The project follows
 - Add bats tests of the release scripts (`scripts/*.bats`, from the shared
   template), the `make test-scripts` target and the CI job "Script tests",
   which the required checks now include.
+- `scripts/annotate-go-diagnostics.sh` also works with bash 3.2, the version of
+  macOS. Its tests failed there, so `scripts/release.sh` stopped before the tag.
 
 ### Tests
 

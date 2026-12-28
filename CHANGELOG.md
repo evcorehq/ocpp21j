@@ -8,6 +8,13 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Documentation
+
+- The package has a runnable example that answers a message: it reads the
+  JSON text, checks the payload, builds the answer and writes it.
+- Every internal package has a README, written from its Go comments by
+  `make readmes`. CI fails when one is out of date (`make lint-readmes`).
+
 ### Build System
 
 - Dependabot looks for new versions on the first day of every other month, at

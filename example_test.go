@@ -15,7 +15,7 @@ import (
 // Charging Station, decodes its Payload into a checked message, builds the
 // answer and writes the CALLRESULT that goes back.
 //
-//nolint:revive // pkg.go.dev shows only this function, so it has every step.
+//nolint:cyclop,revive // pkg.go.dev shows only this function, so it has every step.
 func Example() {
 	frame := []byte(`[2, "19223201", "BootNotification",` +
 		` {"reason": "PowerUp", "chargingStation":` +
@@ -29,7 +29,7 @@ func Example() {
 	}
 
 	call, isCall := message.(ocpp21j.Call)
-	if !isCall {
+	if !isCall || call.Action() != ocpp21j.ActionBootNotification {
 		return
 	}
 

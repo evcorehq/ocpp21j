@@ -59,8 +59,8 @@ item 4.1).
 
 ## Requirements
 
-- Go **1.26** or later (the minimum in `go.mod`; CI also tests the latest
-  Go release).
+- Go **1.26** or later (the minimum in `go.mod`; CI runs the tests on the
+  latest Go release).
 
 ## Installation
 

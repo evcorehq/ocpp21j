@@ -8,6 +8,11 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Build System
+
+- Dependabot looks for new versions on the first day of every other month, at
+  00:00 UTC, and no longer every Monday.
+
 ## [1.1.0] - 2026-12-26
 
 ### Features

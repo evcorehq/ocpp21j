@@ -8,6 +8,15 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.2.0] - 2026-12-29
+
+### Bug Fixes
+
+- A message that goes towards the Charging Station with a decimal of more than
+  six decimal places is refused with `PropertyConstraintViolation` (Part 2,
+  Generic, section 2.1.4). A decimal that the station reports keeps its full
+  resolution. The rule is in ocpp21messages v1.2.0.
+
 ### Build System
 
 - `scripts/release.sh` stops when the Full tests workflow did not pass for the
@@ -173,7 +182,8 @@ and benchmark suites cover the codec.
   `github.com/evcorehq/ocpp21types` v1.1.0, the module paths of the two
   libraries in the evcorehq organization. ([#17])
 
-[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.1.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.2.0...HEAD
+[1.2.0]: https://github.com/evcorehq/ocpp21j/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/evcorehq/ocpp21j/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/evcorehq/ocpp21j/compare/v1.0.0...v1.1.0
 [1.0.0]: https://github.com/evcorehq/ocpp21j/releases/tag/v1.0.0

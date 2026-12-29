@@ -20,7 +20,6 @@ permissions: {}
 jobs:
   test:
     name: Test (${{ matrix.os }})
-    if: github.event_name != 'pull_request'
     runs-on: ${{ matrix.os }}
     permissions:
       contents: read
@@ -74,7 +73,6 @@ jobs:
 
   test-example:
     name: Example tests
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -96,7 +94,6 @@ jobs:
   # pull request, in the coverage run.
   suites:
     name: Fuzz + Bench
-    if: github.event_name != 'pull_request'
     runs-on: ubuntu-latest
     permissions:
       contents: read

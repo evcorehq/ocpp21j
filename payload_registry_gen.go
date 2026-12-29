@@ -315,7 +315,7 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 	case *changeavailability.Request:
 		return decodeInto(target, payload, "Messages 1.8.1", readChangeAvailabilityRequest, changeavailability.NewRequest)
 	case *changetransactiontariff.Request:
-		return decodeInto(target, payload, "Messages 1.9.1", readChangeTransactionTariffRequest, alwaysValid(changetransactiontariff.NewRequest))
+		return decodeInto(target, payload, "Messages 1.9.1", readChangeTransactionTariffRequest, changetransactiontariff.NewRequest)
 	case *clearcache.Request:
 		return decodeInto(target, payload, "Messages 1.10.1", readClearCacheRequest, alwaysValid(clearcache.NewRequest))
 	case *clearchargingprofile.Request:
@@ -333,7 +333,7 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 	case *closeperiodiceventstream.Request:
 		return decodeInto(target, payload, "Messages 1.17.1", readClosePeriodicEventStreamRequest, closeperiodiceventstream.NewRequest)
 	case *costupdated.Request:
-		return decodeInto(target, payload, "Messages 1.18.1", readCostUpdatedRequest, alwaysValid(costupdated.NewRequest))
+		return decodeInto(target, payload, "Messages 1.18.1", readCostUpdatedRequest, costupdated.NewRequest)
 	case *customerinformation.Request:
 		return decodeInto(target, payload, "Messages 1.19.1", readCustomerInformationRequest, customerinformation.NewRequest)
 	case *datatransfer.Request:
@@ -473,7 +473,7 @@ func decodeRequestTarget(target any, payload json.RawMessage) error {
 	case *unpublishfirmware.Request:
 		return decodeInto(target, payload, "Messages 1.87.1", readUnpublishFirmwareRequest, alwaysValid(unpublishfirmware.NewRequest))
 	case *updatedynamicschedule.Request:
-		return decodeInto(target, payload, "Messages 1.88.1", readUpdateDynamicScheduleRequest, alwaysValid(updatedynamicschedule.NewRequest))
+		return decodeInto(target, payload, "Messages 1.88.1", readUpdateDynamicScheduleRequest, updatedynamicschedule.NewRequest)
 	case *updatefirmware.Request:
 		return decodeInto(target, payload, "Messages 1.89.1", readUpdateFirmwareRequest, updatefirmware.NewRequest)
 	case *useprioritycharging.Request:
@@ -506,7 +506,7 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 	case changeavailability.Request:
 		return encodeMessage(value, "Messages 1.8.1", fieldsChangeAvailabilityRequest, changeavailability.NewRequest, writeChangeAvailabilityRequest)
 	case changetransactiontariff.Request:
-		return encodeMessage(value, "Messages 1.9.1", fieldsChangeTransactionTariffRequest, alwaysValid(changetransactiontariff.NewRequest), writeChangeTransactionTariffRequest)
+		return encodeMessage(value, "Messages 1.9.1", fieldsChangeTransactionTariffRequest, changetransactiontariff.NewRequest, writeChangeTransactionTariffRequest)
 	case clearcache.Request:
 		return encodeMessage(value, "Messages 1.10.1", fieldsClearCacheRequest, alwaysValid(clearcache.NewRequest), writeClearCacheRequest)
 	case clearchargingprofile.Request:
@@ -524,7 +524,7 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 	case closeperiodiceventstream.Request:
 		return encodeMessage(value, "Messages 1.17.1", fieldsClosePeriodicEventStreamRequest, closeperiodiceventstream.NewRequest, writeClosePeriodicEventStreamRequest)
 	case costupdated.Request:
-		return encodeMessage(value, "Messages 1.18.1", fieldsCostUpdatedRequest, alwaysValid(costupdated.NewRequest), writeCostUpdatedRequest)
+		return encodeMessage(value, "Messages 1.18.1", fieldsCostUpdatedRequest, costupdated.NewRequest, writeCostUpdatedRequest)
 	case customerinformation.Request:
 		return encodeMessage(value, "Messages 1.19.1", fieldsCustomerInformationRequest, customerinformation.NewRequest, writeCustomerInformationRequest)
 	case datatransfer.Request:
@@ -664,7 +664,7 @@ func encodeRequestValue(value any) (json.RawMessage, error) {
 	case unpublishfirmware.Request:
 		return encodeMessage(value, "Messages 1.87.1", fieldsUnpublishFirmwareRequest, alwaysValid(unpublishfirmware.NewRequest), writeUnpublishFirmwareRequest)
 	case updatedynamicschedule.Request:
-		return encodeMessage(value, "Messages 1.88.1", fieldsUpdateDynamicScheduleRequest, alwaysValid(updatedynamicschedule.NewRequest), writeUpdateDynamicScheduleRequest)
+		return encodeMessage(value, "Messages 1.88.1", fieldsUpdateDynamicScheduleRequest, updatedynamicschedule.NewRequest, writeUpdateDynamicScheduleRequest)
 	case updatefirmware.Request:
 		return encodeMessage(value, "Messages 1.89.1", fieldsUpdateFirmwareRequest, updatefirmware.NewRequest, writeUpdateFirmwareRequest)
 	case useprioritycharging.Request:

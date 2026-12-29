@@ -173,7 +173,7 @@ func TestSamples(t *testing.T) {
 		),
 		"changetransactiontariff.Request": testutil.Build(
 			sample.ChangeTransactionTariffRequest,
-			testutil.NoError(changetransactiontariff.NewRequest),
+			changetransactiontariff.NewRequest,
 		),
 		"changetransactiontariff.Response": testutil.Build(
 			sample.ChangeTransactionTariffResponse,
@@ -245,7 +245,7 @@ func TestSamples(t *testing.T) {
 		),
 		"costupdated.Request": testutil.Build(
 			sample.CostUpdatedRequest,
-			testutil.NoError(costupdated.NewRequest),
+			costupdated.NewRequest,
 		),
 		"costupdated.Response": testutil.Build(
 			sample.CostUpdatedResponse,
@@ -801,7 +801,7 @@ func TestSamples(t *testing.T) {
 		),
 		"updatedynamicschedule.Request": testutil.Build(
 			sample.UpdateDynamicScheduleRequest,
-			testutil.NoError(updatedynamicschedule.NewRequest),
+			updatedynamicschedule.NewRequest,
 		),
 		"updatedynamicschedule.Response": testutil.Build(
 			sample.UpdateDynamicScheduleResponse,

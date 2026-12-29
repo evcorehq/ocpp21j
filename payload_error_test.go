@@ -9,6 +9,7 @@ import (
 
 	"github.com/evcorehq/ocpp21j"
 	"github.com/evcorehq/ocpp21messages/bootnotification"
+	"github.com/evcorehq/ocpp21messages/costupdated"
 	types "github.com/evcorehq/ocpp21types"
 )
 
@@ -68,6 +69,29 @@ func TestPayloadError_Unwrap(t *testing.T) {
 	)
 	if !errors.Is(err, ocpp21j.ErrInvalidMessage) ||
 		errors.Is(err, types.ErrEmptyValue) {
+		t.Fatalf(errFmtUnexpected, err)
+	}
+}
+
+// A decimal sent towards the Charging Station has at most six decimal places
+// (Part 2, Generic, section 2.1.4).
+func TestDecodeRequest_decimalPlaces(t *testing.T) {
+	t.Parallel()
+
+	_, err := ocpp21j.DecodeRequest[costupdated.Request](
+		json.RawMessage(`{"totalCost":1.123456,"transactionId":"T1"}`),
+	)
+	if err != nil {
+		t.Fatalf(errFmtUnexpected, err)
+	}
+
+	_, err = ocpp21j.DecodeRequest[costupdated.Request](
+		json.RawMessage(`{"totalCost":1.1234567,"transactionId":"T1"}`),
+	)
+
+	var broken *ocpp21j.PayloadError
+	if !errors.As(err, &broken) || broken.Field != "totalCost" ||
+		broken.ErrorCode != ocpp21j.ErrorCodePropertyConstraintViolation {
 		t.Fatalf(errFmtUnexpected, err)
 	}
 }

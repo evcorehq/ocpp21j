@@ -15,6 +15,7 @@ import (
 	"errors"
 	"fmt"
 	"math/big"
+	"strings"
 )
 
 // Sizes of RFC 7518 for the algorithms of section 7.3.
@@ -134,11 +135,13 @@ func checkKey(
 	return keyErr
 }
 
-// isP256 tells whether key is an EC key on the curve P-256.
+// isP256 tells whether key is an EC key on the curve P-256, with a point.
+// Package ecdsa panics for a key that has none.
 func isP256(key crypto.PublicKey) bool {
 	ecKey, isEC := key.(*ecdsa.PublicKey)
 
-	return isEC && ecKey != nil && ecKey.Curve == elliptic.P256()
+	return isEC && ecKey != nil && ecKey.Curve == elliptic.P256() &&
+		ecKey.X != nil && ecKey.Y != nil //nolint:staticcheck // Bytes panics.
 }
 
 // isLargeRSA tells whether key is an RSA key of at least minRSABits.
@@ -253,10 +256,19 @@ func readJWSMember(
 			section71)
 	}
 
-	value, err := base64.RawURLEncoding.DecodeString(text)
-	if err != nil {
+	value, isValid := decodeBase64URL(text)
+	if !isValid {
 		return nil, "", invalid(field, text, signedPayloadRule, section71)
 	}
 
 	return value, text, nil
+}
+
+// decodeBase64URL returns the octets of text, in base64url without padding. It
+// returns false for a text with a line break, which package base64 leaves out
+// and RFC 7515, section 5.2, does not allow.
+func decodeBase64URL(text string) ([]byte, bool) {
+	value, err := base64.RawURLEncoding.DecodeString(text)
+
+	return value, err == nil && !strings.ContainsAny(text, "\r\n")
 }

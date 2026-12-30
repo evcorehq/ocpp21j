@@ -144,7 +144,11 @@ func TestParse_emptyMessageId(t *testing.T) {
 func TestParse_invalidJSON(t *testing.T) {
 	t.Parallel()
 
-	checkFieldSection(t, parseErr(t, `[2,"1"`), fieldMessage, "4.1.2")
+	for _, data := range []string{
+		`[2,"1"`, `[2,"\ud800","Heartbeat",{}]`,
+	} {
+		checkFieldSection(t, parseErr(t, data), fieldMessage, "4.1.2")
+	}
 }
 
 func TestParse_notAnArray(t *testing.T) {
@@ -191,6 +195,21 @@ func TestParse_wrongLength(t *testing.T) {
 
 	for data, section := range sections {
 		checkFieldSection(t, parseErr(t, data), fieldMessage, section)
+	}
+}
+
+// The error does not count the elements of a long array.
+func TestParse_manyElements(t *testing.T) {
+	t.Parallel()
+
+	const count = 1000
+
+	err := parseErr(t, "[2"+strings.Repeat(",0", count)+"]")
+	checkFieldSection(t, err, fieldMessage, section421)
+
+	const want = "more than 5 elements"
+	if got := validationError(t, err).Value; got != want {
+		t.Errorf("Value = %q, want %q", got, want)
 	}
 }
 

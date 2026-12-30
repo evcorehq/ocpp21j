@@ -8,7 +8,6 @@ import (
 	"slices"
 	"strconv"
 	"strings"
-	"unicode/utf8"
 
 	types "github.com/evcorehq/ocpp21types"
 )
@@ -74,19 +73,42 @@ const (
 	noDigits = 0
 )
 
-// decoder collects the faults of one Payload.
+// maxFaults is the largest number of faults that an error for one Payload
+// joins. A Payload of 1 MiB can hold 300,000 empty items, and an error for each
+// of them would take hundreds of MiB.
+const maxFaults = 100
+
+// decoder collects the faults of one Payload, up to maxFaults.
 type decoder struct {
 	errs []error
+	// faults is the number of all faults, also of those that errs leaves
+	// out.
+	faults int
+}
+
+// newDecoder returns a decoder without a fault.
+func newDecoder() *decoder {
+	return &decoder{errs: nil, faults: noFaults}
 }
 
 // add records a fault.
 func (d *decoder) add(err *PayloadError) {
-	d.errs = append(d.errs, err)
+	d.faults++
+
+	if len(d.errs) < maxFaults {
+		d.errs = append(d.errs, err)
+	}
 }
 
 // count returns the number of faults so far.
 func (d *decoder) count() int {
-	return len(d.errs)
+	return d.faults
+}
+
+// isFull tells that the error has room for no other fault, so the rest of a
+// list does not need to be read.
+func (d *decoder) isFull() bool {
+	return d.faults >= maxFaults
 }
 
 // err returns the faults joined, or nil.
@@ -214,7 +236,7 @@ func openPayload(
 	payload json.RawMessage,
 	section string,
 ) (*object, bool) {
-	if !utf8.Valid(payload) || !json.Valid(payload) {
+	if !isJSON(payload) {
 		dec.fault(
 			ErrorCodeFormatViolation, "", string(payload),
 			jsonRule, specName+section412,
@@ -288,6 +310,10 @@ func (obj *object) take(name string) (json.RawMessage, bool) {
 // define (section 9), in the order of their names.
 func (obj *object) finish() {
 	for _, name := range slices.Sorted(maps.Keys(obj.fields)) {
+		if obj.dec.isFull() {
+			return
+		}
+
 		obj.dec.fault(
 			ErrorCodeProtocolError,
 			joinPath(obj.path, name),
@@ -464,7 +490,11 @@ func integer(
 	path string,
 	raw json.RawMessage,
 ) (types.Integer, bool) {
-	digits, isInteger := integerDigits(raw)
+	digits, isInteger := "", isJSONNumber(raw)
+	if isInteger {
+		digits, isInteger = integerText(string(raw))
+	}
+
 	if !isInteger {
 		obj.dec.typeFault(path, string(raw), typeInteger, obj.section)
 
@@ -492,29 +522,6 @@ func integer(
 	value, _ := types.NewInteger(int(number))
 
 	return value, true
-}
-
-// integerDigits returns raw, a JSON number with a zero fractional part, as
-// an optional minus sign and digits. It returns false if raw is not a JSON
-// number, or has a fraction that is not zero.
-func integerDigits(raw json.RawMessage) (string, bool) {
-	if !isJSONNumber(raw) {
-		return "", false
-	}
-
-	text := decimalNotation(string(raw))
-
-	integerPart, fractionPart, _ := strings.Cut(text, decimalPoint)
-	if strings.Trim(fractionPart, zeroDigit) != "" ||
-		strings.ContainsAny(integerPart, exponentMarks) {
-		return "", false
-	}
-
-	if integerPart == minusSign+zeroDigit {
-		return zeroDigit, true
-	}
-
-	return integerPart, true
 }
 
 // isJSONNumber reports whether raw is a JSON number.
@@ -607,15 +614,33 @@ func list[T any](
 			return nil, false
 		}
 
-		before := obj.dec.count()
-		values := make([]T, len(items))
+		return listItems(obj, path, items, item)
+	}
+}
 
-		for index, itemRaw := range items {
-			values[index], _ = item(obj, indexPath(path, index), itemRaw)
+// listItems reads the items of the list at path of obj with item. It stops when
+// the error has room for no other fault.
+func listItems[T any](
+	obj *object,
+	path string,
+	items []json.RawMessage,
+	item valueParser[T],
+) ([]T, bool) {
+	before := obj.dec.count()
+	// The values take much more memory than their JSON text, so a long list
+	// of empty items gets no room before its items are read.
+	values := make([]T, noItems, min(len(items), maxFaults))
+
+	for index, raw := range items {
+		if obj.dec.isFull() {
+			return nil, false
 		}
 
-		return values, obj.dec.count() == before
+		value, _ := item(obj, indexPath(path, index), raw)
+		values = append(values, value)
 	}
+
+	return values, obj.dec.count() == before
 }
 
 // inRange reports whether count is at least minItems and, if maxItems is
@@ -704,7 +729,7 @@ func decodeInto[F, P any](
 	read func(obj *object) F,
 	build func(F) (P, error),
 ) error {
-	dec := &decoder{errs: nil}
+	dec := newDecoder()
 
 	obj, isObject := openPayload(dec, payload, section)
 	if !isObject {
@@ -738,11 +763,10 @@ const maxExponent = 100
 
 // Parts of a JSON number and of decimal notation.
 const (
-	exponentMark  = "e"
-	exponentMarks = "eE"
-	minusSign     = "-"
-	decimalPoint  = "."
-	zeroDigit     = "0"
+	exponentMark = "e"
+	minusSign    = "-"
+	decimalPoint = "."
+	zeroDigit    = "0"
 )
 
 // The JSON literals of a boolean.

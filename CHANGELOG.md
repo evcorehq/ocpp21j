@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.2.1] - 2026-12-30
+
 ### Bug Fixes
 
 - The error of `DecodeRequest` and `DecodeResponse` joins at most 100 faults,
@@ -219,7 +221,8 @@ and benchmark suites cover the codec.
   `github.com/evcorehq/ocpp21types` v1.1.0, the module paths of the two
   libraries in the evcorehq organization. ([#17])
 
-[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.2.0...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.2.1...HEAD
+[1.2.1]: https://github.com/evcorehq/ocpp21j/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/evcorehq/ocpp21j/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/evcorehq/ocpp21j/compare/v1.1.0...v1.1.1
 [1.1.0]: https://github.com/evcorehq/ocpp21j/compare/v1.0.0...v1.1.0

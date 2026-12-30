@@ -396,6 +396,10 @@ func signCases(t *testing.T, result ocpp21j.CallResult) map[string]signCase {
 		"nil key": {
 			bootCall(t), esAlgorithm, nil, nil, fieldAlgorithm, section73,
 		},
+		"key that was not loaded": {
+			bootCall(t), esAlgorithm, (*ecdsa.PrivateKey)(nil), nil,
+			fieldAlgorithm, section73,
+		},
 		"RSA key for ES256": {
 			bootCall(t), esAlgorithm, keys().rsa, nil, fieldAlgorithm,
 			section73,
@@ -606,7 +610,11 @@ func TestSignature_Verify_errors(t *testing.T) {
 	smallRSA := keys().smallRSA.public
 	otherRSA := &mustRSA(t).PublicKey
 
-	var zero ocpp21j.Signature
+	var (
+		zero  ocpp21j.Signature
+		noEC  *ecdsa.PublicKey
+		noRSA *rsa.PublicKey
+	)
 
 	for name, test := range map[string]struct {
 		signature ocpp21j.Signature
@@ -621,6 +629,11 @@ func TestSignature_Verify_errors(t *testing.T) {
 		"EC key, RS256":  {rsSignature, otherEC, fieldAlgorithm, section73},
 		"private EC key": {esSignature, privateEC, fieldAlgorithm, section73},
 		"other RSA key":  {rsSignature, otherRSA, fieldSignature, section72},
+		"no EC key":      {esSignature, noEC, fieldAlgorithm, section73},
+		"no RSA key":     {rsSignature, noRSA, fieldAlgorithm, section73},
+		"empty RSA key": {
+			rsSignature, new(rsa.PublicKey), fieldAlgorithm, section73,
+		},
 	} {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()

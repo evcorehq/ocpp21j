@@ -4,6 +4,7 @@ import (
 	"bytes"
 	"encoding/json"
 	"errors"
+	"slices"
 	"strconv"
 	"unicode/utf8"
 )
@@ -98,6 +99,10 @@ const (
 	callLength       = 4
 	callResultLength = 3
 	callErrorLength  = 5
+	// maxElements is the largest number of elements of a message.
+	maxElements = callErrorLength
+	// extraElement is one element more, which no message has.
+	extraElement = 1
 )
 
 // Parse returns the [Message] in data: a [Call], a [CallResult], a
@@ -230,14 +235,26 @@ func parseWrapper(data []byte) ([]json.RawMessage, error) {
 		return nil, jsonErr
 	}
 
-	var elements []json.RawMessage
+	// An array has room for one element more than a message can have, and
+	// json.Unmarshal drops the others. A slice would keep all of them.
+	var elements [maxElements + extraElement]json.RawMessage
 
 	unmarshalErr := json.Unmarshal(data, &elements)
-	if unmarshalErr != nil || len(elements) == emptyLength {
+	if unmarshalErr != nil || elements[messageTypeIndex] == nil {
 		return nil, invalid(fieldMessage, string(data), wrapperRule, section41)
 	}
 
-	return elements, nil
+	count := slices.IndexFunc(elements[:], isMissing)
+	if count < emptyLength {
+		count = len(elements)
+	}
+
+	return elements[:count], nil
+}
+
+// isMissing tells whether the array of the message has no such element.
+func isMissing(element json.RawMessage) bool {
+	return element == nil
 }
 
 // parseMessageType returns the MessageTypeId in raw, if it is one of the
@@ -270,11 +287,13 @@ func checkLength(
 	length int,
 	rule, section string,
 ) error {
+	count := strconv.Itoa(len(elements)) + " elements"
+	if len(elements) > maxElements {
+		count = "more than " + strconv.Itoa(maxElements) + " elements"
+	}
+
 	if len(elements) != length {
-		return invalid(
-			fieldMessage, strconv.Itoa(len(elements))+" elements",
-			rule, section,
-		)
+		return invalid(fieldMessage, count, rule, section)
 	}
 
 	return nil
@@ -462,10 +481,9 @@ func parseString(
 }
 
 // checkJSON returns a *ValidationError for field if value is not valid
-// JSON encoded with UTF-8 (section 4.1.2). json.Valid alone accepts
-// invalid UTF-8 in a string.
+// JSON encoded with UTF-8 (section 4.1.2), as isJSON says.
 func checkJSON(field string, value []byte) error {
-	if !utf8.Valid(value) || !json.Valid(value) {
+	if !isJSON(value) {
 		return invalid(field, string(value), jsonRule, section412)
 	}
 

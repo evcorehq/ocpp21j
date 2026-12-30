@@ -8,6 +8,21 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- The error of `DecodeRequest` and `DecodeResponse` joins at most 100 faults,
+  and `Parse` keeps no more elements than a message can have. One frame of 1 MiB
+  could take 727 MiB of memory.
+- Half of a surrogate pair, such as `"\ud800"`, is not valid JSON text. It was
+  read as U+FFFD, so the answer to a CALL had another MessageId (section 4.1.4).
+- `EncodeRequest` and `EncodeResponse` refuse a customData name that is not
+  UTF-8 (section 4.1.2).
+- A whole number with an exponent over 100, such as `1e101`, is an integer out
+  of range: PropertyConstraintViolation, not TypeConstraintViolation. `0e101` is
+  0.
+- `Sign` and `Signature.Verify` return an error for a nil key pointer. They
+  panicked.
+
 ### Build System
 
 - `make test-fuzz` fails when a package does not compile. Before, it left out the
@@ -15,6 +30,7 @@ with the section names of Conventional Changelog. The project follows
 - CI also shows the compile errors of `go vet` at their line in the pull request.
 - CI shows the last diagnostic of a tool also when its output has no line break
   at the end.
+- Use the main commits of `ocpp21types` and `ocpp21messages`.
 
 ## [1.2.0] - 2026-12-29
 

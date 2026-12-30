@@ -5,12 +5,14 @@ package ocpp21j
 import (
 	"encoding/json"
 	"errors"
+	"fmt"
 	"strings"
 	"testing"
 
 	"github.com/evcorehq/ocpp21messages/bootnotification"
 	"github.com/evcorehq/ocpp21messages/datatransfer"
 	"github.com/evcorehq/ocpp21messages/heartbeat"
+	"github.com/evcorehq/ocpp21messages/notifyevent"
 	"github.com/evcorehq/ocpp21messages/sendlocallist"
 	types "github.com/evcorehq/ocpp21types"
 )
@@ -233,6 +235,40 @@ func TestDecodeRequest_twoItems(t *testing.T) {
 	}
 }
 
+// A Payload of 1 MiB can have hundreds of thousands of faults. The error joins
+// the first 100, in the lists and in the fields that no class has.
+func TestDecodeRequest_joinsAtMost100Faults(t *testing.T) {
+	t.Parallel()
+
+	const (
+		want = 100
+		many = 150
+	)
+
+	items := strings.Repeat("{},", many) + `{}]}`
+
+	var names strings.Builder
+	for number := range many {
+		_, _ = fmt.Fprintf(&names, `"x%d":1,`, number)
+	}
+
+	for name, payload := range map[string]string{
+		"items":  `{"eventData":[` + items,
+		"fields": textOpen + names.String() + `"y":1}`,
+	} {
+		t.Run(name, func(t *testing.T) {
+			t.Parallel()
+
+			_, err := DecodeRequest[notifyevent.Request](
+				json.RawMessage(payload),
+			)
+			if got := len(faultsOf(err)); got != want {
+				t.Errorf("the error joins %d faults, want %d", got, want)
+			}
+		})
+	}
+}
+
 func TestDecodeResponse_integer(t *testing.T) {
 	t.Parallel()
 
@@ -245,7 +281,9 @@ func TestDecodeResponse_integer(t *testing.T) {
 		}
 	}
 
-	for _, number := range []string{"-0", "2147483647", "-2147483648"} {
+	for _, number := range []string{
+		"-0", "0e101", "2147483647", "-2147483648",
+	} {
 		_, err := DecodeResponse[bootnotification.Response](
 			json.RawMessage(bootResponse + number + textClose),
 		)
@@ -265,7 +303,9 @@ func TestDecodeResponse_integerFaults(t *testing.T) {
 			{codeProperty, fieldIntv},
 		}},
 		{"fraction", bootResponse + "3.5}", wrongType},
-		{"large exponent", bootResponse + "1e999}", wrongType},
+		{"large exponent", bootResponse + "1e999}", []fault{
+			{codeProperty, fieldIntv},
+		}},
 		{"string", bootResponse + `"30"}`, wrongType},
 		{"boolean", bootResponse + "true}", wrongType},
 	}, func(payload json.RawMessage) error {
@@ -345,6 +385,21 @@ func TestEncodeRequest_customData(t *testing.T) {
 	)
 }
 
+// A name that is not UTF-8 is refused. Written as U+FFFD, two names can become
+// one.
+func TestEncodeRequest_customDataNameNotUTF8(t *testing.T) {
+	t.Parallel()
+
+	vendorId, _ := types.NewString255(vendor)
+	custom := types.NewCustomDataType(types.CustomDataTypeFields{
+		VendorId:   vendorId,
+		Properties: map[string]json.RawMessage{"a\xff": json.RawMessage("1")},
+	})
+
+	_, err := EncodeRequest(dataTransfer(nil, &custom))
+	requireFaults(t, err, fault{codeFormat, "customData"})
+}
+
 func TestEncodeResponse_zeroValue(t *testing.T) {
 	t.Parallel()
 
@@ -364,7 +419,7 @@ func TestAppendString(t *testing.T) {
 // testObject returns an object with no fields and a new decoder.
 func testObject() *object {
 	return &object{
-		dec: &decoder{errs: nil}, path: "", section: "", fields: nil,
+		dec: newDecoder(), path: "", section: "", fields: nil,
 	}
 }
 
@@ -387,7 +442,7 @@ func TestBoolean(t *testing.T) {
 		}
 	}
 
-	out := &jsonWriter{buf: nil, dec: decoder{errs: nil}}
+	out := &jsonWriter{buf: nil, dec: *newDecoder()}
 	writeBoolean(out, "", true)
 
 	if string(out.buf) != jsonTrue {

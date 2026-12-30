@@ -185,7 +185,7 @@ func writeBoolean(out *jsonWriter, _ string, value bool) {
 // records a FormatViolation if value is not valid JSON encoded
 // with UTF-8 (section 4.1.2), and writes null in its place.
 func writeAnyJSON(out *jsonWriter, path string, value json.RawMessage) {
-	if !utf8.Valid(value) || !json.Valid(value) {
+	if !isJSON(value) {
 		out.dec.fault(
 			ErrorCodeFormatViolation, path, string(value),
 			jsonRule, specName+section412,
@@ -208,16 +208,20 @@ func writeCustomData(out *jsonWriter, path string, value types.CustomDataType) {
 
 	properties := value.Properties()
 	for _, name := range slices.Sorted(maps.Keys(properties)) {
-		if name == vendorIdName {
+		switch {
+		case name == vendorIdName:
 			out.dec.fault(
 				ErrorCodeFormatViolation, joinPath(path, name),
 				string(properties[name]), duplicateNameRule, rfc8259Section4,
 			)
-
-			continue
+		case !utf8.ValidString(name):
+			out.dec.fault(
+				ErrorCodeFormatViolation, path, name,
+				jsonRule, specName+section412,
+			)
+		default:
+			writeField(obj, name, properties[name], writeAnyJSON)
 		}
-
-		writeField(obj, name, properties[name], writeAnyJSON)
 	}
 
 	obj.end()
@@ -235,7 +239,7 @@ func encodeMessage[F, P any](
 	build func(F) (P, error),
 	write writeFunc[P],
 ) (json.RawMessage, error) {
-	out := &jsonWriter{buf: nil, dec: decoder{errs: nil}}
+	out := &jsonWriter{buf: nil, dec: *newDecoder()}
 
 	_, err := build(fields(value))
 	if err != nil {

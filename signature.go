@@ -109,31 +109,44 @@ func checkKey(
 	key crypto.PublicKey,
 	sentinel error,
 ) error {
-	keyErr := invalid(headerAlgorithm, algorithm.String(), "", section73)
-	keyErr.Err = sentinel
+	var rule string
 
 	switch algorithm {
 	case SignatureAlgorithmES256:
-		ecKey, isEC := key.(*ecdsa.PublicKey)
-		if !isEC || ecKey.Curve != elliptic.P256() {
-			keyErr.Rule = ecKeyRule
-
-			return keyErr
+		if isP256(key) {
+			return nil
 		}
+
+		rule = ecKeyRule
 	case SignatureAlgorithmRS256, SignatureAlgorithmRS384:
-		rsaKey, isRSA := key.(*rsa.PublicKey)
-		if !isRSA || rsaKey.N.BitLen() < minRSABits {
-			keyErr.Rule = rsaKeyRule
-
-			return keyErr
+		if isLargeRSA(key) {
+			return nil
 		}
-	default:
-		keyErr.Rule = algorithmRule
 
-		return keyErr
+		rule = rsaKeyRule
+	default:
+		rule = algorithmRule
 	}
 
-	return nil
+	keyErr := invalid(headerAlgorithm, algorithm.String(), rule, section73)
+	keyErr.Err = sentinel
+
+	return keyErr
+}
+
+// isP256 tells whether key is an EC key on the curve P-256.
+func isP256(key crypto.PublicKey) bool {
+	ecKey, isEC := key.(*ecdsa.PublicKey)
+
+	return isEC && ecKey != nil && ecKey.Curve == elliptic.P256()
+}
+
+// isLargeRSA tells whether key is an RSA key of at least minRSABits.
+func isLargeRSA(key crypto.PublicKey) bool {
+	rsaKey, isRSA := key.(*rsa.PublicKey)
+
+	return isRSA && rsaKey != nil && rsaKey.N != nil &&
+		rsaKey.N.BitLen() >= minRSABits
 }
 
 // hashOf returns the hash function of algorithm, one of section 7.3.

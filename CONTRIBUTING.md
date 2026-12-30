@@ -58,12 +58,15 @@ level. Run `make check` before you push; `make test-fuzz` and
 
 ## API changes
 
-The "Checks" job of CI compares the exported API of every pull request with
-its base commit. An incompatible change fails the job, unless a commit of the
-pull request declares it breaking, in the Conventional Commits form
-(`type!:` in the subject or a `BREAKING CHANGE:` footer). The module path has
-no major-version suffix: it stays `github.com/evcorehq/ocpp21j`, also
-after a breaking change. Run it locally before you open a pull request:
+The "Checks" job of CI compares the exported API of every pull request with its
+base commit. An incompatible change fails the job, unless a commit of the pull
+request declares it breaking, in the Conventional Commits form (`type!:` in the
+subject or a `BREAKING CHANGE:` footer). The module path stays
+`github.com/evcorehq/ocpp21j` for v0 and v1, also after a breaking
+change before v1.0.0. From v2.0.0 on, Go needs the major version of the release
+at the end of the path: `github.com/evcorehq/ocpp21j/v2` for v2,
+`github.com/evcorehq/ocpp21j/v3` for v3. Run it locally before you open a pull
+request:
 
 - `make api-diff` compares your working tree with `origin/main`
   (set `API_BASE` to compare with another git ref).

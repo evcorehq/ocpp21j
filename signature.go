@@ -250,8 +250,9 @@ func readJWSMember(
 
 	var text string
 
+	// The value null is no string, but Unmarshal takes it for an empty one.
 	err := json.Unmarshal(raw, &text)
-	if err != nil {
+	if err != nil || string(raw) == "null" {
 		return nil, "", invalid(field, string(raw), signedPayloadRule,
 			section71)
 	}

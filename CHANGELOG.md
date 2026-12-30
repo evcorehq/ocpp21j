@@ -21,6 +21,8 @@ with the section names of Conventional Changelog. The project follows
 - `Sign` and `Signature.Verify` return an error for an EC key with no point.
   They did panic.
   ([#40](https://github.com/evcorehq/ocpp21j/pull/40))
+- `ExtractSigned` refuses a `<SignedPayload>` whose `protected`, `payload` or
+  `signature` is `null` (section 7.1; RFC 7515, section 7.2.1).
 
 ### Build System
 

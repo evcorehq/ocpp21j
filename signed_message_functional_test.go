@@ -522,6 +522,11 @@ func extractCases() map[string]extractCase {
 			protectedStart + encode(goodHeader) + `","payload":"e3\n0",` +
 				`"signature":"c2ln"}`, fieldSignedPayload, section71,
 		},
+		"signature null": {
+			protectedStart + encode(goodHeader) +
+				`","payload":"e30","signature":null}`,
+			fieldSignature, section71,
+		},
 		"signature line break": {
 			protectedStart + encode(goodHeader) + `","payload":"e30",` +
 				`"signature":"c2\nln"}`, fieldSignature, section71,

@@ -515,8 +515,8 @@ func extractCases() map[string]extractCase {
 			fieldProtected, section71,
 		},
 		"protected line break": {
-			`{"protected":"e3\r\n0","payload":"e30","signature":""}`,
-			fieldProtected, section71,
+			protectedStart + encode(goodHeader) + `\r\n","payload":"e30",` +
+				`"signature":"c2ln"}`, fieldProtected, section71,
 		},
 		"payload line break": {
 			protectedStart + encode(goodHeader) + `","payload":"e3\n0",` +

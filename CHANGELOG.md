@@ -12,12 +12,15 @@ with the section names of Conventional Changelog. The project follows
 
 - `Parse` checks half of a surrogate pair, such as `"\ud83d"`, for each element.
   The error of a Payload names the MessageType and the `MessageId` again, so the
-  application can answer the message. Before, it could not.
+  application can answer the message. Before, it could not (section 4.1.2).
+  ([#40](https://github.com/evcorehq/ocpp21j/pull/40))
 - `ExtractSigned` refuses a `<SignedPayload>` with a line break in a base64url
   text, or with a JWS Protected Header that is not UTF-8 (section 7.1; RFC 7515,
   section 5.2).
+  ([#40](https://github.com/evcorehq/ocpp21j/pull/40))
 - `Sign` and `Signature.Verify` return an error for an EC key with no point.
   They did panic.
+  ([#40](https://github.com/evcorehq/ocpp21j/pull/40))
 
 ### Build System
 

@@ -78,6 +78,14 @@ var keys = sync.OnceValue(func() testKeys {
 	}
 })
 
+// emptyECKey returns a P-256 key with no number and no point.
+func emptyECKey() *ecdsa.PrivateKey {
+	key := new(ecdsa.PrivateKey)
+	key.Curve = elliptic.P256()
+
+	return key
+}
+
 // smallRSAKey returns a signer whose public key is an RSA key of 1024
 // bits, below the minimum of RFC 7518, section 3.3. Sign and Verify reject
 // it before they use it, so it needs no private key.
@@ -400,6 +408,10 @@ func signCases(t *testing.T, result ocpp21j.CallResult) map[string]signCase {
 			bootCall(t), esAlgorithm, (*ecdsa.PrivateKey)(nil), nil,
 			fieldAlgorithm, section73,
 		},
+		"EC key with no point": {
+			bootCall(t), esAlgorithm, emptyECKey(), nil, fieldAlgorithm,
+			section73,
+		},
 		"RSA key for ES256": {
 			bootCall(t), esAlgorithm, keys().rsa, nil, fieldAlgorithm,
 			section73,
@@ -502,6 +514,18 @@ func extractCases() map[string]extractCase {
 			`{"protected":"e30=","payload":"e30","signature":""}`,
 			fieldProtected, section71,
 		},
+		"protected line break": {
+			`{"protected":"e3\r\n0","payload":"e30","signature":""}`,
+			fieldProtected, section71,
+		},
+		"payload line break": {
+			protectedStart + encode(goodHeader) + `","payload":"e3\n0",` +
+				`"signature":"c2ln"}`, fieldSignedPayload, section71,
+		},
+		"signature line break": {
+			protectedStart + encode(goodHeader) + `","payload":"e30",` +
+				`"signature":"c2\nln"}`, fieldSignature, section71,
+		},
 		"header array": {jws(`[]`, fnEmptyObject), fieldProtected, section71},
 		"header null": {
 			jws(fnJSONNull, fnEmptyObject), fieldProtected, section71,
@@ -557,6 +581,17 @@ func headerCases() map[string]extractCase {
 			jws(headerStart+
 				`"OCPPMessageTypedId":2,"x5t#S256":"c2ln"}`, fnEmptyObject),
 			fieldHash, section74,
+		},
+		"x5t#S256 line break": {
+			jws(headerStart+`"OCPPMessageTypedId":2,"x5t#S256":"`+
+				encode(string(make([]byte, sha256.Size)))+`\n"}`,
+				fnEmptyObject),
+			fieldHash, section74,
+		},
+		"header not UTF-8": {
+			jws(headerStart+`"OCPPMessageTypedId":2,"kid":"`+"\xff"+`"}`,
+				fnEmptyObject),
+			fieldProtected, section71,
 		},
 		"payload array": {jws(goodHeader, `[]`), fieldSignedPayload, section71},
 		"payload text":  {jws(goodHeader, `{`), fieldSignedPayload, section71},
@@ -630,7 +665,10 @@ func TestSignature_Verify_errors(t *testing.T) {
 		"private EC key": {esSignature, privateEC, fieldAlgorithm, section73},
 		"other RSA key":  {rsSignature, otherRSA, fieldSignature, section72},
 		"no EC key":      {esSignature, noEC, fieldAlgorithm, section73},
-		"no RSA key":     {rsSignature, noRSA, fieldAlgorithm, section73},
+		"empty EC key": {
+			esSignature, &emptyECKey().PublicKey, fieldAlgorithm, section73,
+		},
+		"no RSA key": {rsSignature, noRSA, fieldAlgorithm, section73},
 		"empty RSA key": {
 			rsSignature, new(rsa.PublicKey), fieldAlgorithm, section73,
 		},

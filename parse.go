@@ -122,6 +122,8 @@ const (
 //     object or null (section 4.1.5), errorCode a value of Table 9,
 //     errorDescription a string of at most 255 characters and errorDetails
 //     a JSON object (Table 7).
+//     No text has the escape of half of a surrogate pair, such as "\ud800":
+//     it stands for no character (section 4.1.2).
 //
 // It returns an error as soon as step 1, 2 or 3 fails. In step 4 it checks
 // every element and joins one [*ValidationError] for each element that
@@ -230,9 +232,10 @@ func readMessageId(elements []json.RawMessage) *MessageId {
 
 // parseWrapper returns the elements of the JSON array in data.
 func parseWrapper(data []byte) ([]json.RawMessage, error) {
-	jsonErr := checkJSON(fieldMessage, data)
-	if jsonErr != nil {
-		return nil, jsonErr
+	// Each element checks its own surrogate pairs, so that the error of a
+	// Payload names the message to answer.
+	if !utf8.Valid(data) || !json.Valid(data) {
+		return nil, invalid(fieldMessage, string(data), jsonRule, section412)
 	}
 
 	// An array has room for one element more than a message can have, and
@@ -465,7 +468,7 @@ func parseErrorDescription(raw json.RawMessage) (string, error) {
 
 // parseString returns the JSON string in raw. It returns a
 // *ValidationError for field with rule and section if raw is not a JSON
-// string.
+// string, and one with jsonRule if raw has half of a surrogate pair.
 func parseString(
 	raw json.RawMessage,
 	field, rule, section string,
@@ -475,6 +478,11 @@ func parseString(
 	unmarshalErr := json.Unmarshal(raw, &value)
 	if unmarshalErr != nil || raw[firstByte] != '"' {
 		return "", invalid(field, string(raw), rule, section)
+	}
+
+	jsonErr := checkJSON(field, raw)
+	if jsonErr != nil {
+		return "", jsonErr
 	}
 
 	return value, nil

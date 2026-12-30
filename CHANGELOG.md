@@ -8,6 +8,17 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+### Bug Fixes
+
+- `Parse` checks half of a surrogate pair, such as `"\ud83d"`, for each element.
+  The error of a Payload names the MessageType and the `MessageId` again, so the
+  application can answer the message. Before, it could not.
+- `ExtractSigned` refuses a `<SignedPayload>` with a line break in a base64url
+  text, or with a JWS Protected Header that is not UTF-8 (section 7.1; RFC 7515,
+  section 5.2).
+- `Sign` and `Signature.Verify` return an error for an EC key with no point.
+  They did panic.
+
 ### Build System
 
 - CI keeps the Go modules and the compiled code between runs, and skips its jobs

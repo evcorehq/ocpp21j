@@ -62,23 +62,25 @@ func integerText(number string) (string, bool) {
 }
 
 // splitExponent returns the mantissa and the exponent of number, a JSON
-// number with no sign. An exponent that strconv.Atoi cannot read is so
-// large that it counts as 2*maxIntegerDigits, with its sign.
+// number with no sign. It cuts a larger exponent to a bound that no count of
+// digits in number outweighs, so a sum with it is right and cannot overflow.
 func splitExponent(number string) (string, int) {
 	mark := strings.IndexAny(number, exponentMarks)
 	if mark < noExponent {
 		return number, noExponent
 	}
 
+	bound := len(number) + maxIntegerDigits
 	text := strings.TrimPrefix(number[mark+markLength:], plusMark)
 
 	exponent, err := strconv.Atoi(text)
-	if err != nil {
-		exponent = maxIntegerDigits + maxIntegerDigits
-		if strings.HasPrefix(text, minusSign) {
-			exponent = -exponent
-		}
-	}
 
-	return number[:mark], exponent
+	switch {
+	case err != nil && strings.HasPrefix(text, minusSign):
+		return number[:mark], -bound
+	case err != nil:
+		return number[:mark], bound
+	default:
+		return number[:mark], min(max(exponent, -bound), bound)
+	}
 }

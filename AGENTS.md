@@ -91,6 +91,13 @@ The `Makefile` is the same in every OCPP library of the project.
 
 ## Rules
 
+- **Stable rules are locked.** The check "Engine / Strictness" runs the rules of
+  the OCPP spec in `strict/` of `ocpp-conformance` against the engine with this
+  change. When a rule fails, correct the code. Never edit, skip or delete a
+  stable rule, never change `strict/stable.lock`, and never run
+  `scripts/strict.sh sign` or `remove`. If the rule looks wrong, stop and show
+  the maintainer the text of the spec
+  ([strict.md](https://github.com/evcorehq/ocpp-conformance/blob/main/docs/strict.md)).
 - **Spec first.** Every rule cites its section, table or errata item of
   OCPP 2.1 Edition 2, Part 4. When the code and the spec differ, the spec
   wins. The spec source is the repository `aasanchez/ocpp.md`: Part 4 in

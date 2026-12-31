@@ -3,6 +3,6 @@ module github.com/evcorehq/ocpp21j
 go 1.26
 
 require (
-	github.com/evcorehq/ocpp21messages v1.2.1
-	github.com/evcorehq/ocpp21types v1.1.2
+	github.com/evcorehq/ocpp21messages v1.2.2
+	github.com/evcorehq/ocpp21types v1.2.0
 )

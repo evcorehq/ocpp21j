@@ -8,6 +8,8 @@ with the section names of Conventional Changelog. The project follows
 
 ## [Unreleased]
 
+## [1.2.2] - 2026-12-31
+
 ### Bug Fixes
 
 - `ExtractSigned` checks the member `header`, the JWS Unprotected Header. It
@@ -33,6 +35,16 @@ with the section names of Conventional Changelog. The project follows
   `signature` is `null` (section 7.1; RFC 7515, section 7.2.1).
   Before, it read `null` as empty text.
   ([#41](https://github.com/evcorehq/ocpp21j/pull/41))
+- `DecodeRequest` refuses a PublishFirmwareStatusNotificationRequest with status
+  Published and no location: "Required if status is Published" (Part 2,
+  Messages, section 1.61.1). The rule is the one of `ocpp21messages` v1.2.2.
+  ([#45](https://github.com/evcorehq/ocpp21j/pull/45))
+- `DecodeRequest` and `DecodeResponse` accept a dateTime with a leap second,
+  such as `2016-12-31T23:59:60Z` (RFC 3339, section 5.7), and `DecodeRequest`
+  accepts a `randomizedDelay` in a reported profile with the purpose
+  ChargingStationExternalConstraints (Smart Charging, K01.FR.95). The rules are
+  the ones of `ocpp21types` v1.2.0.
+  ([#45](https://github.com/evcorehq/ocpp21j/pull/45))
 
 ### Build System
 
@@ -260,7 +272,8 @@ and benchmark suites cover the codec.
   `github.com/evcorehq/ocpp21types` v1.1.0, the module paths of the two
   libraries in the evcorehq organization. ([#17])
 
-[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.2.1...HEAD
+[Unreleased]: https://github.com/evcorehq/ocpp21j/compare/v1.2.2...HEAD
+[1.2.2]: https://github.com/evcorehq/ocpp21j/compare/v1.2.1...v1.2.2
 [1.2.1]: https://github.com/evcorehq/ocpp21j/compare/v1.2.0...v1.2.1
 [1.2.0]: https://github.com/evcorehq/ocpp21j/compare/v1.1.1...v1.2.0
 [1.1.1]: https://github.com/evcorehq/ocpp21j/compare/v1.1.0...v1.1.1

@@ -470,17 +470,7 @@ func TestExtractSigned_errors(t *testing.T) {
 	_, _, err = ocpp21j.ExtractSigned(bootCall(t))
 	fnCheckFieldSection(t, err, fnFieldAction, section71)
 
-	// The Action before "-Signed" is the one of a normal message.
-	twice, err := ocpp21j.NewCall(fnSampleMessageId(t), signedBoot+"-Signed",
-		json.RawMessage(jws(`{"alg":"ES256","OCPPAction":"`+
-			string(signedBoot)+`","OCPPMessageTypedId":2}`, fnEmptyObject)),
-	)
-	if err != nil {
-		t.Fatalf(fnErrFmtUnexpected, err)
-	}
-
-	_, _, err = ocpp21j.ExtractSigned(twice)
-	fnCheckFieldSection(t, err, fnFieldAction, section71)
+	checkSignedTwice(t)
 
 	for name, test := range extractCases() {
 		t.Run(name, func(t *testing.T) {
@@ -491,6 +481,29 @@ func TestExtractSigned_errors(t *testing.T) {
 			)
 			fnCheckFieldSection(t, extractErr, test.field, test.section)
 		})
+	}
+}
+
+// checkSignedTwice checks that the Action before "-Signed" is the one of a
+// normal message.
+func checkSignedTwice(t *testing.T) {
+	t.Helper()
+
+	const suffix = "-Signed"
+
+	for _, action := range []ocpp21j.Action{suffix, signedBoot} {
+		payload := jws(`{"alg":"ES256","OCPPAction":"`+string(action)+
+			`","OCPPMessageTypedId":2}`, fnEmptyObject)
+
+		twice, err := ocpp21j.NewCall(
+			fnSampleMessageId(t), action+suffix, json.RawMessage(payload),
+		)
+		if err != nil {
+			t.Fatalf(fnErrFmtUnexpected, err)
+		}
+
+		_, _, err = ocpp21j.ExtractSigned(twice)
+		fnCheckFieldSection(t, err, fnFieldAction, section71)
 	}
 }
 

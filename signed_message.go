@@ -402,7 +402,8 @@ func ExtractSigned(message Message) (Message, Signature, error) {
 
 	action := Action(strings.TrimSuffix(string(fields.action), signedSuffix))
 
-	if !fields.action.IsSigned() || action.IsSigned() {
+	if !fields.action.IsSigned() ||
+		strings.HasSuffix(string(action), signedSuffix) {
 		return nil, Signature{}, invalid(
 			fieldAction, string(fields.action), signedActionRule, section71,
 		)

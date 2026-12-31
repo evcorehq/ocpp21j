@@ -17,6 +17,7 @@ import (
 	"io"
 	"maps"
 	"math/big"
+	"strings"
 	"sync"
 	"testing"
 	"time"
@@ -469,6 +470,18 @@ func TestExtractSigned_errors(t *testing.T) {
 	_, _, err = ocpp21j.ExtractSigned(bootCall(t))
 	fnCheckFieldSection(t, err, fnFieldAction, section71)
 
+	// The Action before "-Signed" is the one of a normal message.
+	twice, err := ocpp21j.NewCall(fnSampleMessageId(t), signedBoot+"-Signed",
+		json.RawMessage(jws(`{"alg":"ES256","OCPPAction":"`+
+			string(signedBoot)+`","OCPPMessageTypedId":2}`, fnEmptyObject)),
+	)
+	if err != nil {
+		t.Fatalf(fnErrFmtUnexpected, err)
+	}
+
+	_, _, err = ocpp21j.ExtractSigned(twice)
+	fnCheckFieldSection(t, err, fnFieldAction, section71)
+
 	for name, test := range extractCases() {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
@@ -497,6 +510,7 @@ func jws(header, payload string) string {
 // rejects, by name.
 func extractCases() map[string]extractCase {
 	cases := headerCases()
+	maps.Copy(cases, unprotectedCases())
 	maps.Copy(cases, map[string]extractCase{
 		"null": {fnJSONNull, fieldSigned, section71},
 		"signatures": {
@@ -541,6 +555,32 @@ func extractCases() map[string]extractCase {
 			fieldProtected, section71,
 		},
 	})
+
+	return cases
+}
+
+// withHeader returns a valid <SignedPayload> with the JWS Unprotected Header.
+func withHeader(unprotected string) string {
+	return strings.TrimSuffix(jws(goodHeader, fnEmptyObject), "}") +
+		`,"header":` + unprotected + "}"
+}
+
+// unprotectedCases returns the <SignedPayload> values with a JWS Unprotected
+// Header that ExtractSigned rejects, by name.
+func unprotectedCases() map[string]extractCase {
+	cases := make(map[string]extractCase)
+
+	for name, unprotected := range map[string]string{
+		"without object": fnJSONNull,
+		"empty":          fnEmptyObject,
+		"array":          `["kid"]`,
+		"protected name": `{"alg":"none"}`,
+		"crit":           `{"crit":["b64"]}`,
+	} {
+		cases["unprotected "+name] = extractCase{
+			withHeader(unprotected), fieldSigned + ".header", section71,
+		}
+	}
 
 	return cases
 }
@@ -616,7 +656,7 @@ func TestExtractSigned_messageIdHeader(t *testing.T) {
 
 	normal, signature, err := ocpp21j.ExtractSigned(
 		signedCall(t, protectedStart+encode(header)+`","payload":"`+
-			encode(fnBootPayload)+`","signature":"c2ln","header":{}}`),
+			encode(fnBootPayload)+`","signature":"c2ln","header":{"typ":"J"}}`),
 	)
 	if err != nil {
 		t.Fatalf(fnErrFmtUnexpected, err)

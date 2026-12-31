@@ -66,6 +66,7 @@ const (
 	memberPayload    = "payload"
 	memberSignature  = "signature"
 	memberSignatures = "signatures"
+	memberHeader     = "header"
 	// Header Parameters of the JWS Protected Header (section 7.1 and RFC
 	// 7515, section 4.1).
 	headerAlgorithm       = "alg"
@@ -366,10 +367,14 @@ func signPayload(
 // The normal message has the MessageType and the MessageId of message, the
 // Action without "-Signed", and the JWS Payload as its Payload.
 // ExtractSigned checks the rules of section 7.1:
-//   - The Action of message ends in "-Signed" (see [Action.IsSigned]).
+//   - The Action of message ends in one "-Signed" (see [Action.IsSigned]).
 //   - The Payload is a Flattened JWS JSON Serialization: a JSON object with
 //     the string members "protected", "payload" and "signature", in
 //     base64url, and no "signatures" member (RFC 7515, section 7.2.2).
+//   - Its member "header", when present, is a JSON object with at least one
+//     Header Parameter. None is "crit" or also in the JWS Protected Header
+//     (RFC 7515, sections 4.1.11 and 7.2.1). It is not signed, so
+//     ExtractSigned uses none of its values.
 //   - The JWS Protected Header is a JSON object with "alg", one of the 3
 //     values of section 7.3, and "OCPPAction", the Action without
 //     "-Signed".
@@ -395,13 +400,13 @@ func ExtractSigned(message Message) (Message, Signature, error) {
 		)
 	}
 
-	if !fields.action.IsSigned() {
+	action := Action(strings.TrimSuffix(string(fields.action), signedSuffix))
+
+	if !fields.action.IsSigned() || action.IsSigned() {
 		return nil, Signature{}, invalid(
 			fieldAction, string(fields.action), signedActionRule, section71,
 		)
 	}
-
-	action := Action(strings.TrimSuffix(string(fields.action), signedSuffix))
 
 	payload, signature, err := readSignedPayload(
 		fields.payload, message.MessageType(), fields.messageId, action,
@@ -446,6 +451,10 @@ func readSignedPayload(
 
 	signature, err := readProtectedHeader(header, messageType, messageId,
 		action)
+	if err == nil {
+		err = checkUnprotectedHeader(jws, header)
+	}
+
 	if err != nil {
 		return nil, Signature{}, err
 	}
@@ -462,6 +471,43 @@ func readSignedPayload(
 	signature.value = value
 
 	return payload, signature, nil
+}
+
+// checkUnprotectedHeader checks the JWS Unprotected Header of jws, if there is
+// one, against the JWS Protected Header protected. "The Header Parameter names
+// in the two locations MUST be disjoint" (RFC 7515, section 7.2.1), and "crit"
+// "MUST be integrity protected" (section 4.1.11).
+func checkUnprotectedHeader(
+	jws map[string]json.RawMessage,
+	protected []byte,
+) error {
+	const none = 0
+
+	raw, present := jws[memberHeader]
+	if !present {
+		return nil
+	}
+
+	var unprotected, signed map[string]json.RawMessage
+
+	err := errors.Join(
+		json.Unmarshal(raw, &unprotected), json.Unmarshal(protected, &signed),
+	)
+	valid := err == nil && len(unprotected) > none
+
+	for name := range unprotected {
+		_, twice := signed[name]
+		valid = valid && !twice && name != headerCritical
+	}
+
+	if !valid {
+		return invalid(
+			fieldSignedPayload+jwsSeparator+memberHeader, string(raw),
+			signedPayloadRule, section71,
+		)
+	}
+
+	return nil
 }
 
 // readProtectedHeader returns the Signature with the Header Parameters of

@@ -10,6 +10,14 @@ with the section names of Conventional Changelog. The project follows
 
 ### Bug Fixes
 
+- `ExtractSigned` checks the member `header`, the JWS Unprotected Header. It
+  refuses an empty one, `crit`, and a name that is also in the JWS Protected
+  Header (section 7.1; RFC 7515, sections 4.1.11 and 7.2.1). Before, it did not
+  look at the member.
+  ([#44](https://github.com/evcorehq/ocpp21j/pull/44))
+- `ExtractSigned` refuses an Action with "-Signed" twice: the part before it is
+  not the Action of a normal message (section 7.1).
+  ([#44](https://github.com/evcorehq/ocpp21j/pull/44))
 - `Parse` checks half of a surrogate pair, such as `"\ud83d"`, for each element.
   The error of a Payload names the MessageType and the `MessageId` again, so the
   application can answer the message. Before, it could not (section 4.1.2).

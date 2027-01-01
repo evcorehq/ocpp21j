@@ -187,8 +187,10 @@ type flattenedJWS struct {
 //
 // Sign returns a *ValidationError that wraps [ErrInvalidMessage] when
 // message is not a Call or a Send (a CALLRESULT has no Action to append
-// "-Signed" to), when its Action is already signed, or when algorithm or
-// key breaks section 7.3. It returns the error of key.Sign as it is.
+// "-Signed" to), when its Action is empty or already ends with "-Signed", or
+// when algorithm or key breaks section 7.3. It returns the error of key.Sign
+// as it is, and an error that wraps [ErrInvalidSignature] when key returns an
+// R or S that does not fit ES256.
 //
 // Spec: OCPP-J 2.1, sections 7.1, 7.3 and 7.4.
 //
@@ -233,7 +235,9 @@ func signableFields(message Message) (requestFields, error) {
 		)
 	}
 
-	if fields.action.IsSigned() {
+	// The normal message needs an Action of its own, without the suffix.
+	if fields.action == "" ||
+		strings.HasSuffix(string(fields.action), signedSuffix) {
 		return requestFields{}, invalid(
 			fieldAction, string(fields.action), signedActionRule, section71,
 		)

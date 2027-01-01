@@ -26,6 +26,10 @@ const (
 	// es256Octets is the length of R and of S in an ES256 signature (RFC
 	// 7518, section 3.4).
 	es256Octets = 32
+	// octetBits is the number of bits in an octet.
+	octetBits = 8
+	// positive is the result of big.Int.Sign for a positive number.
+	positive = 1
 	// rsaKeyRule is the key size rule of RFC 7518, section 3.3.
 	rsaKeyRule = "A key of size 2048 bits or larger MUST be used with " +
 		"these algorithms."
@@ -202,11 +206,23 @@ func signInput(
 		return nil, fmt.Errorf("ocpp21j: sign: %w", err)
 	}
 
+	if !fitsES256(parts.R) || !fitsES256(parts.S) {
+		return nil, fmt.Errorf(
+			"ocpp21j: sign: R or S of the signer: %w", ErrInvalidSignature,
+		)
+	}
+
 	value := make([]byte, es256Octets+es256Octets)
 	parts.R.FillBytes(value[:es256Octets])
 	parts.S.FillBytes(value[es256Octets:])
 
 	return value, nil
+}
+
+// fitsES256 reports whether number can be the R or S of ES256: positive and
+// at most 32 octets.
+func fitsES256(number *big.Int) bool {
+	return number.Sign() == positive && number.BitLen() <= es256Octets*octetBits
 }
 
 // verifyInput reports whether signature is the JWS Signature of input with

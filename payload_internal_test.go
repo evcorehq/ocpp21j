@@ -472,14 +472,17 @@ func TestDecimalNotation(t *testing.T) {
 	t.Parallel()
 
 	for input, want := range map[string]string{
-		"5":       "5",
-		"1.5e1":   "15",
-		"15E-1":   "1.5",
-		"-1.5e-2": "-0.015",
-		"1.5e3":   "1500",
-		"2e0":     "2",
-		"1e101":   "1e101",
-		"1ex":     "1ex",
+		"5":         "5",
+		"1.5e1":     "15",
+		"15E-1":     "1.5",
+		"-1.5e-2":   "-0.015",
+		"1.5e3":     "1500",
+		"2e0":       "2",
+		"1e101":     "1e101",
+		"0e500":     "0",
+		"-0.0E-500": "0",
+		"1e500":     "1e500",
+		"1ex":       "1ex",
 	} {
 		if got := decimalNotation(input); got != want {
 			t.Fatalf("%s: got %s, want %s", input, got, want)

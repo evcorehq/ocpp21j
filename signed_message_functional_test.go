@@ -11,6 +11,7 @@ import (
 	"crypto/rsa"
 	"crypto/sha256"
 	"crypto/x509"
+	"encoding/asn1"
 	"encoding/base64"
 	"encoding/json"
 	"errors"
@@ -436,6 +437,25 @@ func signCases(t *testing.T, result ocpp21j.CallResult) map[string]signCase {
 	}
 }
 
+// Section 7.1 appends "-Signed" to the Action of a normal message.
+func TestSign_noNormalAction(t *testing.T) {
+	t.Parallel()
+
+	onlySuffix, err := ocpp21j.NewCall(
+		fnSampleMessageId(t), "-Signed", json.RawMessage(fnEmptyObject),
+	)
+	if err != nil {
+		t.Fatalf(fnErrFmtUnexpected, err)
+	}
+
+	var noAction ocpp21j.Call
+
+	for _, call := range []ocpp21j.Call{noAction, onlySuffix} {
+		_, err = ocpp21j.Sign(call, esAlgorithm, keys().ec256, nil)
+		fnCheckFieldSection(t, err, fnFieldAction, section71)
+	}
+}
+
 func TestSign_signerErrors(t *testing.T) {
 	t.Parallel()
 
@@ -451,6 +471,40 @@ func TestSign_signerErrors(t *testing.T) {
 	}, nil)
 	if err == nil {
 		t.Fatal(fnErrNoError)
+	}
+}
+
+// R and S of ES256 are 32 octets each (RFC 7518, section 3.4), and positive.
+func TestSign_signerOutOfRange(t *testing.T) {
+	t.Parallel()
+
+	const (
+		one   = 1
+		minus = -1
+		// limitBits is the size of R and S in bits.
+		limitBits = 256
+	)
+
+	fits := big.NewInt(one)
+	tooLarge := new(big.Int).Lsh(fits, limitBits)
+
+	for name, parts := range map[string]struct{ R, S *big.Int }{
+		"R too large": {R: tooLarge, S: fits},
+		"S too large": {R: fits, S: tooLarge},
+		"R zero":      {R: new(big.Int), S: fits},
+		"S negative":  {R: fits, S: big.NewInt(minus)},
+	} {
+		signature, err := asn1.Marshal(parts)
+		if err != nil {
+			t.Fatalf(fnErrFmtUnexpected, err)
+		}
+
+		_, err = ocpp21j.Sign(bootCall(t), esAlgorithm, failingSigner{
+			key: keys().ec256, signature: signature, err: nil,
+		}, nil)
+		if !errors.Is(err, ocpp21j.ErrInvalidSignature) {
+			t.Errorf("%s: %v, want ErrInvalidSignature", name, err)
+		}
 	}
 }
 

@@ -10,8 +10,8 @@ with the section names of Conventional Changelog. The project follows
 
 ### Bug Fixes
 
-- A JSON number that is zero with a large exponent, such as `0e500`, is
-  accepted as 0. Before, the codec refused it.
+- `DecodePayload` accepts a zero with a large exponent, such as `0e500`, as 0 in
+  a field of the type decimal (section 2.1.4). Before, it refused it.
   ([#46](https://github.com/evcorehq/ocpp21j/pull/46))
 - `Sign` refuses an Action that is empty or only "-Signed" (section 7.1). Before,
   it returned a message that `ExtractSigned` refuses.

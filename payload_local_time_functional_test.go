@@ -22,10 +22,10 @@ const localProfile = `{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
 	`"startSchedule":"%s"%s,` +
 	`"chargingSchedulePeriod":[{"startPeriod":0,"limit":1000}]}]}}`
 
-// TestDecodePayload_useLocalTime covers section 2.19: when useLocalTime is
+// TestDecodeRequest_useLocalTime covers section 2.19: when useLocalTime is
 // true, "disregard time zone offset in dateTime fields of
 // ChargingScheduleType". So the hour of the text stays.
-func TestDecodePayload_useLocalTime(t *testing.T) {
+func TestDecodeRequest_useLocalTime(t *testing.T) {
 	t.Parallel()
 
 	const (
@@ -48,6 +48,9 @@ func TestDecodePayload_useLocalTime(t *testing.T) {
 		},
 		"leap second": {
 			"2017-01-01T00:59:60+01:00", local, "2017-01-01T00:59:59Z",
+		},
+		"leap second of UTC": {
+			"2016-12-31T23:59:60Z", local, "2016-12-31T23:59:60Z",
 		},
 	}
 
@@ -87,9 +90,9 @@ func wantInProfile(t *testing.T, start, more string, texts ...string) {
 	}
 }
 
-// TestDecodePayload_wrongLocalTime covers an offset out of its range. It is
+// TestDecodeRequest_wrongLocalTime covers an offset out of its range. It is
 // wrong in local time too (section 3.1).
-func TestDecodePayload_wrongLocalTime(t *testing.T) {
+func TestDecodeRequest_wrongLocalTime(t *testing.T) {
 	t.Parallel()
 
 	payload := json.RawMessage(fmt.Sprintf(

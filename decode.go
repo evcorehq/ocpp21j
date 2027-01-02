@@ -475,9 +475,56 @@ func fromText[T any](
 	}
 }
 
+// useLocalTime is the field of a ChargingScheduleType that makes its dateTime
+// fields local times of the Charging Station.
+const useLocalTime = "useLocalTime"
+
 // dateTime reads a field of type dateTime.
 func dateTime() valueParser[types.DateTime] {
-	return fromText(typeDateTime, types.NewDateTime)
+	return func(
+		obj *object, path string, raw json.RawMessage,
+	) (types.DateTime, bool) {
+		build := types.NewDateTime
+		if string(obj.fields[useLocalTime]) == "true" {
+			build = newLocalDateTime
+		}
+
+		return fromText(typeDateTime, build)(obj, path, raw)
+	}
+}
+
+// newLocalDateTime returns the local time in value. A DateTime is in UTC, so
+// it keeps the hour of value and not its offset: "When true, disregard time
+// zone offset in dateTime fields of ChargingScheduleType" (section 2.19).
+func newLocalDateTime(value string) (types.DateTime, error) {
+	moment, err := types.NewDateTime(value)
+	if err == nil {
+		moment, err = types.NewDateTime(withoutOffset(value))
+	}
+
+	return moment, err
+}
+
+// withoutOffset returns value, a valid dateTime, with the designator Z in
+// place of its offset. Second 60 is a leap second of UTC, which a local time
+// has at another hour. It becomes second 59, because DateTime takes second 60
+// only at the end of a month.
+func withoutOffset(value string) string {
+	const (
+		secondsEnd = len("2006-01-02T15:04:05")
+		leapSecond = ":60"
+		lastSecond = ":59"
+	)
+
+	seconds, rest := value[:secondsEnd], value[secondsEnd:]
+	fraction := rest[:strings.IndexAny(rest, "Zz+-")]
+
+	before, isLeap := strings.CutSuffix(seconds, leapSecond)
+	if isLeap {
+		seconds = before + lastSecond
+	}
+
+	return seconds + fraction + "Z"
 }
 
 // integer reads a field of type integer: a JSON number with no fraction.

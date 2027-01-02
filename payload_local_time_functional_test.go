@@ -20,6 +20,9 @@ const localProfile = `{"evseId":1,"chargingProfile":{"id":1,"stackLevel":0,` +
 	`"validFrom":"2026-07-01T00:00:00+02:00",` +
 	`"chargingSchedule":[{"id":1,"chargingRateUnit":"W",` +
 	`"startSchedule":"%s"%s,` +
+	`"priceLevelSchedule":{"timeAnchor":"2026-07-25T12:00:00+02:00",` +
+	`"priceScheduleId":1,"numberOfPriceLevels":1,` +
+	`"priceLevelScheduleEntries":[{"duration":60,"priceLevel":1}]},` +
 	`"chargingSchedulePeriod":[{"startPeriod":0,"limit":1000}]}]}}`
 
 // TestDecodeRequest_useLocalTime covers section 2.19: when useLocalTime is
@@ -58,9 +61,11 @@ func TestDecodeRequest_useLocalTime(t *testing.T) {
 		t.Run(name, func(t *testing.T) {
 			t.Parallel()
 
-			// validFrom is no field of the schedule, so it has no local time.
+			// validFrom and timeAnchor are no fields of the schedule itself,
+			// so they have no local time.
 			wantInProfile(t, test.start, test.more,
 				`"validFrom":"2026-06-30T22:00:00Z"`,
+				`"timeAnchor":"2026-07-25T10:00:00Z"`,
 				`"startSchedule":"`+test.want+`"`)
 		})
 	}

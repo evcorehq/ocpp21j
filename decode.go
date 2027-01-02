@@ -476,9 +476,9 @@ func fromText[T any](
 }
 
 // useLocalTime is the field of a ChargingScheduleType that makes its dateTime
-// fields local times of the Charging Station. That is startSchedule (K01.FR.90).
-// The timeAnchor of a price schedule is a field of another class, and stays a
-// moment in UTC.
+// fields local times of the Charging Station. Its only one is startSchedule
+// (K01.FR.90). The timeAnchor of a price schedule is a field of another class,
+// and stays a moment in UTC.
 const useLocalTime = "useLocalTime"
 
 // dateTime reads a field of type dateTime.

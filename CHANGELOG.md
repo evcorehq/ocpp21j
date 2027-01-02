@@ -10,6 +10,12 @@ with the section names of Conventional Changelog. The project follows
 
 ### Bug Fixes
 
+- `DecodeRequest` and `DecodeResponse` keep the hour of a `startSchedule` when
+  `useLocalTime` is true. The spec says to disregard the offset then (Part 2,
+  Datatypes, section 2.19; K01.FR.90). Before, `10:00:00+02:00` became
+  `08:00:00Z`, which is another local time.
+  ([#48](https://github.com/evcorehq/ocpp21j/issues/48),
+  [#49](https://github.com/evcorehq/ocpp21j/pull/49))
 - `DecodePayload` accepts a zero with a large exponent, such as `0e500`, as 0 in
   a field of the type decimal (section 2.1.4). Before, it refused it.
   ([#46](https://github.com/evcorehq/ocpp21j/pull/46))

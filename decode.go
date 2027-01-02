@@ -475,9 +475,55 @@ func fromText[T any](
 	}
 }
 
+// useLocalTime is the field of a ChargingScheduleType that makes its dateTime
+// fields local times of the Charging Station. Its only one is startSchedule
+// (K01.FR.90). The timeAnchor of a price schedule is a field of another class,
+// and stays a moment in UTC.
+const useLocalTime = "useLocalTime"
+
 // dateTime reads a field of type dateTime.
 func dateTime() valueParser[types.DateTime] {
-	return fromText(typeDateTime, types.NewDateTime)
+	return func(
+		obj *object, path string, raw json.RawMessage,
+	) (types.DateTime, bool) {
+		build := types.NewDateTime
+		if string(obj.fields[useLocalTime]) == "true" {
+			build = newLocalDateTime
+		}
+
+		return fromText(typeDateTime, build)(obj, path, raw)
+	}
+}
+
+// newLocalDateTime returns the local time in value. A DateTime is in UTC, so
+// it keeps the hour of value and not its offset: "When true, disregard time
+// zone offset in dateTime fields of ChargingScheduleType" (section 2.19).
+//
+// Second 60 is a leap second of UTC, which a local time can have at another
+// hour. DateTime takes it only at the end of a month, so there it is second 59.
+func newLocalDateTime(value string) (types.DateTime, error) {
+	const (
+		secondsEnd = len("2006-01-02T15:04:05")
+		leapSecond = ":60"
+		lastSecond = ":59"
+	)
+
+	moment, err := types.NewDateTime(value)
+	if err != nil {
+		return moment, err
+	}
+
+	seconds, rest := value[:secondsEnd], value[secondsEnd:]
+	rest = rest[:strings.IndexAny(rest, "Zz+-")] + "Z"
+
+	moment, err = types.NewDateTime(seconds + rest)
+	if err == nil {
+		return moment, nil
+	}
+
+	return types.NewDateTime(
+		strings.TrimSuffix(seconds, leapSecond) + lastSecond + rest,
+	)
 }
 
 // integer reads a field of type integer: a JSON number with no fraction.
